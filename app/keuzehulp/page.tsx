@@ -1,3 +1,10 @@
+import NavBar from "../components/NavBar";
+
 export default function KeuzeHulp() {
-  return <h1>Keuzehulp</h1>;
+  return (
+    <>
+      <NavBar />
+      <h2>Keuzehulp</h2>
+    </>
+  );
 }

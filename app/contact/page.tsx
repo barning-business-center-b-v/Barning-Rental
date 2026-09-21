@@ -1,3 +1,10 @@
+import NavBar from "../components/NavBar";
+
 export default function Contact() {
-  return <h1>Contact</h1>;
+  return (
+    <>
+      <NavBar />
+      <h2>Contact</h2>
+    </>
+  );
 }

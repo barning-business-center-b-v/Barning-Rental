@@ -1,3 +1,10 @@
+import NavBar from "../components/NavBar";
+
 export default function Maatwerk() {
-  return <h1>Maatwerk</h1>;
+  return (
+    <>
+      <NavBar />
+      <h2>Maatwerk</h2>
+    </>
+  );
 }

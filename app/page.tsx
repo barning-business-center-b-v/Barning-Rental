@@ -1,3 +1,10 @@
+import Link from "next/link";
+import NavBar from "./components/NavBar";
+
 export default function Home() {
-  return <h1>Hello World!</h1>;
+  return (
+    <>
+      <NavBar />
+    </>
+  );
 }
