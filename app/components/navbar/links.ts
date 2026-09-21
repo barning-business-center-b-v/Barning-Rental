@@ -1,5 +1,4 @@
 export const navLinks = [
-    {href: "/", label: "Home"},
     {href: "/huren", label: "Huren"},
     {href: "/keuzehulp", label: "Keuzehulp"},
     {href: "/maatwerk", label: "Maatwerk"},
