@@ -1,8 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f5f1;
+  --foreground: #1c1d2e;
+
+  /* ---- Brand colors ---- */
+  --navy: #232752;
+  --navy-ink: #14162c;
+  --purple: #8b7fe0;
+  --purple-hover: #a199e8;
+  --purple-deep: #6c5fd1;
+  --paper: #ffffff;
+  --text-soft: #5b5d74;
+  --line: #e4e1da;
+ 
+  /* ---- Type scale: base 16px, ratio 1.25 (Major Third) ---- */
+  --text-label: 13px;
+  --text-label--line-height: 18px;
+  --text-sm: 13px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 26px;
+  --text-lg: 20px;
+  --text-lg--line-height: 30px;
+  --text-h4: 25px;
+  --text-h4--line-height: 32px;
+  --text-h3: 31px;
+  --text-h3--line-height: 38px;
+  --text-h2: 39px;
+  --text-h2--line-height: 46px;
+  --text-h1: 49px;
+  --text-h1--line-height: 55px;
+
 }
 
 @theme inline {
@@ -10,6 +39,38 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* ---- Register brand colors as Tailwind utilities ---- */
+  --color-navy: var(--navy);
+  --color-navy-ink: var(--navy-ink);
+  --color-purple: var(--purple);
+  --color-purple-hover: var(--purple-hover);
+  --color-purple-deep: var(--purple-deep);
+  --color-paper: var(--paper);
+  --color-text-soft: var(--text-soft);
+  --color-line: var(--line);
+ 
+  /* ---- Register the display font ---- */
+  --font-serif: var(--font-fraunces);
+ 
+  /* ---- Register type scale ---- */
+  --text-label: var(--text-label);
+  --text-label--line-height: var(--text-label--line-height);
+  --text-sm: var(--text-sm);
+  --text-sm--line-height: var(--text-sm--line-height);
+  --text-base: var(--text-base);
+  --text-base--line-height: var(--text-base--line-height);
+  --text-lg: var(--text-lg);
+  --text-lg--line-height: var(--text-lg--line-height);
+  --text-h4: var(--text-h4);
+  --text-h4--line-height: var(--text-h4--line-height);
+  --text-h3: var(--text-h3);
+  --text-h3--line-height: var(--text-h3--line-height);
+  --text-h2: var(--text-h2);
+  --text-h2--line-height: var(--text-h2--line-height);
+  --text-h1: var(--text-h1);
+  --text-h1--line-height: var(--text-h1--line-height);
+
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +83,14 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif), serif;
+  font-weight: 500;
+  color: var(--navy-ink);
 }
