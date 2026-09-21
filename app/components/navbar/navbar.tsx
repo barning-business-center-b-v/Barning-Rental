@@ -5,13 +5,13 @@ import { navLinks } from "./links";
 
 export default function NavBar() {
   return (
-    <header>
-      <div>
+    <header className="sticky top-0 z-50 w-full bg-navy ">
+      <div className="mx-auto px-4 h-16 flex items-center justify-between">
         <Link href="/">
-          <h1 className="text-h1">Barning Rental</h1>
+          <h1 className="text-h1 text-paper tracking-tight">Barning Rental</h1>
         </Link>
 
-        <nav>
+        <nav className="hidden items-center gap-6 md:flex">
           {navLinks.map((link) => (
             <NavLink key={link.href} href={link.href}>
               {link.label}
@@ -19,9 +19,11 @@ export default function NavBar() {
           ))}
         </nav>
 
-        <div>
-          <Button>
-            <Link href="/contact">Offerte aanvragen</Link>
+        <div className="flex items-center gap-2 ">
+          <Button className="bg-purple">
+            <Link className="text-foreground" href="/contact">
+              Offerte aanvragen
+            </Link>
           </Button>
         </div>
       </div>

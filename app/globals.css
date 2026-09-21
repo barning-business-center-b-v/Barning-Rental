@@ -15,6 +15,7 @@
   --paper: #ffffff;
   --text-soft: #5b5d74;
   --line: #e4e1da;
+  --nav-links: #D7D6E8;
 
   /* ---- Type scale: base 16px, ratio 1.25 (Major Third) ---- */
   --text-label: 13px;
@@ -83,6 +84,7 @@
   --color-paper: var(--paper);
   --color-text-soft: var(--text-soft);
   --color-line: var(--line);
+  --color-nav-links: var(--nav-links);
 
   /* ---- Register the display font ---- */
   --font-serif: var(--font-fraunces);
@@ -154,7 +156,6 @@ h3,
 h4 {
   font-family: var(--font-serif), serif;
   font-weight: 500;
-  color: var(--navy-ink);
 }
 
 .dark {
