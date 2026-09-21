@@ -8,7 +8,7 @@ export default function NavBar() {
     <header className="sticky top-0 z-50 w-full bg-navy ">
       <div className="mx-auto px-4 h-16 flex items-center justify-between">
         <Link href="/">
-          <h1 className="text-h1 text-paper tracking-tight">Barning Rental</h1>
+          <h1 className="text-paper tracking-tight">Barning Rental</h1>
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
