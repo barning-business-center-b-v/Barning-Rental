@@ -17,6 +17,7 @@
   --line: #e4e1da;
   --nav-links: #D7D6E8;
 
+
   /* ---- Type scale: base 16px, ratio 1.25 (Major Third) ---- */
   --text-label: 13px;
   --text-label--line-height: 18px;
@@ -34,8 +35,10 @@
   --text-h2--line-height: 46px;
   --text-h1: 49px;
   --text-h1--line-height: 55px;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  
+  --background: #F7F5F1;
+  --foreground: #1C1D2E;
+  
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);

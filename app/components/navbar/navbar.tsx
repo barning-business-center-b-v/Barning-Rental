@@ -21,7 +21,10 @@ export default function NavBar() {
 
         <div className="flex items-center gap-2 ">
           <Button className="bg-purple">
-            <Link className="text-foreground" href="/contact">
+            <Link
+              className="text-lg font-medium text-foreground"
+              href="/contact"
+            >
               Offerte aanvragen
             </Link>
           </Button>

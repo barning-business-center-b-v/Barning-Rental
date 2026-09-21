@@ -20,7 +20,7 @@ export function NavLink({ href, children, className, onClick }: Props) {
       onClick={onClick}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "text-lg transition-colors hover:text-foreground",
+        "text-lg transition-colors hover:text-purple-deep",
         active ? "text-purple-deep" : "text-nav-links",
         className,
       )}
