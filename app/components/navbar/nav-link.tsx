@@ -7,8 +7,8 @@ import { cn } from "cn";
 interface Props {
   href: string;
   children: React.ReactNode;
-  className: string;
-  onClick: () => void;
+  className?: string;
+  onClick?: () => void;
 }
 export function NavLink({ href, children, className, onClick }: Props) {
   const pathname = usePathname();
