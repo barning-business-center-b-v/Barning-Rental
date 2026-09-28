@@ -1,3 +1,4 @@
+import NavBar from "@/app/components/navbar/navbar";
 import { client } from "@/sanity/lib/client";
 import { notFound } from "next/navigation";
 
@@ -22,6 +23,7 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <main>
+      <NavBar />
       <h1>{product.name}</h1>
       <p>{product.description}</p>
     </main>
