@@ -1,6 +1,10 @@
 import React from "react";
 import NavBar from "../components/navbar/navbar";
 import Link from "next/link";
+import Image from "next/image";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { urlFor } from "@/sanity/lib/image";
 import { client } from "@/sanity/lib/client";
 
 type ProductListItem = {
