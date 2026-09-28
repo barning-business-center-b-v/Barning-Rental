@@ -10,7 +10,7 @@ export const product = defineType({
     defineField({ name: 'slug', title: 'Unieke naam', type: 'slug', options: { source: 'name' }, validation: r => r.required() }),
     defineField({ name: 'category', title: 'Category', type: 'reference', to: [{ type: 'category' }], validation: r => r.required() }),
     defineField({ name: 'price', title: 'Prijs', type: 'number' }),              // e.g. Motorola
-    defineField({ name: 'weekend-price', title: 'Weekend prijs', type: 'number' }),
+    defineField({ name: 'weekend_price', title: 'Weekend prijs', type: 'number' }),
     defineField({ name: 'summary', title: 'beschrijving', type: 'text', rows: 2, validation: r => r.max(160) }),
     defineField({ name: 'body', type: 'array', of: [defineArrayMember({ type: 'block' })] }),
     defineField({
