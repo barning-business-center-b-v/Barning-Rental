@@ -25,7 +25,7 @@ export default function NavBar() {
               className="text-lg font-medium text-foreground"
               href="/contact"
             >
-              Offerte aanvragen
+              Mijn aanvraag
             </Link>
           </Button>
         </div>
