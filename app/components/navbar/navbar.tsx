@@ -20,7 +20,7 @@ export default function NavBar() {
         </nav>
 
         <div className="flex items-center gap-2 ">
-          <Button className="bg-purple">
+          <Button className="bg-purple rounded-sm">
             <Link
               className="text-lg font-medium text-foreground"
               href="/contact"
