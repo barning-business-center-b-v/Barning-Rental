@@ -9,6 +9,6 @@ export const category = defineType({
     defineField({ name: 'slug', title: 'Unieke naam', type: 'slug', options: { source: 'title' }, validation: r => r.required() }),
     defineField({ name: 'intro', title: 'Beschrijving', type: 'text', rows: 3 }),       // customer language, not internal jargon
     defineField({ name: 'order', title: 'Volgorde', type: 'number' }),
-    defineField({ name: 'seo', type: 'seo' }),
+    defineField({ name: 'seo', title: 'Zoekmachine beschrijving', type: 'seo' }),
   ],
 })
