@@ -1,6 +1,8 @@
 import NavBar from "./components/navbar/navbar";
 import Hero from "./components/hero/hero";
 import ClientsComponent from "./components/homepage/clients-section";
+import InfoCard from "./components/homepage/wat-doen-wij";
+import { Info } from "lucide-react";
 
 export default function Home() {
   return (
@@ -8,8 +10,13 @@ export default function Home() {
       <NavBar />
       <Hero />
       <ClientsComponent />
-      <div>
-        <h2 className="m-8 text-h2 md:text-3xl">Wat wij doen</h2>
+      <div className="bg-paper py-16">
+        <h2 className="mx-auto grid max-w-7xl px-6 text-h2 md:text-3xl my-8">
+          Wat wij doen
+        </h2>
+        <div className="mx-auto max-w-7xl flex justify-between">
+          <InfoCard />
+        </div>
       </div>
     </>
   );
