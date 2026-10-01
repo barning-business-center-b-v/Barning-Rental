@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { urlFor } from "@/sanity/lib/image";
 import { client } from "@/sanity/lib/client";
 import GoToProductPageButton from "../components/products/go-to-product-page-button";
+import AddToCartButton from "../components/products/add-to-cart-button";
 
 type Product = {
   name: string;
@@ -62,7 +63,9 @@ export default async function Producten() {
               </Link>
               <CardContent className="space-y-2">
                 {p.category && (
-                  <Badge variant="secondary">{p.category.title}</Badge>
+                  <Badge variant="secondary" className="bg-sky-50">
+                    {p.category.title}
+                  </Badge>
                 )}
                 <Link href={`/huren/${p.slug}`}>
                   <h3 className="font-semibold hover:underline">{p.name}</h3>
@@ -70,7 +73,7 @@ export default async function Producten() {
                 <p className="text-lg font-bold">{formatPrice(p.price)}</p>
               </CardContent>
               <CardFooter>
-                <GoToProductPageButton slug={p.slug} />
+                <AddToCartButton slug={p.slug} />
               </CardFooter>
             </Card>
           ))}
