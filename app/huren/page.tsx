@@ -1,5 +1,6 @@
 import React from "react";
 import NavBar from "../components/navbar/navbar";
+import Hero from "@/app/components/products/hero";
 import Link from "next/link";
 import Image from "next/image";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -40,6 +41,7 @@ export default async function Producten() {
     <>
       <NavBar />
       <main className="mx-auto max-w-6xl px-4 py-8">
+        <Hero />
         <h1 className="mb-6 text-2xl font-bold">huren</h1>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((p) => (
