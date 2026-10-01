@@ -6,7 +6,6 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { urlFor } from "@/sanity/lib/image";
 import { client } from "@/sanity/lib/client";
-import AddToCartButton from "../components/products/add-to-cart-button";
 import GoToProductPageButton from "../components/products/go-to-product-page-button";
 
 type Product = {
@@ -40,16 +39,16 @@ export default async function Producten() {
   return (
     <>
       <NavBar />
-      <main>
-        <h1>huren</h1>
-        <div>
+      <main className="mx-auto max-w-6xl px-4 py-8">
+        <h1 className="mb-6 text-2xl font-bold">huren</h1>
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((p) => (
-            <Card>
-              <Link href="">
-                <div>
+            <Card key={p.slug} className="overflow-hidden pt-0 hover:outline">
+              <Link href={`/huren/${p.slug}`}>
+                <div className="relative aspect-square bg-muted">
                   {p.image && (
                     <Image
-                      src={""}
+                      src={urlFor(p.image).width(400).height(400).url()}
                       alt={p.name}
                       fill={true}
                       className="object-cover"
@@ -57,14 +56,14 @@ export default async function Producten() {
                   )}
                 </div>
               </Link>
-              <CardContent>
+              <CardContent className="space-y-2">
                 {p.category && (
                   <Badge variant="secondary">{p.category.title}</Badge>
                 )}
-                <Link href={""}>
-                  <h3>{p.name}</h3>
+                <Link href={`/huren/${p.slug}`}>
+                  <h3 className="font-semibold hover:underline">{p.name}</h3>
                 </Link>
-                <p></p>
+                <p className="text-lg font-bold">{formatPrice(p.price)}</p>
               </CardContent>
               <CardFooter>
                 <GoToProductPageButton slug={p.slug} />
