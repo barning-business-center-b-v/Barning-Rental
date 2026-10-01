@@ -2,7 +2,7 @@ import NavBar from "./components/navbar/navbar";
 import Hero from "./components/hero/hero";
 import ClientsComponent from "./components/homepage/clients-section";
 import InfoCard from "./components/homepage/wat-doen-wij";
-import { Info } from "lucide-react";
+import Maatwerk from "./components/homepage/maatwerk";
 
 export default function Home() {
   return (
@@ -18,6 +18,7 @@ export default function Home() {
           <InfoCard />
         </div>
       </div>
+      <Maatwerk />
     </>
   );
 }
