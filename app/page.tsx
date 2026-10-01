@@ -8,6 +8,9 @@ export default function Home() {
       <NavBar />
       <Hero />
       <ClientsComponent />
+      <div>
+        <h2 className="m-8 text-h2 md:text-3xl">Wat wij doen</h2>
+      </div>
     </>
   );
 }
