@@ -1,15 +1,9 @@
-import React from "react";
 import NavBar from "../components/navbar/navbar";
 import Hero from "@/app/components/products/hero";
 import FilterComponent from "../components/products/product-filters";
 import Link from "next/link";
-import Image from "next/image";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { urlFor } from "@/sanity/lib/image";
 import { client } from "@/sanity/lib/client";
-import GoToProductPageButton from "../components/products/go-to-product-page-button";
-import AddToCartButton from "../components/products/add-to-cart-button";
+import ProductCard from "../components/products/product-card";
 
 type Product = {
   name: string;
@@ -47,35 +41,8 @@ export default async function Producten() {
         <FilterComponent />
         <h1 className="mb-6 text-2xl font-bold">huren</h1>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((p) => (
-            <Card key={p.slug} className="overflow-hidden pt-0 hover:outline">
-              <Link href={`/huren/${p.slug}`}>
-                <div className="relative aspect-square bg-muted">
-                  {p.image && (
-                    <Image
-                      src={urlFor(p.image).width(400).height(400).url()}
-                      alt={p.name}
-                      fill={true}
-                      className="object-cover"
-                    />
-                  )}
-                </div>
-              </Link>
-              <CardContent className="space-y-2">
-                {p.category && (
-                  <Badge variant="secondary" className="bg-sky-50">
-                    {p.category.title}
-                  </Badge>
-                )}
-                <Link href={`/huren/${p.slug}`}>
-                  <h3 className="font-semibold hover:underline">{p.name}</h3>
-                </Link>
-                <p className="text-lg font-bold">{formatPrice(p.price)}</p>
-              </CardContent>
-              <CardFooter>
-                <AddToCartButton slug={p.slug} />
-              </CardFooter>
-            </Card>
+          {products.map((product) => (
+            <ProductCard key={product.slug} p={product} />
           ))}
         </div>
       </main>
@@ -84,9 +51,7 @@ export default async function Producten() {
 }
 
 export async function backup() {
-  const products = await client.fetch<Product[]>(
-    `*[_type == "product"]{ name, "slug": slug.current }`,
-  );
+  const products = await client.fetch<Product[]>(query);
   return (
     <>
       <NavBar />
