@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-const FilterComponent = () => {
+export default function FilterComponent() {
   return (
     <>
       <ul className="mx-auto flex gap-1 overflow-x-auto px-6">
@@ -33,6 +33,4 @@ const FilterComponent = () => {
       <div className="h-px w-full bg-line"></div>
     </>
   );
-};
-
-export default FilterComponent;
+}
