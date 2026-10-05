@@ -6,6 +6,7 @@ import Maatwerk from "./components/homepage/maatwerk";
 import ServiceBar from "./components/homepage/service-bar";
 import OverBarning from "./components/homepage/over-barning";
 import FeaturedProducts from "./components/homepage/featured-products";
+import Footer from "./components/footer";
 
 export default function Home() {
   return (
@@ -27,6 +28,7 @@ export default function Home() {
         <FeaturedProducts />
       </div>
       <OverBarning />
+      <Footer />
     </>
   );
 }
