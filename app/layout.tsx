@@ -3,6 +3,7 @@ import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import NavBar from "./components/navbar/navbar";
 import ServiceBar from "./components/service-bar";
+import Footer from "./components/footer";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -25,12 +26,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${fraunces.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-dvh flex flex-col">
         <ServiceBar />
         <header className="sticky top-0 z-50 w-full bg-navy ">
           <NavBar />
         </header>
-        {children}
+        <main className="flex-1">{children}</main>
+        <Footer />
       </body>
     </html>
   );

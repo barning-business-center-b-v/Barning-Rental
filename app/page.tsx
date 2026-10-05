@@ -4,7 +4,6 @@ import InfoCard from "./components/homepage/wat-doen-wij";
 import Maatwerk from "./components/homepage/maatwerk";
 import OverBarning from "./components/homepage/over-barning";
 import FeaturedProducts from "./components/homepage/featured-products";
-import Footer from "./components/footer";
 
 export default function Home() {
   return (
@@ -24,7 +23,6 @@ export default function Home() {
         <FeaturedProducts />
       </div>
       <OverBarning />
-      <Footer />
     </>
   );
 }
