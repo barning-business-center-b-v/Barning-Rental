@@ -5,7 +5,7 @@ import { navLinks } from "./links";
 
 export default function NavBar() {
   return (
-    <header className="sticky top-0 z-50 w-full bg-navy ">
+    <>
       <div className="mx-auto px-4 h-16 flex items-center justify-between">
         <Link href="/">
           <h1 className="text-paper tracking-tight">Barning Rental</h1>
@@ -30,6 +30,6 @@ export default function NavBar() {
           </Button>
         </div>
       </div>
-    </header>
+    </>
   );
 }

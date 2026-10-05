@@ -28,7 +28,6 @@ export default async function Producten() {
   const products = await client.fetch<Product[]>(query);
   return (
     <>
-      <NavBar />
       <main className="mx-auto max-w-6xl px-4 py-8">
         <Hero />
         <FilterComponent />
