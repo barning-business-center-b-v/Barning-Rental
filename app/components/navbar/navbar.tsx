@@ -20,9 +20,9 @@ export default function NavBar() {
         </nav>
 
         <div className="flex items-center gap-2 ">
-          <Button className="bg-purple rounded-sm">
+          <Button className="bg-purple hover:bg-purple-deep p-6">
             <Link
-              className="text-lg font-medium text-foreground"
+              className="text-lg font-semibold text-foreground"
               href="/contact"
             >
               Mijn aanvraag
