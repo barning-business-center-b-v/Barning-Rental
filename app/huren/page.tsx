@@ -24,13 +24,6 @@ const query = `*[_type == "product"] | order(category->order asc, name asc){
   "category": category->{ title, "slug": slug.current }
 }`;
 
-function formatPrice(price: number) {
-  return new Intl.NumberFormat("nl-NL", {
-    style: "currency",
-    currency: "EUR",
-  }).format(price);
-}
-
 export default async function Producten() {
   const products = await client.fetch<Product[]>(query);
   return (
@@ -46,23 +39,6 @@ export default async function Producten() {
           ))}
         </div>
       </main>
-    </>
-  );
-}
-
-export async function backup() {
-  const products = await client.fetch<Product[]>(query);
-  return (
-    <>
-      <NavBar />
-      <h2>Huren</h2>
-      <ul>
-        {products.map((p) => (
-          <li key={p.slug}>
-            <Link href={`/huren/${p.slug}`}>{p.name}</Link>
-          </li>
-        ))}
-      </ul>
     </>
   );
 }
