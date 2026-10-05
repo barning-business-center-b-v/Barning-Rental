@@ -18,7 +18,7 @@ export default function OverBarning() {
           </p>
           <br />
           <Link
-            className="text-purple text-decoration-line: underline"
+            className="text-purple text-decoration-line: underline hover:text-purple-deep"
             href="/over-ons"
           >
             Ontdek meer over Barning Rental
