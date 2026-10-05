@@ -1,7 +1,17 @@
 "use client";
-import { useState } from "react";
 
-export default function FilterComponent() {
+type Props = {
+  categories: { title: string; slug: string }[];
+  active: string;
+  onChange: (slug: string) => void;
+};
+
+export default function FilterComponent({
+  categories,
+  active,
+  onChange,
+}: Props) {
+  const options = [{ tile: "Alles", slug: "all" }, ...categories];
   return (
     <>
       <ul className="mx-auto flex gap-1 overflow-x-auto px-6">
