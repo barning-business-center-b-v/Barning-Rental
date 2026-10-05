@@ -3,10 +3,13 @@ import Hero from "./components/hero/hero";
 import ClientsComponent from "./components/homepage/clients-section";
 import InfoCard from "./components/homepage/wat-doen-wij";
 import Maatwerk from "./components/homepage/maatwerk";
+import ServiceBar from "./components/homepage/service-bar";
+import OverBarning from "./components/homepage/over-barning";
 
 export default function Home() {
   return (
     <>
+      <ServiceBar />
       <NavBar />
       <Hero />
       <ClientsComponent />
@@ -19,6 +22,9 @@ export default function Home() {
         </div>
       </div>
       <Maatwerk />
+      <div className="bg-paper">
+        <OverBarning />
+      </div>
     </>
   );
 }
