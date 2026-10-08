@@ -1,14 +1,14 @@
-import NavBar from "@/app/components/navbar/navbar";
 import { client } from "@/sanity/lib/client";
 import { SanityImageSource } from "@sanity/image-url";
+import { PortableText, PortableTextBlock } from "next-sanity";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
 
 type Product = {
   name: string;
-  description: string;
-  images?: SanityImageSource & { alt?: string }[];
+  images?: (SanityImageSource & { alt?: string })[];
+  body?: PortableTextBlock[];
 };
 
 type Props = {
@@ -19,7 +19,10 @@ export default async function ProductPage({ params }: Props) {
   const { product: productSlug } = await params;
 
   const product = await client.fetch<Product | null>(
-    `*[_type == "product" && slug.current == $slug][0]`,
+    `*[_type == "product" && slug.current == $slug][0]{
+    name,
+    images,
+    body}`,
     { slug: productSlug },
   );
   console.log(product);
@@ -29,7 +32,6 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <main>
-      <NavBar />
       <h1>{product.name}</h1>
 
       {mainImage && (
@@ -40,7 +42,7 @@ export default async function ProductPage({ params }: Props) {
           height={128}
         />
       )}
-      <p>{product.description}</p>
+      <PortableText value={product.body} />
     </main>
   );
 }
