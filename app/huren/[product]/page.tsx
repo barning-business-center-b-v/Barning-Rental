@@ -5,44 +5,69 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
 
+import AddToCartButton from "@/app/components/products/product/add-to-cart-button";
+
 type Product = {
   name: string;
+  category: string;
   images?: (SanityImageSource & { alt?: string })[];
   body?: PortableTextBlock[];
+  price: number;
 };
 
 type Props = {
   params: Promise<{ product: string }>;
 };
 
+function formatPrice(price: number) {
+  return new Intl.NumberFormat("nl-NL", {
+    style: "currency",
+    currency: "EUR",
+  }).format(price);
+}
+const query = `*[_type == "product" && slug.current == $slug][0]{
+    name,
+    "category": category->title,
+    images,
+    price,
+    body}`;
+
 export default async function ProductPage({ params }: Props) {
   const { product: productSlug } = await params;
 
-  const product = await client.fetch<Product | null>(
-    `*[_type == "product" && slug.current == $slug][0]{
-    name,
-    images,
-    body}`,
-    { slug: productSlug },
-  );
-  console.log(product);
+  const product = await client.fetch<Product | null>(query, {
+    slug: productSlug,
+  });
 
   if (!product) notFound();
   const mainImage = product.images?.[0];
 
   return (
     <main>
-      <h1>{product.name}</h1>
-
-      {mainImage && (
-        <Image
-          src={urlFor(mainImage).width(128).height(128).url()}
-          alt={mainImage.alt ?? product.name}
-          width={128}
-          height={128}
-        />
-      )}
-      <PortableText value={product.body} />
+      <div className="mx-auto max-w-7xl px-6 lg:px-8 pt-16">
+        <p className="text-purple font-semibold">{product.category}</p>
+        <h1 className="py-2 text-h2">{product.name}</h1>
+      </div>
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 md:grid-cols-2 md:gap-16 md:py-8 lg:px-8">
+        <div>
+          {mainImage && (
+            <Image
+              className="overflow-hidden rounded-2xl"
+              src={urlFor(mainImage).url()}
+              alt={mainImage.alt ?? product.name}
+              width={476}
+              height={476}
+            />
+          )}
+        </div>
+        <div className="">
+          <h1 className="text-h3">{formatPrice(product.price)}</h1>
+          <div className="py-6 text-sm">
+            <PortableText value={product.body} />
+          </div>
+          <AddToCartButton slug={productSlug} />
+        </div>
+      </div>
     </main>
   );
 }

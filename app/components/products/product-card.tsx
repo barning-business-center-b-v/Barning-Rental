@@ -4,7 +4,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { urlFor } from "@/sanity/lib/image";
 
-import AddToCartButton from "./add-to-cart-button";
+import AddToCartButton from "./product/add-to-cart-button";
 
 type Product = {
   name: string;
