@@ -3,7 +3,7 @@ import InquiryList from "./inquiry-list";
 
 export default async function ProductOrderCard() {
   const products = await client.fetch(`
-    *[_type == "product"]{ "slug": slug.current, name, "image": image.asset->url }
+    *[_type == "product"]{ "slug": slug.current, name, "image": image.asset->url,  "category": category->{ title, "slug": slug.current } }
   `);
 
   return <InquiryList products={products} />;

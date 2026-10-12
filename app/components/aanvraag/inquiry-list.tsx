@@ -1,9 +1,18 @@
 "use client";
 
-import { X } from "lucide-react";
 import { useInquiry } from "@/lib/inquiry-context";
+import { Badge } from "@/components/ui/badge";
+import Image from "next/image";
 
-type Product = { slug: string; name: string; image?: string };
+type Product = {
+  slug: string;
+  name: string;
+  image?: string;
+  category: {
+    title: string;
+    slug: string;
+  };
+};
 
 export default function InquiryList({ products }: { products: Product[] }) {
   const { items, loaded, remove } = useInquiry();
@@ -21,18 +30,25 @@ export default function InquiryList({ products }: { products: Product[] }) {
   return (
     <ul className="space-y-3">
       {selected.map((product) => (
-        <li
-          key={product.slug}
-          className="flex items-center justify-between rounded border p-3"
-        >
-          <span className="font-medium">{product.name}</span>
-          <button
-            onClick={() => remove(product.slug)}
-            aria-label={`${product.name} verwijderen`}
-            className="text-gray-500 hover:text-red-600"
-          >
-            <X className="h-4 w-4" />
-          </button>
+        <li key={product.slug} className="rounded border p-3">
+          <div className="flex items-center justify-between">
+            <div className="flex">
+              <div className="w-16 h-16 bg-navy rounded-sm object-cover border"></div>
+              <div className="px-4">
+                <Badge variant="secondary" className="bg-sky-100 text-sky-500">
+                  {product.category.title}
+                </Badge>
+                <p className="font-medium">{product.name}</p>
+              </div>
+            </div>
+            <button
+              onClick={() => remove(product.slug)}
+              aria-label={`${product.name} verwijderen`}
+              className="text-text-soft hover:text-foreground"
+            >
+              <span>verwijderen</span>
+            </button>
+          </div>
         </li>
       ))}
     </ul>
