@@ -5,7 +5,7 @@ export default function MijnAanvraag() {
   return (
     <main className="mx-auto max-w-7xl">
       <h1 className="text-h2 pt-16 pb-8">Uw aanvraag</h1>
-      <div className="flex justify-between">
+      <div className="flex gap-16">
         <ProductOrderCard />
         <Summary />
       </div>

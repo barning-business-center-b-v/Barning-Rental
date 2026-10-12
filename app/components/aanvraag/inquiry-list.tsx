@@ -29,29 +29,34 @@ export default function InquiryList({ products }: { products: Product[] }) {
   }
 
   return (
-    <ul className="space-y-3">
-      {selected.map((product) => (
-        <li key={product.slug} className="rounded border p-3">
-          <div className="flex items-center justify-between">
-            <div className="flex">
-              <div className="w-16 h-16 bg-navy rounded-sm object-cover border"></div>
-              <div className="px-4">
-                <Badge variant="secondary" className="bg-sky-100 text-sky-500">
-                  {product.category.title}
-                </Badge>
-                <p className="font-semibold ">{product.name}</p>
+    <div className="grow">
+      <ul className="space-y-3">
+        {selected.map((product) => (
+          <li key={product.slug} className="rounded border p-3">
+            <div className="flex items-center justify-between">
+              <div className="flex">
+                <div className="w-16 h-16 bg-navy rounded-sm object-cover border"></div>
+                <div className="px-4">
+                  <Badge
+                    variant="secondary"
+                    className="bg-sky-100 text-sky-500"
+                  >
+                    {product.category.title}
+                  </Badge>
+                  <p className="font-semibold ">{product.name}</p>
+                </div>
               </div>
+              <button
+                onClick={() => remove(product.slug)}
+                aria-label={`${product.name} verwijderen`}
+                className="text-text-soft hover:text-foreground"
+              >
+                <span>verwijderen</span>
+              </button>
             </div>
-            <button
-              onClick={() => remove(product.slug)}
-              aria-label={`${product.name} verwijderen`}
-              className="text-text-soft hover:text-foreground"
-            >
-              <span>verwijderen</span>
-            </button>
-          </div>
-        </li>
-      ))}
-    </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
