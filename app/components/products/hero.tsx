@@ -4,10 +4,10 @@ import { Button } from "@base-ui/react";
 export default function Hero() {
   return (
     <section>
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 md:grid-cols-2 md:gap-16 md:py-24 lg:px-8">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 py-16 md:grid-cols-2 md:gap-16 md:py-24">
         <div className="flex flex-col items-start">
           <p className="text-base font-semibold text-purple-deep">Huren</p>
-          <h1 className="mt-4 text-h1 tracking-tight md:text-5xl">
+          <h1 className="mt-4 text-4xl sm:text-h1 tracking-tight md:text-5xl">
             Communicatie voor elk evenement
           </h1>
           <p className="mt-6 max-w-md text-text-soft">
