@@ -6,6 +6,7 @@ import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
 
 import AddToCartButton from "@/app/components/products/product/add-to-cart-button";
+import ProductSpecifications from "@/app/components/products/product/spedifications";
 
 type Product = {
   name: string;
@@ -43,16 +44,16 @@ export default async function ProductPage({ params }: Props) {
   const mainImage = product.images?.[0];
 
   return (
-    <main>
-      <div className="mx-auto max-w-7xl px-6 lg:px-8 pt-16">
+    <main className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="pt-16">
         <p className="text-purple font-semibold">{product.category}</p>
         <h1 className="py-2 text-h2">{product.name}</h1>
       </div>
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 md:grid-cols-2 md:gap-16 md:py-8 lg:px-8">
+      <div className=" grid gap-12 md:grid-cols-2 md:gap-16 md:py-8">
         <div>
           {mainImage && (
             <Image
-              className="overflow-hidden rounded-2xl"
+              className="overflow-hidden rounded-2xl border"
               src={urlFor(mainImage).url()}
               alt={mainImage.alt ?? product.name}
               width={476}
@@ -61,12 +62,15 @@ export default async function ProductPage({ params }: Props) {
           )}
         </div>
         <div className="">
-          <h1 className="text-h3">{formatPrice(product.price)}</h1>
+          <h3 className="text-h3">{formatPrice(product.price)}</h3>
           <div className="py-6 text-sm">
             <PortableText value={product.body} />
           </div>
           <AddToCartButton slug={productSlug} />
         </div>
+      </div>
+      <div className="my-16">
+        <ProductSpecifications />
       </div>
     </main>
   );
