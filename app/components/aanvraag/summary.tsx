@@ -1,7 +1,16 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { client } from "@/sanity/lib/client";
+import SummaryTotal from "./summary-total";
 
-export default function Summary() {
+export default async function Summary() {
+  const products = await client.fetch(`
+    *[_type == "product"]{
+      "slug": slug.current,
+      price
+    }
+  `);
+
   return (
     <>
       <div className="self-start w-2/6 border p-8 rounded-md border-navy">
@@ -10,7 +19,7 @@ export default function Summary() {
           <ul>
             <li className="flex justify-between">
               <span>Artikelen</span>
-              <span>-</span>
+              <SummaryTotal products={products} />
             </li>
             <li className="flex justify-between">
               <span>Verzendkosten</span>
