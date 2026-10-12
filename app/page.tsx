@@ -14,7 +14,7 @@ export default function Home() {
         <h2 className="mx-auto grid max-w-7xl px-6 text-h2 md:text-3xl my-8">
           Wat wij doen
         </h2>
-        <div className="mx-auto max-w-7xl flex justify-between">
+        <div className="mx-auto max-w-7xl grid md:grid-cols-2">
           <InfoCard />
         </div>
       </div>

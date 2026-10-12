@@ -1,9 +1,9 @@
 export default function Maatwerk() {
   return (
     <>
-      <div className="flex justify-between mx-auto max-w-7xl py-16">
-        <div className="w-auto pr-32">
-          <h2 className="text-h2 pb-8">
+      <div className="flex flex-col gap-8 md:flex-row md:justify-between md:gap-0 mx-auto max-w-7xl px-6 py-16 lg:px-8">
+        <div className="w-auto md:pr-16 lg:pr-32">
+          <h2 className="text-3xl sm:text-h2 wrap-break-word pb-8">
             Complexe communicatie vraagt om maatwerk
           </h2>
           <p>
@@ -23,7 +23,7 @@ export default function Maatwerk() {
             contactpagina.
           </p>
         </div>
-        <div className="w-7xl overflow-hidden rounded-2xl bg-navy"></div>
+        <div className="h-64 w-full md:h-auto md:w-7xl overflow-hidden rounded-2xl bg-navy"></div>
       </div>
     </>
   );

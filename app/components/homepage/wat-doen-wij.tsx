@@ -7,7 +7,7 @@ export default function InfoCard() {
         <p className="pt-4 text-purple font-semibold">
           HULPVERLENING & ORGANISATIES
         </p>
-        <h3 className="text-h3">Voertuigcommunicatie</h3>
+        <h3 className="text-2xl lg:text-h3 wrap-break-word">Voertuigcommunicatie</h3>
         <p className="text-text-soft">
           Van advies en inbouw tot onderhoud en beheer van
           communicatieapparatuur in ambulances, brandweervoertuigen en andere
@@ -20,7 +20,7 @@ export default function InfoCard() {
       </Card>
       <Card className="rounded-sm m-6 px-8">
         <p className="pt-4 text-purple font-semibold">EVENEMENTEN</p>
-        <h3 className="text-h3">Portofoonverhuur</h3>
+        <h3 className="text-2xl lg:text-h3 wrap-break-word">Portofoonverhuur</h3>
         <p className="text-text-soft">
           Complete portofoonsets voor evenementen, bouwplaatsen en beveiliging.
           Geprogrammeerd, getest en klaar voor gebruik. vloten.

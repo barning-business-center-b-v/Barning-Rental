@@ -2,10 +2,10 @@ export default function Footer() {
   return (
     <>
       <footer className="bg-navy text-paper py-8">
-        <div className="mx-auto max-w-7xl">
-          <h1 className="text-h1">Barning Rental</h1>
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <h1 className="text-4xl sm:text-h1">Barning Rental</h1>
         </div>
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div>
             <div className="my-4">
               <p>De Roysloot</p>

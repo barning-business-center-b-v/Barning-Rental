@@ -9,7 +9,7 @@ export default function Hero() {
           <p className="text-sm font-medium text-purple-deep">
             SINDS 1980 · RIJNSBURG
           </p>
-          <h1 className="mt-4 text-h1 tracking-tight md:text-5xl">
+          <h1 className="mt-4 text-4xl sm:text-h1 tracking-tight md:text-5xl">
             Uw partner in tijdelijke communicatie
           </h1>
           <p className="mt-6 max-w-md text-text-soft">
@@ -21,7 +21,7 @@ export default function Hero() {
             <Link href="/aanvraag">Beschikbaarheid aanvragen</Link>
           </Button>
         </div>
-        <div className="relative aspect-4/5 w-3/4 h-120 overflow-hidden rounded-2xl bg-navy md:aspect-square lg:aspect-6/7">
+        <div className="relative aspect-4/5 w-full md:w-3/4 h-120 overflow-hidden rounded-2xl bg-navy md:aspect-square lg:aspect-6/7">
           dit is een foto
         </div>
       </div>
