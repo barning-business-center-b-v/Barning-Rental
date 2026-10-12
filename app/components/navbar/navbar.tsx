@@ -23,7 +23,7 @@ export default function NavBar() {
           <Button className="bg-purple hover:bg-purple-deep p-6">
             <Link
               className="text-lg font-semibold text-foreground"
-              href="/contact"
+              href="/mijn-aanvraag"
             >
               Mijn aanvraag
             </Link>
