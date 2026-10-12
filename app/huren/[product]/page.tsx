@@ -47,13 +47,13 @@ export default async function ProductPage({ params }: Props) {
     <main className="mx-auto max-w-7xl px-6 lg:px-8">
       <div className="pt-16">
         <p className="text-purple font-semibold">{product.category}</p>
-        <h1 className="py-2 text-h2">{product.name}</h1>
+        <h1 className="py-2 text-3xl sm:text-h2">{product.name}</h1>
       </div>
-      <div className=" grid gap-12 md:grid-cols-2 md:gap-16 md:py-8">
+      <div className=" grid gap-8 py-6 md:grid-cols-2 md:gap-16 md:py-8">
         <div>
           {mainImage && (
             <Image
-              className="overflow-hidden rounded-2xl border"
+              className="mx-auto overflow-hidden rounded-2xl border md:mx-0"
               src={urlFor(mainImage).url()}
               alt={mainImage.alt ?? product.name}
               width={476}
