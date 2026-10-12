@@ -10,11 +10,14 @@ import {
 
 const STORAGE_KEY = "barning-inquiry";
 
+export type InquiryItem = { slug: string; quantity: number };
+
 type InquiryContextValue = {
-  items: string[];
+  items: InquiryItem[];
   loaded: boolean;
   has: (slug: string) => boolean;
   toggle: (slug: string) => void;
+  setQuantity: (slug: string, quantity: number) => void;
   remove: (slug: string) => void;
   clear: () => void;
 };
@@ -22,14 +25,22 @@ type InquiryContextValue = {
 const InquiryContext = createContext<InquiryContextValue | null>(null);
 
 export function InquiryProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<string[]>([]);
+  const [items, setItems] = useState<InquiryItem[]>([]);
   const [loaded, setLoaded] = useState(false);
 
   // Load once on the client (localStorage doesn't exist on the server)
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setItems(JSON.parse(raw));
+      if (raw) {
+        // Older saves were a plain list of slugs
+        const parsed: (string | InquiryItem)[] = JSON.parse(raw);
+        setItems(
+          parsed.map((i) =>
+            typeof i == "string" ? { slug: i, quantity: 1 } : i,
+          ),
+        );
+      }
     } catch {}
     setLoaded(true);
   }, []);
@@ -44,12 +55,20 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
   const value: InquiryContextValue = {
     items,
     loaded,
-    has: (slug) => items.includes(slug),
+    has: (slug) => items.some((i) => i.slug == slug),
     toggle: (slug) =>
       setItems((prev) =>
-        prev.includes(slug) ? prev.filter((s) => s != slug) : [...prev, slug],
+        prev.some((i) => i.slug == slug)
+          ? prev.filter((i) => i.slug != slug)
+          : [...prev, { slug, quantity: 1 }],
       ),
-    remove: (slug) => setItems((prev) => prev.filter((s) => s != slug)),
+    setQuantity: (slug, quantity) =>
+      setItems((prev) =>
+        quantity < 1
+          ? prev.filter((i) => i.slug != slug)
+          : prev.map((i) => (i.slug == slug ? { ...i, quantity } : i)),
+      ),
+    remove: (slug) => setItems((prev) => prev.filter((i) => i.slug != slug)),
     clear: () => setItems([]),
   };
 

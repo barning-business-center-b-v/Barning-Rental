@@ -16,13 +16,16 @@ type Product = {
 };
 
 export default function InquiryList({ products }: { products: Product[] }) {
-  const { items, loaded, remove } = useInquiry();
+  const { items, loaded, remove, setQuantity } = useInquiry();
 
   // Wait until localStorage is read, to avoid flashing "empty"
   if (!loaded) return null;
 
-  // Keep only the products whose slug is in the list
-  const selected = products.filter((p) => items.includes(p.slug));
+  // Keep only the products whose slug is in the list, with their quantity
+  const selected = products.flatMap((p) => {
+    const item = items.find((i) => i.slug == p.slug);
+    return item ? [{ ...p, quantity: item.quantity }] : [];
+  });
 
   if (selected.length === 0) {
     return <p>Uw aanvraag is nog leeg.</p>;
@@ -46,13 +49,38 @@ export default function InquiryList({ products }: { products: Product[] }) {
                   <p className="font-semibold ">{product.name}</p>
                 </div>
               </div>
-              <button
-                onClick={() => remove(product.slug)}
-                aria-label={`${product.name} verwijderen`}
-                className="text-text-soft hover:text-foreground"
-              >
-                <span>verwijderen</span>
-              </button>
+              <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() =>
+                      setQuantity(product.slug, product.quantity - 1)
+                    }
+                    aria-label={`Minder ${product.name}`}
+                    className="h-8 w-8 rounded border hover:bg-muted"
+                  >
+                    −
+                  </button>
+                  <span className="w-6 text-center font-semibold">
+                    {product.quantity}
+                  </span>
+                  <button
+                    onClick={() =>
+                      setQuantity(product.slug, product.quantity + 1)
+                    }
+                    aria-label={`Meer ${product.name}`}
+                    className="h-8 w-8 rounded border hover:bg-muted"
+                  >
+                    +
+                  </button>
+                </div>
+                <button
+                  onClick={() => remove(product.slug)}
+                  aria-label={`${product.name} verwijderen`}
+                  className="text-text-soft hover:text-foreground"
+                >
+                  <span>verwijderen</span>
+                </button>
+              </div>
             </div>
           </li>
         ))}
