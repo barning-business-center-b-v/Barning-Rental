@@ -28,7 +28,7 @@ export default function InquiryList({ products }: { products: Product[] }) {
   });
 
   if (selected.length === 0) {
-    return <p>Uw aanvraag is nog leeg.</p>;
+    return <p className="grow">Uw aanvraag is nog leeg.</p>;
   }
 
   return (
@@ -36,9 +36,9 @@ export default function InquiryList({ products }: { products: Product[] }) {
       <ul className="space-y-3">
         {selected.map((product) => (
           <li key={product.slug} className="rounded border p-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex">
-                <div className="w-16 h-16 bg-navy rounded-sm object-cover border"></div>
+                <div className="w-16 h-16 shrink-0 bg-navy rounded-sm object-cover border"></div>
                 <div className="px-4">
                   <Badge
                     variant="secondary"
@@ -49,7 +49,7 @@ export default function InquiryList({ products }: { products: Product[] }) {
                   <p className="font-semibold ">{product.name}</p>
                 </div>
               </div>
-              <div className="flex items-center gap-4">
+              <div className="flex shrink-0 items-center justify-between gap-4">
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() =>

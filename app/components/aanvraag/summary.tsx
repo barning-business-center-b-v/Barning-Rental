@@ -13,7 +13,7 @@ export default async function Summary() {
 
   return (
     <>
-      <div className="self-start w-2/6 border p-8 rounded-md border-navy">
+      <div className="w-full shrink-0 border p-6 sm:p-8 lg:w-2/6 lg:self-start rounded-md border-navy">
         <h2 className="text-h3">Samenvatting</h2>
         <div className="py-8">
           <ul>
@@ -37,7 +37,7 @@ export default async function Summary() {
         </div>
 
         <div className="flex justify-center">
-          <Button className="bg-navy hover:bg-navy-ink py-6 px-12">
+          <Button className="bg-navy hover:bg-navy-ink py-6 px-4 w-full sm:w-auto sm:px-12 lg:w-full lg:px-4">
             <Link
               className="text-lg font-semibold text-paper"
               href="/mijn-aanvraag"
