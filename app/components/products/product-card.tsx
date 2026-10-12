@@ -40,7 +40,7 @@ export default function ProductCard({ p }: { p: Product }) {
             )}
           </div>
         </Link>
-        <CardContent className="space-y-2">
+        <CardContent className="flex flex-1 flex-col items-start gap-2">
           {p.category && (
             <Badge variant="secondary" className="bg-sky-50">
               {p.category.title}
@@ -49,7 +49,7 @@ export default function ProductCard({ p }: { p: Product }) {
           <Link href={`/huren/${p.slug}`}>
             <h3 className="font-semibold hover:underline">{p.name}</h3>
           </Link>
-          <p className="text-lg font-bold">{formatPrice(p.price)}</p>
+          <p className="mt-auto text-lg font-bold">{formatPrice(p.price)}</p>
         </CardContent>
         <CardFooter>
           <AddToCartButton slug={p.slug} />
