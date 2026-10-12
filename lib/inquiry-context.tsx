@@ -12,6 +12,7 @@ const STORAGE_KEY = "barning-inquiry";
 
 type InquiryContextValue = {
   items: string[];
+  loaded: boolean;
   has: (slug: string) => boolean;
   toggle: (slug: string) => void;
   remove: (slug: string) => void;
@@ -42,6 +43,7 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
 
   const value: InquiryContextValue = {
     items,
+    loaded,
     has: (slug) => items.includes(slug),
     toggle: (slug) =>
       setItems((prev) =>
