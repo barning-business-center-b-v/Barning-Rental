@@ -9,11 +9,13 @@ export default function Summary() {
         <div className="py-8">
           <ul>
             <li className="flex justify-between">
-              <span>naam product</span>
-              <span>aantal</span>
+              <span>Artikelen</span>
+              <span>-</span>
             </li>
-          </ul>
-          <ul>
+            <li className="flex justify-between">
+              <span>Verzendkosten</span>
+              <span>-</span>
+            </li>
             <li className="flex justify-between">
               <span>Periode</span>
               <span>-</span>
