@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { NavLink } from "./nav-link";
 import { navLinks } from "./links";
+import { MobileNav } from "./mobile-nav";
 
 export default function NavBar() {
   return (
@@ -30,6 +31,7 @@ export default function NavBar() {
               Mijn aanvraag
             </Link>
           </Button>
+          <MobileNav />
         </div>
       </div>
     </>
