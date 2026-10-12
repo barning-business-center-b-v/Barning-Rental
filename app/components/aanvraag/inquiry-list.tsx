@@ -3,11 +3,12 @@
 import { useInquiry } from "@/lib/inquiry-context";
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
+import { urlFor } from "@/sanity/lib/image";
 
 type Product = {
   slug: string;
   name: string;
-  image?: string;
+  image?: any;
   category: {
     title: string;
     slug: string;
@@ -38,7 +39,7 @@ export default function InquiryList({ products }: { products: Product[] }) {
                 <Badge variant="secondary" className="bg-sky-100 text-sky-500">
                   {product.category.title}
                 </Badge>
-                <p className="font-medium">{product.name}</p>
+                <p className="font-semibold ">{product.name}</p>
               </div>
             </div>
             <button
