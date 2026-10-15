@@ -5,20 +5,29 @@ import Image from "next/image";
 export default function About() {
   return (
     <>
-      <main className="mx-auto max-w-7xl">
+      <main className="mx-auto max-w-7xl px-6 lg:px-8">
         <h1 className="text-h1 py-16">Over Ons</h1>
-        <div>
-          {
-            //FIXME: huidige foto heeft geen transparante randen
-          }
+        {
+          // De foto heeft een witte rand met afgeronde hoeken in het bestand
+          // zelf; die wordt hier weggesneden zodat alleen de foto zichtbaar is.
+        }
+        <div className="relative aspect-1858/550 overflow-hidden rounded-[3%/10%] bg-navy shadow-lg">
           <Image
+            className="absolute max-w-none"
+            style={{
+              width: "103.34%",
+              height: "auto",
+              left: "-1.67%",
+              top: "-4.55%",
+            }}
             src={hero}
             alt="Barning kantoorgebouw"
             placeholder="blur"
+            sizes="(min-width: 1280px) 1300px, 105vw"
             priority
           />
         </div>
-        <div>
+        <div className="py-8">
           <p className="py-4">
             Barning Rental is onderdeel van{" "}
             <a

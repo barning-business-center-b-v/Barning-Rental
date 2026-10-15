@@ -1,10 +1,21 @@
 import Link from "next/link";
+import Image from "next/image";
+import SectionImage from "@/public/verhuuroplossingen_foto.jpg";
 
 export default function OverBarning() {
   return (
     <>
       <div className="flex flex-col gap-8 md:flex-row md:justify-between md:gap-0 mx-auto max-w-7xl px-6 py-16 lg:px-8">
-        <div className="h-64 w-full md:h-auto md:w-7xl overflow-hidden rounded-2xl bg-navy"></div>
+        <div className="relative aspect-4/3 w-full shrink-0 overflow-hidden rounded-2xl bg-navy shadow-lg md:aspect-auto md:min-h-96 md:w-1/2">
+          <Image
+            className="object-cover"
+            src={SectionImage}
+            alt="verhuuroplossingen"
+            placeholder="blur"
+            fill
+            sizes="(min-width: 1280px) 608px, (min-width: 768px) 50vw, 100vw"
+          />
+        </div>
         <div className="w-auto md:pl-16 lg:pl-32">
           <h2 className="text-3xl sm:text-h2 wrap-break-word pb-8">
             Verhuuroplossingen voor betrouwbare communicatie.

@@ -1,3 +1,6 @@
+import Image from "next/image";
+import MaatwerkImage from "@/public/maatwerk-placeholder.jpeg";
+
 export default function Maatwerk() {
   return (
     <>
@@ -23,7 +26,16 @@ export default function Maatwerk() {
             contactpagina.
           </p>
         </div>
-        <div className="h-64 w-full md:h-auto md:w-7xl overflow-hidden rounded-2xl bg-navy"></div>
+        <div className="relative aspect-4/3 w-full shrink-0 overflow-hidden rounded-2xl bg-navy shadow-lg md:aspect-auto md:min-h-96 md:w-1/2">
+          <Image
+            className="object-cover"
+            src={MaatwerkImage}
+            alt="communicatiemedewerker"
+            placeholder="blur"
+            fill
+            sizes="(min-width: 1280px) 608px, (min-width: 768px) 50vw, 100vw"
+          />
+        </div>
       </div>
     </>
   );
