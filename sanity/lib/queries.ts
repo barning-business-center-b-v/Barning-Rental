@@ -39,6 +39,15 @@ export const REFERENTIES_QUERY = defineQuery(`*[_type == "referentie"] | order(o
   featured
 }`)
 
+export type ReferentieLogoItem = Pick<Referentie, '_id' | 'name' | 'logo'>
+
+// First five referenties for the logo strip on the homepage
+export const REFERENTIE_LOGOS_QUERY = defineQuery(`*[_type == "referentie" && defined(logo.asset)] | order(order asc) [0...5] {
+  _id,
+  name,
+  logo { asset->{ _id, url, metadata { dimensions } }, alt }
+}`)
+
 export type ReferentiesPagina = {
   title: string | null
   intro: string | null

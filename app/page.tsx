@@ -5,6 +5,9 @@ import Maatwerk from "./components/homepage/maatwerk";
 import OverBarning from "./components/homepage/over-barning";
 import FeaturedProducts from "./components/homepage/featured-products";
 
+// Re-fetch the client logos from Sanity at most once per minute.
+export const revalidate = 60;
+
 export default function Home() {
   return (
     <>
