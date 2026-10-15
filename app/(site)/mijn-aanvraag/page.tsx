@@ -1,6 +1,6 @@
 import Link from "next/link";
-import ProductOrderCard from "../components/aanvraag/product-order-card";
-import Summary from "../components/aanvraag/summary";
+import ProductOrderCard from "../../components/aanvraag/product-order-card";
+import Summary from "../../components/aanvraag/summary";
 
 export default function MijnAanvraag() {
   return (

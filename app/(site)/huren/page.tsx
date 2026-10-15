@@ -1,5 +1,5 @@
 import Hero from "@/app/components/products/hero";
-import ProductCatalog from "../components/products/product-catalog";
+import ProductCatalog from "../../components/products/product-catalog";
 import { client } from "@/sanity/lib/client";
 
 type Product = {

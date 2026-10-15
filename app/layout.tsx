@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
-import NavBar from "./components/navbar/navbar";
-import ServiceBar from "./components/service-bar";
-import Footer from "./components/footer";
-import { InquiryProvider } from "@/lib/inquiry-context";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -28,14 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${fraunces.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-dvh flex flex-col" suppressHydrationWarning>
-        <ServiceBar />
-        <header className="sticky top-0 z-50 w-full bg-navy ">
-          <NavBar />
-        </header>
-        <main className="flex-1">
-          <InquiryProvider>{children}</InquiryProvider>
-        </main>
-        <Footer />
+        {children}
       </body>
     </html>
   );
