@@ -1,0 +1,62 @@
+old_path,old_query,new_path,match_confidence,reason
+/,,/,high,"Homepage; same path on new site, no redirect needed"
+/voorwaarden,,/,none,No terms page on new site -> homepage (review decision)
+/overons,,/over-ons,high,Over ons -> Over Ons (renamed slug)
+/contact,,/contact,high,"Contact page; same path on new site, no redirect needed"
+/veiligwinkelen,,/,none,Webshop 'veilig winkelen' page has no equivalent (no online checkout anymore); proposed homepage
+/bezorgopties,,/,none,Levering/delivery info; no equivalent -> homepage (review decision)
+/klantenservice,,/contact,medium,Klantenservice (customer service info) -> Contact; no dedicated service page
+/portofoons,,/huren,medium,'Waarom portofoons huren?' landing page -> rental overview 'Portofoons huren'
+/portobox,,/huren,medium,Portobox overview (covers 400 and 600 series) -> rental overview listing both
+/relaties,,/referenties,high,Relaties (trouwe klanten) -> Referenties; already in next.config.ts
+/walkietalkie,,/huren,medium,'Een walkie talkie of portofoon huren?' landing page -> rental overview
+/bereikbaarbarning,,/contact,medium,Bereikbaarheid (opening hours/reachability) -> Contact page with address/direct contact
+/kennisbank,,/,none,Knowledge base index; no kennisbank on new site -> homepage (review decision)
+/kennisbank/alles-over-portofoons,,/,low,Kennisbank article without a real counterpart -> homepage (review: low/none info pages -> /)
+/kennisbank/alles-over-verkeershesjes,,/,low,Kennisbank article without a real counterpart -> homepage (review: low/none info pages -> /)
+/kennisbank/iso-9001,,/,none,ISO certification article; no equivalent -> homepage (review decision)
+/kennisbank/iso-14001,,/,none,ISO certification article; no equivalent -> homepage (review decision)
+/kennisbank/iso-27001,,/,none,ISO certification article; no equivalent -> homepage (review decision)
+/kennisbank/bloemencorso,,/,low,Kennisbank article without a real counterpart -> homepage (review: low/none info pages -> /)
+/kennisbank/icom,,/,low,Kennisbank article without a real counterpart -> homepage (review: low/none info pages -> /)
+/kennisbank/alles-over-portobox,,/,low,Kennisbank article without a real counterpart -> homepage (review: low/none info pages -> /)
+/spreeksleuteltbv400-serie,,/huren/spreeksleutel-t-b-v-400-serie,high,Same product: Spreeksleutel t.b.v. 400 serie
+/oortelefoon-met-luchtslang-35-mm-jack,,/huren/oortelefoon-3-5-mm-jack,high,"Eartube oortelefoon 3,5 mm jack for spreeksleutels = new 'Oortelefoon 3,5 mm jack, geschikt voor alle spreeksleutels'"
+/headset-met-microfoon-tbv-300-serie-en-400-serie,,/huren/headset-met-microfoon,high,Same product: C-oortelefoon met microfoon for 400 serie (new text matches old meta description)
+/headset-35-mm-jack,,/huren,low,"'Headset 3,5 mm jack t.b.v. Spreeksleutel'; no reliable product match -> rental overview (review: unmatched products -> /huren)"
+/portobox400serie10radiosinflightcase,,/huren/portobox-400-serie-10-radio-s-in-flightcase,high,Same product: Portobox 400 serie 10 radio's in flightcase
+/lte-portofoon--3g4g--serie-600,,/huren/portobox-600-serie-lte-10-radio-s-in-flightcase,medium,Single LTE portofoon 600 serie; only offered as part of the Portobox 600 set now
+/portobox-600-serie-lte--10-radios-in-flightcase,,/huren/portobox-600-serie-lte-10-radio-s-in-flightcase,high,Same product: Portobox 600 serie LTE 10 radio's in flightcase
+/basisstation-digitaal,,/huren,none,Basisstation no longer offered; parent = rental overview
+/uhf-repeater--steunzender,,/huren,none,UHF repeater no longer offered; parent = rental overview
+/staaflantaarn-met-oranje-kegel,,/huren,none,Staaflantaarn no longer offered (was in Verkeersregelaars); parent = rental overview
+/verkeershesjes,,/huren/verkeershesje,high,Same product: Verkeershesjes -> Verkeershesje
+/spreeksleutel-tbv-600-serie,,/huren/spreeksleutel-t-b-v-600-serie,high,Same product: Spreeksleutel t.b.v. 600 Serie
+/uhf-repeater,,/huren,none,UHF repeater no longer offered; parent = rental overview
+/luchtslang-met-microfoon-tbv-600-serie,,/huren,none,No air-tube mic for 600 serie on new site; parent = rental overview
+/oortelefoon-met-microfoon-tbv-600-serie,,/huren,low,'Headset t.b.v. 600 Serie'; no reliable product match (new headset is for the 400 serie) -> rental overview (review: unmatched products -> /huren)
+/hoofdtelefoon-tbv-landelijk-bereik-portofoons,,/huren,none,No hoofdtelefoon on new site; parent = rental overview
+/portofoons-lokaal,,/huren,medium,Category 'Portobox lokaal bereik' (new category 'Lokaal' has no own URL) -> rental overview
+/straalverbindingen,,/huren,none,Non-portofoon rental category (AV/power/network) not on new site; parent = rental overview
+/video-kabels,,/huren,none,Non-portofoon rental category (AV/power/network) not on new site; parent = rental overview
+/splitters--converters,,/huren,none,Non-portofoon rental category (AV/power/network) not on new site; parent = rental overview
+/wifi-netwerken,,/huren,none,Non-portofoon rental category (AV/power/network) not on new site; parent = rental overview
+/audio-converters--reportage-sets,,/huren,none,Non-portofoon rental category (AV/power/network) not on new site; parent = rental overview
+/verkeersregelaars,,/huren,medium,Category 'Verkeersregelaars uitrusting' (new category 'Uitrusting' has no own URL) -> rental overview
+/audio-kabels,,/huren,none,Non-portofoon rental category (AV/power/network) not on new site; parent = rental overview
+/100-volts-systemen--versterkers,,/huren,none,Non-portofoon rental category (AV/power/network) not on new site; parent = rental overview
+/microfoons,,/huren,none,Non-portofoon rental category (AV/power/network) not on new site; parent = rental overview
+/netwerk-kabels,,/huren,none,Non-portofoon rental category (AV/power/network) not on new site; parent = rental overview
+/portofoons-landelijk,,/huren,medium,Category 'Portobox landelijk bereik' (new category 'Landelijk' has no own URL) -> rental overview
+/400-volt-kabels-en-verdelers,,/huren,none,Non-portofoon rental category (AV/power/network) not on new site; parent = rental overview
+/63-ampere-400-volt,,/huren,none,Non-portofoon rental category (AV/power/network) not on new site; parent = rental overview
+/32-ampere-400-volt,,/huren,none,Non-portofoon rental category (AV/power/network) not on new site; parent = rental overview
+/16-ampere-400-volt,,/huren,none,Non-portofoon rental category (AV/power/network) not on new site; parent = rental overview
+/16-ampere-220-volt,,/huren,none,Non-portofoon rental category (AV/power/network) not on new site; parent = rental overview
+/account/login,,/,none,ACCOUNT: no login on new site -> homepage
+/shoppingcart/shopcart,,/mijn-aanvraag,medium,CART: webshop cart -> inquiry list (Mijn aanvraag)
+/home/about,,/over-ons,high,Legacy MVC route; old site 302s to /overons. One hop to final destination
+/home/delivery,,/,none,Legacy route; old site 302s to /bezorgopties -> homepage
+/home/safeshop,,/,none,Legacy route; old site 302s to /veiligwinkelen
+/home/customerservice,,/contact,medium,Legacy route; old site 302s to /klantenservice
+/communicatie--portofoons--mobilofoons,,/huren,medium,Legacy category URL; old site 302s to /portofoons-lokaal. One hop to final destination
