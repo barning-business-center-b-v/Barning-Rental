@@ -1,7 +1,6 @@
 export const navLinks = [
     {href: "/huren", label: "Huren"},
-    {href: "/keuzehulp", label: "Keuzehulp"},
-    {href: "/maatwerk", label: "Maatwerk"},
     {href: "/over-ons", label: "Over Ons"},
+    {href: "referenties", label: "Referenties"},
     {href: "/contact", label: "Contact"},
 ] as const;
