@@ -9,9 +9,9 @@ export default function NavBar() {
     <>
       <div className="mx-auto px-4 h-16 flex items-center justify-between">
         <Link href="/">
-          <h1 className="text-paper tracking-tight whitespace-nowrap">
+          <span className="font-serif text-paper tracking-tight whitespace-nowrap">
             Barning Rental
-          </h1>
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-4 whitespace-nowrap md:flex lg:gap-6">
