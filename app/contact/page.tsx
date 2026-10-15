@@ -29,8 +29,19 @@ const routeUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURI
   `${company.name}, ${fullAddress}`,
 )}`;
 
-function mapEmbedUrl({ latitude, longitude }: { latitude: number; longitude: number }) {
-  const bbox = [longitude - 0.006, latitude - 0.003, longitude + 0.006, latitude + 0.003].join(",");
+function mapEmbedUrl({
+  latitude,
+  longitude,
+}: {
+  latitude: number;
+  longitude: number;
+}) {
+  const bbox = [
+    longitude - 0.006,
+    latitude - 0.003,
+    longitude + 0.006,
+    latitude + 0.003,
+  ].join(",");
   return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${latitude},${longitude}`;
 }
 
@@ -90,7 +101,7 @@ export default function Contact() {
           online.
         </p>
         <Link
-          href="/mijn-aanvraag"
+          href="/huren"
           className="mt-6 inline-flex items-center justify-center rounded-lg bg-purple px-6 py-4 text-lg font-semibold text-foreground transition-colors hover:bg-purple-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
         >
           Start uw aanvraag
@@ -152,70 +163,42 @@ export default function Contact() {
             )}
           </dl>
           <p className="mt-6 border-l-4 border-purple-deep pl-4">
-            <strong>Spoed of nog vandaag nodig?</strong> Bel ons direct op{" "}
-            <a href={company.phone.href} className={textLink}>
-              {company.phone.display}
-            </a>
-            .
+            <strong>Spoed of nog vandaag nodig?</strong> Bel ons dan in plaats
+            van te mailen, zodat wij direct kunnen schakelen.
           </p>
         </section>
 
-        <section
-          aria-labelledby="voertuigen-heading"
-          className="rounded-md border border-line bg-paper p-6 sm:p-8"
-        >
-          <h2 id="voertuigen-heading" className="text-h4">
-            Communicatie in voertuigen
+        <section aria-labelledby="adres-heading">
+          <h2 id="adres-heading" className="text-h4">
+            Adres
           </h2>
-          <p className="mt-6">
-            Voor inbouw, onderhoud en service van communicatieapparatuur in
-            ambulances, brandweervoertuigen en andere hulpverleningsvoertuigen
-            neemt u telefonisch of per e-mail contact met ons op.
-          </p>
-          <p className="mt-4">
-            Storing melden? Bel tijdens kantooruren{" "}
-            <a href={company.phone.href} className={textLink}>
-              {company.phone.display}
-            </a>{" "}
-            of mail naar{" "}
-            <a href={`mailto:${company.email}`} className={`break-all ${textLink}`}>
-              {company.email}
-            </a>
-            .
-          </p>
+          <address className="mt-4 not-italic">
+            {company.name}
+            <br />
+            {company.address.street}
+            <br />
+            {company.address.postalCode} {company.address.city}
+          </address>
+          <a
+            href={routeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`mt-4 inline-block ${textLink}`}
+          >
+            Route plannen
+            <span className="sr-only"> (opent in een nieuw venster)</span>
+          </a>
+          {company.geo && (
+            <iframe
+              title={`Kaart met de locatie van ${company.name}`}
+              src={mapEmbedUrl(company.geo)}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              className="mt-6 h-72 w-full rounded-md border border-line sm:h-96"
+            />
+          )}
         </section>
       </div>
-
-      <section aria-labelledby="adres-heading" className="mt-12">
-        <h2 id="adres-heading" className="text-h4">
-          Adres
-        </h2>
-        <address className="mt-4 not-italic">
-          {company.name}
-          <br />
-          {company.address.street}
-          <br />
-          {company.address.postalCode} {company.address.city}
-        </address>
-        <a
-          href={routeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`mt-4 inline-block ${textLink}`}
-        >
-          Route plannen
-          <span className="sr-only"> (opent in een nieuw venster)</span>
-        </a>
-        {company.geo && (
-          <iframe
-            title={`Kaart met de locatie van ${company.name}`}
-            src={mapEmbedUrl(company.geo)}
-            loading="lazy"
-            referrerPolicy="no-referrer"
-            className="mt-6 h-72 w-full rounded-md border border-line sm:h-96"
-          />
-        )}
-      </section>
     </div>
   );
 }
