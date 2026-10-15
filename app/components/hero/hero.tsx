@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Button } from "@base-ui/react";
+import Image from "next/image";
+import HeroImage from "@/public/barning_office.jpg";
 
 export default function Hero() {
   return (
@@ -21,8 +23,17 @@ export default function Hero() {
             <Link href="/aanvraag">Beschikbaarheid aanvragen</Link>
           </Button>
         </div>
-        <div className="relative aspect-4/5 w-full md:w-3/4 h-120 overflow-hidden rounded-2xl bg-navy md:aspect-square lg:aspect-6/7">
-          dit is een foto
+        <div className="relative aspect-4/3 w-full overflow-hidden rounded-2xl bg-navy shadow-xl ring-1 ring-navy/10 md:aspect-4/5 md:max-w-md md:justify-self-end">
+          <Image
+            src={HeroImage}
+            alt="Barning kantoorgebouw"
+            fill
+            placeholder="blur"
+            fetchPriority="high"
+            loading="eager"
+            sizes="(min-width: 768px) 28rem, 100vw"
+            className="object-cover"
+          />
         </div>
       </div>
     </section>
