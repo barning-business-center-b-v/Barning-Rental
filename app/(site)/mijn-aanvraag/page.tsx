@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
+import { company } from "@/lib/company";
+
 import Link from "next/link";
 import ProductOrderCard from "../../components/aanvraag/product-order-card";
 import Summary from "../../components/aanvraag/summary";
+
+export const metadata: Metadata = {
+  title: "Mijn aanvraag",
+  description: "Bekijk en verstuur je aanvraag bij Barning Rental.",
+  robots: { index: false, follow: false },
+};
 
 export default function MijnAanvraag() {
   return (

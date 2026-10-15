@@ -13,8 +13,16 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Barning Rental",
+  title: {
+    default: "Barning Rental | Portofoons huren",
+    template: "%s | Barning Rental",
+  },
   description: "Uw partner in tijdelijke communicatie",
+  openGraph: {
+    siteName: "Barning Rental",
+    locale: "nl_NL",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

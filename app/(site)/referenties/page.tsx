@@ -28,8 +28,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = pagina?.seoDescription || fallbackDescription;
 
   return {
-    title: fallbackTitle,
-    description,
+    title: "Referenties",
+    description:
+      "Ontdek voor welke organisaties en evenementen Barning Rental communicatiemiddelen heeft geleverd.",
     alternates: { canonical: url },
     openGraph: {
       title: fallbackTitle,
@@ -214,9 +215,7 @@ export default async function Referenties() {
             Referenties
           </p>
         )}
-        <h1 className="text-h2 sm:text-h1">
-          {pagina?.title || "Referenties"}
-        </h1>
+        <h1 className="text-h2 sm:text-h1">{pagina?.title || "Referenties"}</h1>
         {pagina?.intro && (
           <p className="mt-4 max-w-3xl text-lg text-text-soft">
             {pagina.intro}

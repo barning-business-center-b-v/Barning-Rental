@@ -2,23 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { company, fullAddress } from "@/lib/company";
 
-const title = "Contact | Barning Rental";
-const description =
-  "Neem contact op met Barning Rental in Rijnsburg. Bel of mail voor portofoonverhuur, service of communicatie in hulpverleningsvoertuigen.";
-const url = `${company.url}/contact`;
-
 export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: url },
-  openGraph: {
-    title,
-    description,
-    url,
-    siteName: company.name,
-    locale: "nl_NL",
-    type: "website",
-  },
+  title: "Contact",
+  description:
+    "Neem contact op met Barning Rental voor vragen, advies of een offerte op maat.",
+  alternates: { canonical: "/contact" },
 };
 
 const focusRing =

@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
+import { company } from "@/lib/company";
 import Link from "next/link";
 import hero from "@/public/Header_Over_Ons.jpg";
 import Image from "next/image";
+
+export const metadata: Metadata = {
+  title: "Over ons",
+  description:
+    "Leer Barning Rental kennen: onze achtergrond, ervaring en werkwijze in communicatieoplossingen.",
+  alternates: { canonical: "/over-ons" },
+};
 
 export default function About() {
   return (
