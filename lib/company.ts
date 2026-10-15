@@ -35,7 +35,7 @@ type Company = {
 
 export const company: Company = {
   name: "Barning Rental",
-  legalName: "Barning", // TODO: confirm the legal entity name registered under the KvK number
+  legalName: "Lelieveld Communicatie B.V.",
   url: "https://www.barningrental.nl",
   phone: {
     display: "070-5142222",
@@ -49,7 +49,7 @@ export const company: Company = {
     city: "Rijnsburg",
     country: "NL",
   },
-  geo: null, // TODO: add coordinates, e.g. { latitude: 52.xxxx, longitude: 4.xxxx }
+  geo: {latitude:52.20931616028566, longitude:4.445143136289799},
   kvk: "27195419",
   btw: "NL8099.27.846.B01",
   iban: "NL21INGB0693434600",
