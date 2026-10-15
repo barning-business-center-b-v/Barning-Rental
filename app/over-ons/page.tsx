@@ -1,11 +1,23 @@
 import Link from "next/link";
+import hero from "@/public/Header_Over_Ons.jpg";
+import Image from "next/image";
 
 export default function About() {
   return (
     <>
       <main className="mx-auto max-w-7xl">
         <h1 className="text-h1 py-16">Over Ons</h1>
-        <div></div>
+        <div>
+          {
+            //FIXME: huidige foto heeft geen transparante randen
+          }
+          <Image
+            src={hero}
+            alt="Barning kantoorgebouw"
+            placeholder="blur"
+            priority
+          />
+        </div>
         <div>
           <p className="py-4">
             Barning Rental is onderdeel van{" "}
