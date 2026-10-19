@@ -20,7 +20,7 @@ export default function Hero() {
             klaar voor gebruik zodra u aankomt.
           </p>
           <Button className="mt-8 p-2 bg-navy text-paper rounded-sm">
-            <Link href="/aanvraag">Beschikbaarheid aanvragen</Link>
+            <Link href="/huren">Beschikbaarheid aanvragen</Link>
           </Button>
         </div>
         <div className="relative aspect-4/3 w-full overflow-hidden rounded-2xl bg-navy shadow-xl ring-1 ring-navy/10 md:aspect-4/5 md:max-w-md md:justify-self-end">
