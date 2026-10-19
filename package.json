@@ -13,6 +13,7 @@
     "@react-email/render": "^2.1.1",
     "@sanity/image-url": "^2.1.1",
     "@sanity/vision": "^5.31.2",
+    "@vercel/analytics": "^2.0.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.3.0",
     "lucide-react": "^1.47.0",
