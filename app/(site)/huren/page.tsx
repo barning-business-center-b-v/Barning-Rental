@@ -1,19 +1,13 @@
 import type { Metadata } from "next";
-import { company, fullAddress } from "@/lib/company";
-
 import Hero from "@/app/components/products/hero";
 import ProductCatalog from "../../components/products/product-catalog";
 import { client } from "@/sanity/lib/client";
 
-const title = "Portofoons huren";
-const description =
-  "Bekijk ons verhuuraanbod van portofoons en accessoires. Stel je selectie samen en vraag een offerte aan.";
-const url = `${company.url}/contact`;
-
 export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/" },
+  title: "Portofoons huren",
+  description:
+    "Bekijk ons verhuuraanbod van portofoons en accessoires. Stel je selectie samen en vraag een offerte aan.",
+  alternates: { canonical: "/huren" },
 };
 
 type Product = {

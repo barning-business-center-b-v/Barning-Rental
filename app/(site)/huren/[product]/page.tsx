@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { cache } from "react";
 import { client } from "@/sanity/lib/client";
 import { SanityImageSource } from "@sanity/image-url";
 import { PortableText, PortableTextBlock } from "next-sanity";
@@ -14,6 +16,8 @@ type Product = {
   images?: (SanityImageSource & { alt?: string })[];
   body?: PortableTextBlock[];
   price: number;
+  summary?: string;
+  seo?: { title?: string; description?: string; noIndex?: boolean };
 };
 
 type Props = {
@@ -31,14 +35,35 @@ const query = `*[_type == "product" && slug.current == $slug][0]{
     "category": category->title,
     images,
     price,
+    summary,
+    seo,
     body}`;
+
+// Memoized so generateMetadata and the page share a single Sanity request.
+const getProduct = cache((slug: string) =>
+  client.fetch<Product | null>(query, { slug }),
+);
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { product: productSlug } = await params;
+  const product = await getProduct(productSlug);
+  if (!product) return {};
+
+  return {
+    // A Sanity SEO title is used as-is; the fallback goes through the layout template.
+    title: product.seo?.title
+      ? { absolute: product.seo.title }
+      : `${product.name} huren`,
+    description: product.seo?.description || product.summary,
+    alternates: { canonical: `/huren/${productSlug}` },
+    ...(product.seo?.noIndex && { robots: { index: false, follow: false } }),
+  };
+}
 
 export default async function ProductPage({ params }: Props) {
   const { product: productSlug } = await params;
 
-  const product = await client.fetch<Product | null>(query, {
-    slug: productSlug,
-  });
+  const product = await getProduct(productSlug);
 
   if (!product) notFound();
   const mainImage = product.images?.[0];

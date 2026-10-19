@@ -1,19 +1,6 @@
-import type { Metadata } from "next";
-import { company } from "@/lib/company";
 import Link from "next/link";
 import Image from "next/image";
 import SectionImage from "@/public/verhuuroplossingen_foto.jpg";
-
-const title = "Over ons | Barning Rental";
-const description =
-  "Neem contact op met Barning Rental in Rijnsburg. Bel of mail voor portofoonverhuur, service of communicatie in hulpverleningsvoertuigen.";
-const url = `${company.url}/contact`;
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: url },
-};
 
 export default function OverBarning() {
   return (

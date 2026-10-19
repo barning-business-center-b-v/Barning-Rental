@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
+import { company } from "@/lib/company";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -13,13 +14,15 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  // Lets pages use relative URLs (e.g. canonical: "/contact").
+  metadataBase: new URL(company.url),
   title: {
     default: "Barning Rental | Portofoons huren",
     template: "%s | Barning Rental",
   },
   description: "Uw partner in tijdelijke communicatie",
   openGraph: {
-    siteName: "Barning Rental",
+    siteName: company.name,
     locale: "nl_NL",
     type: "website",
   },

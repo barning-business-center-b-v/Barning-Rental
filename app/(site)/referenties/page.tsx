@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { cache } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { company } from "@/lib/company";
 import { client } from "@/sanity/lib/client";
 import { urlFor } from "@/sanity/lib/image";
 import {
@@ -14,32 +14,21 @@ import {
 // Re-fetch from Sanity at most once per minute, so edits in the Studio show up within ~60s.
 export const revalidate = 60;
 
-const fallbackTitle = "Trouwe klanten van Barning Rental";
 const fallbackDescription =
-  "Barning Rental, voorheen Lelieveld Communicatie BV, heeft sinds jaar en dag vele trouwe relaties. Klanten die al meer dan 20 jaar huren.";
-const url = `${company.url}/referenties`;
+  "Ontdek voor welke organisaties en evenementen Barning Rental communicatiemiddelen heeft geleverd.";
 
-function getPagina() {
-  return client.fetch<ReferentiesPagina>(REFERENTIES_PAGINA_QUERY);
-}
+// Memoized so generateMetadata and the page share a single Sanity request.
+const getPagina = cache(() =>
+  client.fetch<ReferentiesPagina>(REFERENTIES_PAGINA_QUERY),
+);
 
 export async function generateMetadata(): Promise<Metadata> {
   const pagina = await getPagina();
-  const description = pagina?.seoDescription || fallbackDescription;
 
   return {
     title: "Referenties",
-    description:
-      "Ontdek voor welke organisaties en evenementen Barning Rental communicatiemiddelen heeft geleverd.",
-    alternates: { canonical: url },
-    openGraph: {
-      title: fallbackTitle,
-      description,
-      url,
-      siteName: company.name,
-      locale: "nl_NL",
-      type: "website",
-    },
+    description: pagina?.seoDescription || fallbackDescription,
+    alternates: { canonical: "/referenties" },
   };
 }
 
@@ -61,7 +50,7 @@ function Logo({
   sizes: string;
 }) {
   return (
-    <div className="relative aspect-[3/2] w-full overflow-hidden rounded-sm bg-paper">
+    <div className="relative aspect-3/2 w-full overflow-hidden rounded-sm bg-paper">
       {logo?.asset && (
         <Image
           // SVGs are served as-is by Sanity and can't go through the Next image optimizer
