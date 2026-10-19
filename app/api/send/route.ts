@@ -1,4 +1,3 @@
-import { EmailTemplate } from "@/app/components/email-template";
 import { Resend } from "resend";
 import process from "process";
 
@@ -9,8 +8,12 @@ export async function POST() {
     const { data, error } = await resend.emails.send({
       from: process.env.MAIL_FROM!,
       to: [process.env.MAIL_TO!],
-      subject: 'Aanvraag Barning Rental',
-      react: EmailTemplate({ firstName: 'John' }),
+      template: {
+        id:'aanvraag-bevestiging',
+        variables: {
+            
+        }
+      }
     });
 
     if (error) {
