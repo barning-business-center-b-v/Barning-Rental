@@ -1,0 +1,97 @@
+// Single source of truth for validating an inquiry.
+// Used by the CustomerInfoForm (client) and the /api/send route (server).
+
+import { z } from "zod";
+
+/** Today as YYYY-MM-DD in Dutch time, so client and server agree on "today". */
+export function todayInNL() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Amsterdam",
+  }).format(new Date());
+}
+
+// 1234 AB (space optional, letters SA/SD/SS are not used in NL postcodes)
+const POSTCODE = /^[1-9][0-9]{3} ?(?!SA|SD|SS)[A-Z]{2}$/;
+
+// Mobile and landline numbers: 06-12345678, 0612345678, +31612345678, 070-5142222
+const PHONE = /^(?:0|\+31|0031)[1-9][0-9]{8}$/;
+
+const dateField = (requiredMessage: string) =>
+  z
+    .string()
+    .min(1, requiredMessage)
+    .pipe(z.iso.date("Kies een geldige datum"));
+
+const datesSchema = z.object({
+  startDate: dateField("Kies een begindatum").refine(
+    (date) => date >= todayInNL(),
+    "De begindatum mag niet in het verleden liggen",
+  ),
+  endDate: dateField("Kies een einddatum"),
+});
+
+export const customerInfoSchema = z
+  .object({
+    company: z
+      .string()
+      .trim()
+      .max(100, "Gebruik maximaal 100 tekens")
+      .default(""),
+    name: z
+      .string()
+      .trim()
+      .min(1, "Vul uw naam in")
+      .min(2, "Vul minimaal 2 tekens in"),
+    email: z
+      .string()
+      .trim()
+      .min(1, "Vul uw e-mailadres in")
+      .pipe(z.email("Vul een geldig e-mailadres in")),
+    phone: z
+      .string()
+      .trim()
+      .min(1, "Vul uw telefoonnummer in")
+      .transform((value) => value.replace(/[\s\-().]/g, ""))
+      .refine(
+        (value) => PHONE.test(value),
+        "Vul een geldig Nederlands telefoonnummer in, bijv. 06-12345678",
+      ),
+    street: z.string().trim().min(1, "Vul uw straat en huisnummer in"),
+    postalCode: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .min(1, "Vul uw postcode in")
+      .regex(POSTCODE, "Vul een geldige postcode in, bijv. 1234 AB")
+      .transform((value) => `${value.slice(0, 4)} ${value.slice(-2)}`),
+    city: z.string().trim().min(1, "Vul uw plaats in"),
+    ...datesSchema.shape,
+    items: z
+      .array(
+        z.object({
+          slug: z.string().min(1),
+          quantity: z.number().int().min(1),
+        }),
+      )
+      .min(1, "Uw aanvraag is nog leeg. Voeg eerst een product toe."),
+  })
+  .refine((data) => data.endDate >= data.startDate, {
+    message: "De einddatum mag niet voor de begindatum liggen",
+    path: ["endDate"],
+    // Also check this while other fields are still invalid
+    when: (payload) => datesSchema.safeParse(payload.value).success,
+  });
+
+export type CustomerInfoInput = z.input<typeof customerInfoSchema>;
+export type CustomerInfo = z.output<typeof customerInfoSchema>;
+export type CustomerInfoField = Exclude<keyof CustomerInfoInput, "items">;
+
+/** First error message per field, e.g. { email: "Vul een geldig e-mailadres in" } */
+export function fieldErrors(error: z.ZodError) {
+  const errors: Partial<Record<keyof CustomerInfoInput, string>> = {};
+  for (const issue of error.issues) {
+    const field = issue.path[0] as keyof CustomerInfoInput;
+    errors[field] ??= issue.message;
+  }
+  return errors;
+}
