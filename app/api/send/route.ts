@@ -54,13 +54,24 @@ export async function POST(request: Request) {
       items,
     });
 
-    const { data, error } = await resend.emails.send({
-      from: process.env.MAIL_FROM!,
-      to: [process.env.MAIL_TO!],
-      replyTo: inquiry.email,
-      subject: "Aanvraagbevestiging",
-      html,
-    });
+    // Two separate emails so each side replies to the other:
+    // the customer replies to Barning, Barning replies to the customer
+    const { data, error } = await resend.batch.send([
+      {
+        from: process.env.MAIL_FROM!,
+        to: [inquiry.email],
+        replyTo: process.env.MAIL_TO!,
+        subject: "Aanvraagbevestiging",
+        html,
+      },
+      {
+        from: process.env.MAIL_FROM!,
+        to: [process.env.MAIL_TO!],
+        replyTo: inquiry.email,
+        subject: `Nieuwe aanvraag van ${inquiry.company || inquiry.name}`,
+        html,
+      },
+    ]);
 
     if (error) {
       return Response.json({ error }, { status: 500 });
