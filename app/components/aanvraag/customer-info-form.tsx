@@ -3,6 +3,7 @@
 import { useState, type FormEvent, type HTMLInputTypeAttribute } from "react";
 import { Button } from "@/components/ui/button";
 import { useInquiry } from "@/lib/inquiry-context";
+import TurnstileWidget from "./turnstile-widget";
 import {
   customerInfoSchema,
   fieldErrors,
@@ -35,9 +36,12 @@ export default function CustomerInfoForm() {
   const [values, setValues] = useState<Values>(emptyValues);
   const [touched, setTouched] = useState<Partial<Record<CustomerInfoField, boolean>>>({});
   const [submitted, setSubmitted] = useState(false);
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
-    "idle",
-  );
+  const [status, setStatus] = useState<
+    "idle" | "sending" | "sent" | "error" | "botcheck"
+  >("idle");
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  // Changing this remounts the Turnstile widget for a fresh token
+  const [turnstileKey, setTurnstileKey] = useState(0);
 
   const result = customerInfoSchema.safeParse({ ...values, items });
   const errors = result.success ? {} : fieldErrors(result.error);
@@ -57,13 +61,25 @@ export default function CustomerInfoForm() {
       return;
     }
 
+    if (!turnstileToken) {
+      setStatus("botcheck");
+      return;
+    }
+
     setStatus("sending");
+    // A token can only be used once, so always start over with a new one
+    setTurnstileToken(null);
+    setTurnstileKey((key) => key + 1);
     try {
       const response = await fetch("/api/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, items }),
+        body: JSON.stringify({ ...values, items, turnstileToken }),
       });
+      if (response.status == 403) {
+        setStatus("botcheck");
+        return;
+      }
       if (!response.ok) throw new Error(`Status ${response.status}`);
       clear();
       setValues(emptyValues);
@@ -184,6 +200,8 @@ export default function CustomerInfoForm() {
         </fieldset>
       </div>
 
+      <TurnstileWidget key={turnstileKey} onToken={setTurnstileToken} />
+
       {submitted && loaded && errors.items && (
         <p role="alert" className="mt-6 text-sm text-destructive">
           {errors.items}
@@ -193,6 +211,13 @@ export default function CustomerInfoForm() {
         <p role="alert" className="mt-6 text-sm text-destructive">
           Er ging iets mis bij het versturen van uw aanvraag. Uw gegevens zijn
           bewaard; probeer het later opnieuw of neem contact met ons op.
+        </p>
+      )}
+
+      {status == "botcheck" && (
+        <p role="alert" className="mt-6 text-sm text-destructive">
+          De beveiligingscontrole is nog niet voltooid of mislukt. Wacht tot
+          de controle hierboven klaar is en probeer het opnieuw.
         </p>
       )}
 

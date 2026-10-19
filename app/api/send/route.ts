@@ -3,6 +3,7 @@ import process from "process";
 import { client } from "@/sanity/lib/client";
 import { customerInfoSchema, fieldErrors } from "@/lib/inquiry-schema";
 import { renderEmail } from "@/app/components/email-template";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -14,8 +15,27 @@ function formatDate(date: string) {
 }
 
 export async function POST(request: Request) {
-  // Never trust the client: validate again with the same schema
   const body: unknown = await request.json().catch(() => null);
+
+  // Block bots before doing anything else
+  const token =
+    typeof body == "object" && body != null && "turnstileToken" in body
+      ? body.turnstileToken
+      : null;
+  const ip =
+    request.headers.get("cf-connecting-ip") ??
+    request.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
+    null;
+  try {
+    if (!(await verifyTurnstile(token, ip))) {
+      return Response.json({ error: "turnstile" }, { status: 403 });
+    }
+  } catch (error) {
+    console.error(error);
+    return Response.json({ error: "turnstile" }, { status: 500 });
+  }
+
+  // Never trust the client: validate again with the same schema
   const parsed = customerInfoSchema.safeParse(body);
   if (!parsed.success) {
     return Response.json(
@@ -74,11 +94,13 @@ export async function POST(request: Request) {
     ]);
 
     if (error) {
+      console.error("Resend error:", error);
       return Response.json({ error }, { status: 500 });
     }
 
     return Response.json(data);
   } catch (error) {
+    console.error("Sending inquiry failed:", error);
     return Response.json({ error }, { status: 500 });
   }
 }
