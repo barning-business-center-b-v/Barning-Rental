@@ -87,7 +87,11 @@ export default async function ProductPage({ params }: Props) {
           )}
         </div>
         <div className="">
-          <h3 className="text-h3">{formatPrice(product.price)}</h3>
+          <div className="flex items-end">
+            <h3 className="text-h3">{formatPrice(product.price)}</h3>
+            <section className="mb-1 indent-1">/1 dag</section>
+            <section className="mb-1 indent-1 text-text-soft">exl. BTW</section>
+          </div>
           <div className="py-6 text-sm">
             <PortableText value={product.body} />
           </div>
