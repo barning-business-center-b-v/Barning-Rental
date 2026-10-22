@@ -66,6 +66,12 @@ export const PRODUCT_SLUGS_QUERY = defineQuery(
   `*[_type == "product" && defined(slug.current)].slug.current`,
 )
 
+// Indexable products for sitemap.xml
+export const SITEMAP_PRODUCTS_QUERY = defineQuery(`*[_type == "product" && defined(slug.current) && seo.noIndex != true]{
+  "slug": slug.current,
+  _updatedAt
+}`)
+
 /** Name and price per slug, for pricing an inquiry on the server. */
 export type ProductPrice = { slug: string; name: string; price: number | null }
 
