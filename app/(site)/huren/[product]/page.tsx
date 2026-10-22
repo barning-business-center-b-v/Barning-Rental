@@ -44,6 +44,17 @@ const getProduct = cache((slug: string) =>
   client.fetch<Product | null>(query, { slug }),
 );
 
+// Re-fetch from Sanity at most once per minute, so Studio edits show up without a redeploy.
+export const revalidate = 60;
+
+// Prerender the known products; new slugs are rendered on first request.
+export async function generateStaticParams() {
+  const slugs = await client.fetch<string[]>(
+    `*[_type == "product" && defined(slug.current)].slug.current`,
+  );
+  return slugs.map((product) => ({ product }));
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { product: productSlug } = await params;
   const product = await getProduct(productSlug);

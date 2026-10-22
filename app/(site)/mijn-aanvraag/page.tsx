@@ -11,6 +11,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// Re-fetch products and prices from Sanity at most once per minute, so the
+// summary matches the prices /api/send uses.
+export const revalidate = 60;
+
 export default function MijnAanvraag() {
   return (
     <main className="mx-auto max-w-7xl px-6 pb-16 lg:px-8">

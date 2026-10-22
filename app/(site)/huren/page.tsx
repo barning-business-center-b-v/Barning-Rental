@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/huren" },
 };
 
+// Re-fetch products from Sanity at most once per minute, so Studio edits show up without a redeploy.
+export const revalidate = 60;
+
 type Product = {
   name: string;
   slug: string;
