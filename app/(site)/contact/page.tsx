@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { company, fullAddress } from "@/lib/company";
+import CtaBanner from "@/app/components/cta-banner";
+import NewWindowHint from "@/app/components/new-window-hint";
+import { eyebrow, textLink } from "@/app/components/styles";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -8,10 +10,6 @@ export const metadata: Metadata = {
     "Neem contact op met Barning Rental voor vragen, advies of een offerte op maat.",
   alternates: { canonical: "/contact" },
 };
-
-const focusRing =
-  "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-deep";
-const textLink = `font-semibold text-purple-deep underline underline-offset-4 hover:text-navy ${focusRing}`;
 
 const routeUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
   `${company.name}, ${fullAddress}`,
@@ -77,27 +75,13 @@ export default function Contact() {
         </p>
       </header>
 
-      <section
-        aria-labelledby="huren-heading"
-        className="rounded-md bg-navy p-6 text-paper sm:p-10"
-      >
-        <h2 id="huren-heading" className="text-h4 sm:text-h3">
-          Materiaal huren voor een evenement?
-        </h2>
-        <p className="mt-2 max-w-xl text-nav-links">
-          Stel uw portofoons en accessoires samen en verstuur uw aanvraag
-          online.
-        </p>
-        <Link
-          href="/huren"
-          className="mt-6 inline-flex items-center justify-center rounded-lg bg-purple px-6 py-4 text-lg font-semibold text-foreground transition-colors hover:bg-purple-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
-        >
-          Start uw aanvraag
-          <span aria-hidden="true" className="ml-2">
-            →
-          </span>
-        </Link>
-      </section>
+      <CtaBanner
+        headingId="huren-heading"
+        title="Materiaal huren voor een evenement?"
+        text="Stel uw portofoons en accessoires samen en verstuur uw aanvraag online."
+        href="/huren"
+        label="Start uw aanvraag"
+      />
 
       <div className="mt-12 grid gap-8 lg:grid-cols-2">
         <section
@@ -109,7 +93,7 @@ export default function Contact() {
           </h2>
           <dl className="mt-6 space-y-4">
             <div>
-              <dt className="text-label font-semibold uppercase tracking-wide text-text-soft">
+              <dt className={eyebrow}>
                 Telefoon
               </dt>
               <dd>
@@ -119,7 +103,7 @@ export default function Contact() {
               </dd>
             </div>
             <div>
-              <dt className="text-label font-semibold uppercase tracking-wide text-text-soft">
+              <dt className={eyebrow}>
                 E-mail
               </dt>
               <dd>
@@ -132,7 +116,7 @@ export default function Contact() {
               </dd>
             </div>
             <div>
-              <dt className="text-label font-semibold uppercase tracking-wide text-text-soft">
+              <dt className={eyebrow}>
                 Openingstijden
               </dt>
               {company.openingHours.map((h) => (
@@ -143,7 +127,7 @@ export default function Contact() {
             </div>
             {company.emailResponseTime && (
               <div>
-                <dt className="text-label font-semibold uppercase tracking-wide text-text-soft">
+                <dt className={eyebrow}>
                   Reactietijd
                 </dt>
                 <dd>Wij beantwoorden e-mails {company.emailResponseTime}.</dd>
@@ -174,7 +158,7 @@ export default function Contact() {
             className={`mt-4 inline-block ${textLink}`}
           >
             Route plannen
-            <span className="sr-only"> (opent in een nieuw venster)</span>
+            <NewWindowHint />
           </a>
           {company.geo && (
             <iframe
