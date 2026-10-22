@@ -12,9 +12,17 @@ const STORAGE_KEY = "barning-inquiry";
 
 export type InquiryItem = { slug: string; quantity: number };
 
+/** Dates as YYYY-MM-DD, empty until picked. */
+export type RentalPeriod = { startDate: string; endDate: string };
+
+const emptyPeriod: RentalPeriod = { startDate: "", endDate: "" };
+
 type InquiryContextValue = {
   items: InquiryItem[];
   loaded: boolean;
+  // Shared so the summary can price the period picked in the form
+  period: RentalPeriod;
+  setPeriod: (period: RentalPeriod) => void;
   has: (slug: string) => boolean;
   toggle: (slug: string) => void;
   setQuantity: (slug: string, quantity: number) => void;
@@ -27,6 +35,7 @@ const InquiryContext = createContext<InquiryContextValue | null>(null);
 export function InquiryProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<InquiryItem[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const [period, setPeriod] = useState<RentalPeriod>(emptyPeriod);
 
   // Load once on the client (localStorage doesn't exist on the server)
   useEffect(() => {
@@ -55,6 +64,8 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
   const value: InquiryContextValue = {
     items,
     loaded,
+    period,
+    setPeriod,
     has: (slug) => items.some((i) => i.slug == slug),
     toggle: (slug) =>
       setItems((prev) =>
@@ -69,7 +80,10 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
           : prev.map((i) => (i.slug == slug ? { ...i, quantity } : i)),
       ),
     remove: (slug) => setItems((prev) => prev.filter((i) => i.slug != slug)),
-    clear: () => setItems([]),
+    clear: () => {
+      setItems([]);
+      setPeriod(emptyPeriod);
+    },
   };
 
   return (

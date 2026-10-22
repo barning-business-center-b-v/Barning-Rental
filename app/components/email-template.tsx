@@ -4,6 +4,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { render } from "@react-email/render";
 
+// price is per day
 export type EmailItem = { name: string; quantity: number; price?: number };
 
 type EmailTemplateProps = {
@@ -14,6 +15,7 @@ type EmailTemplateProps = {
   address: string;
   startDate: string;
   endDate: string;
+  days: number;
   items: EmailItem[];
 };
 
@@ -73,7 +75,7 @@ function DetailsTable({ rows }: { rows: [string, string][] }) {
 function EmailTemplate(props: EmailTemplateProps) {
   // Products without a price count as 0, like the total on /mijn-aanvraag
   const total = props.items.reduce(
-    (sum, item) => sum + (item.price ?? 0) * item.quantity,
+    (sum, item) => sum + (item.price ?? 0) * item.quantity * props.days,
     0,
   );
 
@@ -121,6 +123,10 @@ function EmailTemplate(props: EmailTemplateProps) {
                     rows={[
                       ["Begindatum", props.startDate],
                       ["Einddatum", props.endDate],
+                      [
+                        "Aantal dagen",
+                        props.days == 1 ? "1 dag" : `${props.days} dagen`,
+                      ],
                     ]}
                   />
                 </Section>
@@ -142,7 +148,7 @@ function EmailTemplate(props: EmailTemplateProps) {
                           Aantal
                         </th>
                         <th align="right" style={cell}>
-                          Prijs per stuk
+                          Prijs per dag
                         </th>
                         <th align="right" style={cell}>
                           Subtotaal
@@ -160,7 +166,9 @@ function EmailTemplate(props: EmailTemplateProps) {
                           <td style={numberCell}>
                             {item.price == null
                               ? "-"
-                              : formatPrice(item.price * item.quantity)}
+                              : formatPrice(
+                                  item.price * item.quantity * props.days,
+                                )}
                           </td>
                         </tr>
                       ))}

@@ -1,5 +1,5 @@
 import { client } from "@/sanity/lib/client";
-import SummaryTotal from "./summary-total";
+import SummaryTotal, { SummaryPeriod } from "./summary-total";
 
 export default async function Summary() {
   const products = await client.fetch(`
@@ -25,7 +25,7 @@ export default async function Summary() {
             </li>
             <li className="flex justify-between">
               <span>Periode</span>
-              <span>-</span>
+              <SummaryPeriod />
             </li>
             <li className="flex justify-between">
               <span>Levering</span>

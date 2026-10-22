@@ -1,7 +1,11 @@
 import { Resend } from "resend";
 import process from "process";
 import { client } from "@/sanity/lib/client";
-import { customerInfoSchema, fieldErrors } from "@/lib/inquiry-schema";
+import {
+  customerInfoSchema,
+  fieldErrors,
+  rentalDays,
+} from "@/lib/inquiry-schema";
 import { renderEmail } from "@/app/components/email-template";
 import { verifyTurnstile } from "@/lib/turnstile";
 
@@ -71,6 +75,7 @@ export async function POST(request: Request) {
       address: `${inquiry.street}, ${inquiry.postalCode} ${inquiry.city}`,
       startDate: formatDate(inquiry.startDate),
       endDate: formatDate(inquiry.endDate),
+      days: rentalDays(inquiry.startDate, inquiry.endDate),
       items,
     });
 

@@ -12,7 +12,9 @@ import {
   type CustomerInfoField,
 } from "@/lib/inquiry-schema";
 
-type Values = Record<CustomerInfoField, string>;
+// The rental period lives in the inquiry context, so the summary can price it
+type TextField = Exclude<CustomerInfoField, "startDate" | "endDate">;
+type Values = Record<TextField, string>;
 
 const emptyValues: Values = {
   company: "",
@@ -22,12 +24,14 @@ const emptyValues: Values = {
   street: "",
   postalCode: "",
   city: "",
-  startDate: "",
-  endDate: "",
 };
 
 // Order in which fields appear, used to focus the first invalid one
-const fieldOrder = Object.keys(emptyValues) as CustomerInfoField[];
+const fieldOrder: CustomerInfoField[] = [
+  ...(Object.keys(emptyValues) as TextField[]),
+  "startDate",
+  "endDate",
+];
 
 // Start and end date share one range picker
 const PERIOD_ID = "period";
@@ -38,7 +42,7 @@ const inputClass =
   "w-full rounded-md border border-line bg-paper px-3 py-2 text-base outline-none focus-visible:border-purple-deep focus-visible:ring-3 focus-visible:ring-purple-deep/25 aria-invalid:border-destructive aria-invalid:ring-destructive/20";
 
 export default function CustomerInfoForm() {
-  const { items, loaded, clear } = useInquiry();
+  const { items, loaded, period, setPeriod, clear } = useInquiry();
   const [values, setValues] = useState<Values>(emptyValues);
   const [touched, setTouched] = useState<Partial<Record<CustomerInfoField, boolean>>>({});
   const [submitted, setSubmitted] = useState(false);
@@ -49,7 +53,7 @@ export default function CustomerInfoForm() {
   // Changing this remounts the Turnstile widget for a fresh token
   const [turnstileKey, setTurnstileKey] = useState(0);
 
-  const result = customerInfoSchema.safeParse({ ...values, items });
+  const result = customerInfoSchema.safeParse({ ...values, ...period, items });
   const errors = result.success ? {} : fieldErrors(result.error);
 
   // Only show errors after leaving a field or after trying to send
@@ -80,7 +84,7 @@ export default function CustomerInfoForm() {
       const response = await fetch("/api/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, items, turnstileToken }),
+        body: JSON.stringify({ ...values, ...period, items, turnstileToken }),
       });
       if (response.status == 403) {
         setStatus("botcheck");
@@ -113,7 +117,7 @@ export default function CustomerInfoForm() {
   }
 
   function field(
-    name: CustomerInfoField,
+    name: TextField,
     label: string,
     {
       type = "text",
@@ -201,12 +205,10 @@ export default function CustomerInfoForm() {
           </label>
           <DateRangePicker
             id={PERIOD_ID}
-            startDate={values.startDate}
-            endDate={values.endDate}
+            startDate={period.startDate}
+            endDate={period.endDate}
             min={earliestStartDate()}
-            onChange={(startDate, endDate) =>
-              setValues((prev) => ({ ...prev, startDate, endDate }))
-            }
+            onChange={(startDate, endDate) => setPeriod({ startDate, endDate })}
             onBlur={() =>
               setTouched((prev) => ({ ...prev, startDate: true, endDate: true }))
             }

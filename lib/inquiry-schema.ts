@@ -22,6 +22,14 @@ function isWeekend(date: string) {
   return day == 0 || day == 6;
 }
 
+/** Number of rental days, counting both the start and end date. */
+export function rentalDays(startDate: string, endDate: string) {
+  const ms =
+    new Date(`${endDate}T00:00:00Z`).getTime() -
+    new Date(`${startDate}T00:00:00Z`).getTime();
+  return Math.round(ms / 86_400_000) + 1;
+}
+
 /** Earliest allowed start date: one week from today. */
 export function earliestStartDate() {
   return addDays(todayInNL(), 7);
