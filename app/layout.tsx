@@ -10,7 +10,7 @@ const fraunces = Fraunces({
   weight: ["400", "500", "600"],
 });
 const inter = Inter({
-  variable: "--font--inter",
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
