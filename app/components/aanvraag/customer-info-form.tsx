@@ -7,7 +7,7 @@ import TurnstileWidget from "./turnstile-widget";
 import {
   customerInfoSchema,
   fieldErrors,
-  todayInNL,
+  earliestStartDate,
   type CustomerInfoField,
 } from "@/lib/inquiry-schema";
 
@@ -156,7 +156,7 @@ export default function CustomerInfoForm() {
     );
   }
 
-  const today = todayInNL();
+  const earliest = earliestStartDate();
 
   return (
     <form
@@ -192,10 +192,10 @@ export default function CustomerInfoForm() {
 
         <fieldset className="grid gap-5 sm:grid-cols-2">
           <legend className="mb-3 text-lg font-semibold">Huurperiode</legend>
-          {field("startDate", "Begindatum", { type: "date", min: today })}
+          {field("startDate", "Begindatum", { type: "date", min: earliest })}
           {field("endDate", "Einddatum", {
             type: "date",
-            min: values.startDate || today,
+            min: values.startDate || earliest,
           })}
         </fieldset>
       </div>

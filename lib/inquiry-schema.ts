@@ -10,6 +10,23 @@ export function todayInNL() {
   }).format(new Date());
 }
 
+// Dates are YYYY-MM-DD strings, so do the math in UTC to avoid time zone shifts
+function addDays(date: string, days: number) {
+  const d = new Date(`${date}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+function isWeekend(date: string) {
+  const day = new Date(`${date}T00:00:00Z`).getUTCDay();
+  return day == 0 || day == 6;
+}
+
+/** Earliest allowed start date: one week from today. */
+export function earliestStartDate() {
+  return addDays(todayInNL(), 7);
+}
+
 // 1234 AB (space optional, letters SA/SD/SS are not used in NL postcodes)
 const POSTCODE = /^[1-9][0-9]{3} ?(?!SA|SD|SS)[A-Z]{2}$/;
 
@@ -20,12 +37,16 @@ const dateField = (requiredMessage: string) =>
   z
     .string()
     .min(1, requiredMessage)
-    .pipe(z.iso.date("Kies een geldige datum"));
+    .pipe(z.iso.date("Kies een geldige datum"))
+    .refine(
+      (date) => !isWeekend(date),
+      "Kies een werkdag (maandag t/m vrijdag)",
+    );
 
 const datesSchema = z.object({
   startDate: dateField("Kies een begindatum").refine(
-    (date) => date >= todayInNL(),
-    "De begindatum mag niet in het verleden liggen",
+    (date) => date >= earliestStartDate(),
+    "De begindatum moet minimaal een week vanaf vandaag liggen",
   ),
   endDate: dateField("Kies een einddatum"),
 });
