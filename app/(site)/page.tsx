@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { company, fullAddress } from "@/lib/company";
 
 import Hero from "../components/hero/hero";
 import ClientsComponent from "../components/homepage/clients-section";

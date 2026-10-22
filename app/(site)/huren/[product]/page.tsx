@@ -8,7 +8,6 @@ import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
 
 import AddToCartButton from "@/app/components/products/product/add-to-cart-button";
-import ProductSpecifications from "@/app/components/products/product/spedifications";
 
 type Product = {
   name: string;
@@ -80,7 +79,7 @@ export default async function ProductPage({ params }: Props) {
   const mainImage = product.images?.[0];
 
   return (
-    <main className="mx-auto max-w-7xl px-6 lg:px-8">
+    <main className="mx-auto max-w-7xl px-6 pb-16 lg:px-8">
       <div className="pt-16">
         <p className="text-purple font-semibold">{product.category}</p>
         <h1 className="py-2 text-3xl sm:text-h2">{product.name}</h1>
@@ -108,11 +107,6 @@ export default async function ProductPage({ params }: Props) {
           </div>
           <AddToCartButton slug={productSlug} />
         </div>
-      </div>
-      <div className="my-16">
-        {
-          //TODO: }<ProductSpecifications />
-        }
       </div>
     </main>
   );
