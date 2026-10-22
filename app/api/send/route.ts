@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 import { client } from "@/sanity/lib/client";
+import { PRODUCT_PRICES_QUERY, type ProductPrice } from "@/sanity/lib/queries";
 import {
   customerInfoSchema,
   fieldErrors,
@@ -77,12 +78,9 @@ export async function POST(request: Request) {
 
   try {
     // Prices come from Sanity, never from the request
-    const products = await client.fetch<
-      { slug: string; name: string; price?: number }[]
-    >(
-      `*[_type == "product" && slug.current in $slugs]{ "slug": slug.current, name, price }`,
-      { slugs: inquiry.items.map((i) => i.slug) },
-    );
+    const products = await client.fetch<ProductPrice[]>(PRODUCT_PRICES_QUERY, {
+      slugs: inquiry.items.map((i) => i.slug),
+    });
 
     // Only known products end up in the email, so a request can't put its
     // own text in a message sent from our domain

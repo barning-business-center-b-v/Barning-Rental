@@ -1,4 +1,79 @@
-import { defineQuery } from 'next-sanity'
+import { defineQuery, type PortableTextBlock } from 'next-sanity'
+import type { SanityImageObject } from '@sanity/image-url'
+
+// ---- Products ----
+
+export type ProductImage = SanityImageObject & { alt?: string | null }
+
+export type ProductCategory = { title: string; slug: string }
+
+/** A product as shown in the catalog, cards and the inquiry list. */
+export type ProductListItem = {
+  name: string
+  slug: string
+  // Per day, excl. BTW. Null when an editor left it empty.
+  price: number | null
+  image: ProductImage | null
+  category: ProductCategory
+}
+
+export const PRODUCTS_QUERY = defineQuery(`*[_type == "product"] | order(category->order asc, name asc){
+  name,
+  "slug": slug.current,
+  price,
+  "image": images[0],
+  "category": category->{ title, "slug": slug.current }
+}`)
+
+export const FEATURED_PRODUCTS_QUERY = defineQuery(`*[_type == "product" && featured == true] | order(category->order asc, name asc){
+  name,
+  "slug": slug.current,
+  price,
+  "image": images[0],
+  "category": category->{ title, "slug": slug.current }
+}`)
+
+// Same fields as PRODUCTS_QUERY, in the order the inquiry list has always shown them
+export const INQUIRY_PRODUCTS_QUERY = defineQuery(`*[_type == "product"]{
+  name,
+  "slug": slug.current,
+  price,
+  "image": images[0],
+  "category": category->{ title, "slug": slug.current }
+}`)
+
+export type ProductDetail = {
+  name: string
+  category: string | null
+  images: ProductImage[] | null
+  body: PortableTextBlock[] | null
+  price: number | null
+  summary: string | null
+  seo: { title?: string; description?: string; noIndex?: boolean } | null
+}
+
+export const PRODUCT_QUERY = defineQuery(`*[_type == "product" && slug.current == $slug][0]{
+  name,
+  "category": category->title,
+  images,
+  price,
+  summary,
+  seo,
+  body
+}`)
+
+export const PRODUCT_SLUGS_QUERY = defineQuery(
+  `*[_type == "product" && defined(slug.current)].slug.current`,
+)
+
+/** Name and price per slug, for pricing an inquiry on the server. */
+export type ProductPrice = { slug: string; name: string; price: number | null }
+
+export const PRODUCT_PRICES_QUERY = defineQuery(`*[_type == "product" && slug.current in $slugs]{
+  "slug": slug.current,
+  name,
+  price
+}`)
 
 // ---- Referenties ----
 

@@ -1,46 +1,26 @@
 import type { Metadata } from "next";
 import { cache } from "react";
 import { client } from "@/sanity/lib/client";
-import { SanityImageSource } from "@sanity/image-url";
-import { PortableText, PortableTextBlock } from "next-sanity";
+import { PortableText } from "next-sanity";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
+import { formatEuro } from "@/lib/price";
+import {
+  PRODUCT_QUERY,
+  PRODUCT_SLUGS_QUERY,
+  type ProductDetail,
+} from "@/sanity/lib/queries";
 
 import AddToCartButton from "@/app/components/products/product/add-to-cart-button";
-
-type Product = {
-  name: string;
-  category: string;
-  images?: (SanityImageSource & { alt?: string })[];
-  body?: PortableTextBlock[];
-  price: number;
-  summary?: string;
-  seo?: { title?: string; description?: string; noIndex?: boolean };
-};
 
 type Props = {
   params: Promise<{ product: string }>;
 };
 
-function formatPrice(price: number) {
-  return new Intl.NumberFormat("nl-NL", {
-    style: "currency",
-    currency: "EUR",
-  }).format(price);
-}
-const query = `*[_type == "product" && slug.current == $slug][0]{
-    name,
-    "category": category->title,
-    images,
-    price,
-    summary,
-    seo,
-    body}`;
-
 // Memoized so generateMetadata and the page share a single Sanity request.
 const getProduct = cache((slug: string) =>
-  client.fetch<Product | null>(query, { slug }),
+  client.fetch<ProductDetail | null>(PRODUCT_QUERY, { slug }),
 );
 
 // Re-fetch from Sanity at most once per minute, so Studio edits show up without a redeploy.
@@ -48,9 +28,7 @@ export const revalidate = 60;
 
 // Prerender the known products; new slugs are rendered on first request.
 export async function generateStaticParams() {
-  const slugs = await client.fetch<string[]>(
-    `*[_type == "product" && defined(slug.current)].slug.current`,
-  );
+  const slugs = await client.fetch<string[]>(PRODUCT_SLUGS_QUERY);
   return slugs.map((product) => ({ product }));
 }
 
@@ -64,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: product.seo?.title
       ? { absolute: product.seo.title }
       : `${product.name} huren`,
-    description: product.seo?.description || product.summary,
+    description: product.seo?.description || product.summary || undefined,
     alternates: { canonical: `/huren/${productSlug}` },
     ...(product.seo?.noIndex && { robots: { index: false, follow: false } }),
   };
@@ -97,13 +75,15 @@ export default async function ProductPage({ params }: Props) {
           )}
         </div>
         <div className="">
-          <div className="flex items-end">
-            <h3 className="text-h3">{formatPrice(product.price)}</h3>
-            <section className="mb-1 indent-1">/1 dag</section>
-            <section className="mb-1 indent-1 text-text-soft">exl. BTW</section>
-          </div>
+          {product.price != null && (
+            <div className="flex items-end">
+              <h3 className="text-h3">{formatEuro(product.price)}</h3>
+              <section className="mb-1 indent-1">/1 dag</section>
+              <section className="mb-1 indent-1 text-text-soft">exl. BTW</section>
+            </div>
+          )}
           <div className="py-6 text-sm">
-            <PortableText value={product.body} />
+            {product.body && <PortableText value={product.body} />}
           </div>
           <AddToCartButton slug={productSlug} />
         </div>

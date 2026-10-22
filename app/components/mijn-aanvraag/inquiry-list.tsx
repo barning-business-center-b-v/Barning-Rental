@@ -4,18 +4,13 @@ import { useInquiry } from "@/lib/inquiry-context";
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
+import type { ProductListItem } from "@/sanity/lib/queries";
 
-type Product = {
-  slug: string;
-  name: string;
-  image?: any;
-  category: {
-    title: string;
-    slug: string;
-  };
-};
-
-export default function InquiryList({ products }: { products: Product[] }) {
+export default function InquiryList({
+  products,
+}: {
+  products: ProductListItem[];
+}) {
   const { items, loaded, remove, setQuantity } = useInquiry();
 
   // Wait until localStorage is read, to avoid flashing "empty"

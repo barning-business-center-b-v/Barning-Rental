@@ -1,28 +1,15 @@
 import ProductCard from "../products/product-card";
 import { client } from "@/sanity/lib/client";
 import Link from "next/link";
-
-type Product = {
-  name: string;
-  slug: string;
-  price: number;
-  image?: any;
-  category: {
-    title: string;
-    slug: string;
-  };
-};
-
-const query = `*[_type == "product" && featured == true] | order(category->order asc, name asc){
-  name,
-  "slug": slug.current,
-  price,
-  "image": images[0],
-  "category": category->{ title, "slug": slug.current }
-}`;
+import {
+  FEATURED_PRODUCTS_QUERY,
+  type ProductListItem,
+} from "@/sanity/lib/queries";
 
 export default async function FeaturedProducts() {
-  const products = await client.fetch<Product[]>(query);
+  const products = await client.fetch<ProductListItem[]>(
+    FEATURED_PRODUCTS_QUERY,
+  );
   return (
     <>
       <div className="mx-auto max-w-7xl px-6 py-16">

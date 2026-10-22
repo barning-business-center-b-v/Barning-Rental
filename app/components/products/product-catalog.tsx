@@ -2,9 +2,13 @@
 import { useState } from "react";
 import FilterComponent from "./product-filters";
 import ProductCard from "./product-card";
-import type { Product } from "./types";
+import type { ProductListItem } from "@/sanity/lib/queries";
 
-export default function ProductCatalog({ products }: { products: Product[] }) {
+export default function ProductCatalog({
+  products,
+}: {
+  products: ProductListItem[];
+}) {
   const [active, setActive] = useState<string>("all");
 
   // Build the filter list from the products, with the number of products in each

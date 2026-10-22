@@ -3,28 +3,12 @@ import Image from "next/image";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { urlFor } from "@/sanity/lib/image";
+import { formatEuro } from "@/lib/price";
+import type { ProductListItem } from "@/sanity/lib/queries";
 
 import AddToCartButton from "./product/add-to-cart-button";
 
-type Product = {
-  name: string;
-  slug: string;
-  price: number;
-  image?: any;
-  category: {
-    title: string;
-    slug: string;
-  };
-};
-
-function formatPrice(price: number) {
-  return new Intl.NumberFormat("nl-NL", {
-    style: "currency",
-    currency: "EUR",
-  }).format(price);
-}
-
-export default function ProductCard({ p }: { p: Product }) {
+export default function ProductCard({ p }: { p: ProductListItem }) {
   return (
     <>
       <Card key={p.slug} className="overflow-hidden pt-0 hover:outline">
@@ -49,13 +33,15 @@ export default function ProductCard({ p }: { p: Product }) {
           <Link href={`/huren/${p.slug}`}>
             <h3 className="font-semibold hover:underline">{p.name}</h3>
           </Link>
-          <div className="flex mt-auto items-end">
-            <section className=" mt-auto text-lg font-bold">
-              {formatPrice(p.price)}
-            </section>
-            <section className="mb-1 indent-1">/1 dag</section>
-            <section className="mb-1 indent-1 text-text-soft">exl. BTW</section>
-          </div>
+          {p.price != null && (
+            <div className="flex mt-auto items-end">
+              <section className=" mt-auto text-lg font-bold">
+                {formatEuro(p.price)}
+              </section>
+              <section className="mb-1 indent-1">/1 dag</section>
+              <section className="mb-1 indent-1 text-text-soft">exl. BTW</section>
+            </div>
+          )}
         </CardContent>
         <CardFooter>
           <AddToCartButton slug={p.slug} compact />

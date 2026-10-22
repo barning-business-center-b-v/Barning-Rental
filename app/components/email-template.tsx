@@ -6,7 +6,7 @@ import { render } from "@react-email/render";
 import { BTW_PERCENTAGE, formatEuro, includeBtw, totalBtw } from "@/lib/price";
 
 // price is per day
-type EmailItem = { name: string; quantity: number; price?: number };
+type EmailItem = { name: string; quantity: number; price: number | null };
 
 type EmailTemplateProps = {
   company: string;

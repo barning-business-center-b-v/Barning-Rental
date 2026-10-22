@@ -1,13 +1,12 @@
-import { client } from "@/sanity/lib/client";
 import SummaryLines from "./summary-total";
+import { getInquiryProducts } from "./get-inquiry-products";
 
 export default async function Summary() {
-  const products = await client.fetch(`
-    *[_type == "product"]{
-      "slug": slug.current,
-      price
-    }
-  `);
+  // Only what the totals need goes to the client component
+  const products = (await getInquiryProducts()).map(({ slug, price }) => ({
+    slug,
+    price,
+  }));
 
   return (
     <>
