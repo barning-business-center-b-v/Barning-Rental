@@ -2,15 +2,12 @@ import type { Metadata } from "next";
 
 import Link from "next/link";
 import { textLink } from "../../components/styles";
+import { pageMetadata, pages } from "@/lib/seo";
 import ProductOrderCard from "../../components/mijn-aanvraag/product-order-card";
 import Summary from "../../components/mijn-aanvraag/summary";
 import CustomerInfoForm from "../../components/mijn-aanvraag/customer-info-form";
 
-export const metadata: Metadata = {
-  title: "Mijn aanvraag",
-  description: "Bekijk en verstuur je aanvraag bij Barning Rental.",
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = pageMetadata(pages.mijnAanvraag);
 
 // Re-fetch products and prices from Sanity at most once per minute, so the
 // summary matches the prices /api/send uses.

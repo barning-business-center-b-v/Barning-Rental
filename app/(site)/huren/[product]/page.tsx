@@ -5,6 +5,7 @@ import { PortableText } from "next-sanity";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
+import { pageMetadata, pages, productDescription } from "@/lib/seo";
 import {
   PRODUCT_QUERY,
   PRODUCT_SLUGS_QUERY,
@@ -35,17 +36,38 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { product: productSlug } = await params;
   const product = await getProduct(productSlug);
-  if (!product) return {};
+  if (!product) return pageMetadata(pages.notFound);
 
-  return {
-    // A Sanity SEO title is used as-is; the fallback goes through the layout template.
-    title: product.seo?.title
-      ? { absolute: product.seo.title }
-      : `${product.name} huren`,
-    description: product.seo?.description || product.summary || undefined,
-    alternates: { canonical: `/huren/${productSlug}` },
-    ...(product.seo?.noIndex && { robots: { index: false, follow: false } }),
-  };
+  const metadata = pageMetadata(
+    {
+      // The fallback title goes through the layout template
+      title: `${product.name} huren`,
+      description: productDescription(product.name),
+      path: `/huren/${productSlug}`,
+    },
+    {
+      // A Sanity SEO title is used as-is
+      title: product.seo?.title ? { absolute: product.seo.title } : undefined,
+      description: product.seo?.description || product.summary || undefined,
+      noIndex: product.seo?.noIndex,
+    },
+  );
+  const image = product.images?.[0];
+  if (image) {
+    // Share previews show the product photo instead of the site-wide image
+    metadata.openGraph = {
+      ...metadata.openGraph,
+      images: [
+        {
+          url: urlFor(image).width(1200).height(630).fit("fill").bg("ffffff").url(),
+          width: 1200,
+          height: 630,
+          alt: image.alt ?? product.name,
+        },
+      ],
+    };
+  }
+  return metadata;
 }
 
 export default async function ProductPage({ params }: Props) {

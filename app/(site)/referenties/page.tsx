@@ -12,12 +12,10 @@ import {
 import CtaBanner from "@/app/components/cta-banner";
 import NewWindowHint from "@/app/components/new-window-hint";
 import { eyebrow, textLink } from "@/app/components/styles";
+import { pageMetadata, pages } from "@/lib/seo";
 
 // Re-fetch from Sanity at most once per minute, so edits in the Studio show up within ~60s.
 export const revalidate = 60;
-
-const fallbackDescription =
-  "Ontdek voor welke organisaties en evenementen Barning Rental communicatiemiddelen heeft geleverd.";
 
 // Memoized so generateMetadata and the page share a single Sanity request.
 const getPagina = cache(() =>
@@ -27,11 +25,9 @@ const getPagina = cache(() =>
 export async function generateMetadata(): Promise<Metadata> {
   const pagina = await getPagina();
 
-  return {
-    title: "Referenties",
-    description: pagina?.seoDescription || fallbackDescription,
-    alternates: { canonical: "/referenties" },
-  };
+  return pageMetadata(pages.referenties, {
+    description: pagina?.seoDescription || undefined,
+  });
 }
 
 function Logo({

@@ -4,6 +4,7 @@ import hero from "@/public/Header_Over_Ons.jpg";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { company } from "@/lib/company";
+import { pageMetadata, pages } from "@/lib/seo";
 import NewWindowHint from "@/app/components/new-window-hint";
 
 // purple-deep instead of purple: enough contrast on the light background
@@ -18,12 +19,7 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
   );
 }
 
-export const metadata: Metadata = {
-  title: "Over ons",
-  description:
-    "Leer Barning Rental kennen: onze achtergrond, ervaring en werkwijze in communicatieoplossingen.",
-  alternates: { canonical: "/over-ons" },
-};
+export const metadata: Metadata = pageMetadata(pages.overOns);
 
 export default function About() {
   return (

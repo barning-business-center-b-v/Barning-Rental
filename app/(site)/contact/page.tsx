@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import { company, fullAddress } from "@/lib/company";
+import { pageMetadata, pages } from "@/lib/seo";
 import CtaBanner from "@/app/components/cta-banner";
 import NewWindowHint from "@/app/components/new-window-hint";
 import { eyebrow, textLink } from "@/app/components/styles";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Neem contact op met Barning Rental voor vragen, advies of een offerte op maat.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata: Metadata = pageMetadata(pages.contact);
 
 const routeUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
   `${company.name}, ${fullAddress}`,

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata, pages } from "@/lib/seo";
 
 import Hero from "../components/hero/hero";
 import ClientsComponent from "../components/homepage/clients-section";
@@ -7,12 +8,7 @@ import Maatwerk from "../components/homepage/maatwerk";
 import OverBarning from "../components/homepage/over-barning";
 import FeaturedProducts from "../components/homepage/featured-products";
 
-export const metadata: Metadata = {
-  title: { absolute: "Barning Rental | Portofoons en communicatie huren" },
-  description:
-    "Barning Rental verhuurt portofoons en communicatiemiddelen voor bedrijven en hulpdiensten.",
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = pageMetadata(pages.home);
 
 // Re-fetch the client logos from Sanity at most once per minute.
 export const revalidate = 60;

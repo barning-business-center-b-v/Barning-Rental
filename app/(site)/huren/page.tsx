@@ -3,13 +3,9 @@ import Hero from "@/app/components/products/hero";
 import ProductCatalog from "../../components/products/product-catalog";
 import { client } from "@/sanity/lib/client";
 import { PRODUCTS_QUERY, type ProductListItem } from "@/sanity/lib/queries";
+import { pageMetadata, pages } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Portofoons huren",
-  description:
-    "Bekijk ons verhuuraanbod van portofoons en accessoires. Stel je selectie samen en vraag een offerte aan.",
-  alternates: { canonical: "/huren" },
-};
+export const metadata: Metadata = pageMetadata(pages.huren);
 
 // Re-fetch products from Sanity at most once per minute, so Studio edits show up without a redeploy.
 export const revalidate = 60;
