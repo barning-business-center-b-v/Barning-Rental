@@ -33,11 +33,22 @@ export default function InquiryList({
           <li key={product.slug} className="rounded border p-3">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex">
-                <div className="w-16 h-16 shrink-0 bg-navy rounded-sm object-cover border"></div>
+                <div className="relative w-16 h-16 shrink-0 overflow-hidden bg-navy rounded-sm border">
+                  {product.image && (
+                    <Image
+                      src={urlFor(product.image).width(128).height(128).url()}
+                      // The product name is right next to it
+                      alt=""
+                      fill
+                      sizes="64px"
+                      className="object-cover"
+                    />
+                  )}
+                </div>
                 <div className="px-4">
                   <Badge
                     variant="secondary"
-                    className="bg-sky-100 text-sky-500"
+                    className="bg-sky-100 text-sky-800"
                   >
                     {product.category.title}
                   </Badge>
