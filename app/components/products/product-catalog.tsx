@@ -7,10 +7,14 @@ import type { Product } from "./types";
 export default function ProductCatalog({ products }: { products: Product[] }) {
   const [active, setActive] = useState<string>("all");
 
-  // Build the filter list from the products
+  // Build the filter list from the products, with the number of products in each
   const categories = products
     .map((p) => p.category)
-    .filter((c, i, all) => all.findIndex((x) => x.slug === c.slug) === i);
+    .filter((c, i, all) => all.findIndex((x) => x.slug === c.slug) === i)
+    .map((c) => ({
+      ...c,
+      count: products.filter((p) => p.category.slug === c.slug).length,
+    }));
 
   const visible =
     active === "all"
@@ -21,6 +25,7 @@ export default function ProductCatalog({ products }: { products: Product[] }) {
     <>
       <FilterComponent
         categories={categories}
+        total={products.length}
         active={active}
         onChange={setActive}
       />

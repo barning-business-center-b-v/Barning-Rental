@@ -1,17 +1,20 @@
 "use client";
 
 type Props = {
-  categories: { title: string; slug: string }[];
+  categories: { title: string; slug: string; count: number }[];
+  // Number of products shown for "Alles"
+  total: number;
   active: string;
   onChange: (slug: string) => void;
 };
 
 export default function FilterComponent({
   categories,
+  total,
   active,
   onChange,
 }: Props) {
-  const options = [{ title: "Alles", slug: "all" }, ...categories];
+  const options = [{ title: "Alles", slug: "all", count: total }, ...categories];
   return (
     <>
       <ul className="mx-auto flex gap-1 overflow-x-auto px-6">
@@ -32,7 +35,7 @@ export default function FilterComponent({
                 aria-pressed={active === c.slug}
                 className="rounded-full border border-[#E4E1DA] bg:white aria-pressed:border-[#232752] aria-pressed:bg-[#232752] px-2 mx-1 text-xs aria-pressed:text-white"
               >
-                6
+                {c.count}
               </span>
             </button>
           </li>
