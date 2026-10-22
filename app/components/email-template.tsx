@@ -103,14 +103,18 @@ function EmailTemplate(props: EmailTemplateProps) {
                       lineHeight: "1.44em",
                     }}
                   >
-                    Uw aanvraag is bevestigd
+                    Wij hebben uw aanvraag ontvangen
                   </h1>
                   <p style={p}>Hallo {props.name},</p>
                   <p style={p}>
                     Bedankt voor uw huuraanvraag bij Barning Rental. Hieronder
-                    vindt u een overzicht van de door u gehuurde artikelen, de
-                    huurperiode en uw gegevens. Controleer of alle informatie
-                    correct is.
+                    vindt u een overzicht van de aangevraagde artikelen, de
+                    gewenste huurperiode en uw gegevens. Dit is nog geen
+                    bevestiging van de huur: wij controleren de beschikbaarheid
+                    en nemen zo snel mogelijk contact met u op.
+                  </p>
+                  <p style={p}>
+                    Klopt er iets niet? Beantwoord dan deze e-mail.
                   </p>
                 </Section>
 
@@ -130,7 +134,7 @@ function EmailTemplate(props: EmailTemplateProps) {
                 </Section>
 
                 <Section>
-                  <h2 style={h2}>Gehuurde artikelen</h2>
+                  <h2 style={h2}>Aangevraagde artikelen</h2>
                   <table
                     cellPadding={0}
                     cellSpacing={0}

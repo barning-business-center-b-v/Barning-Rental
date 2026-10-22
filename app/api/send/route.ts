@@ -124,7 +124,7 @@ export async function POST(request: Request) {
         from: env.from,
         to: [inquiry.email],
         replyTo: env.to,
-        subject: "Aanvraagbevestiging",
+        subject: "Wij hebben uw aanvraag ontvangen",
         html,
       },
       {
