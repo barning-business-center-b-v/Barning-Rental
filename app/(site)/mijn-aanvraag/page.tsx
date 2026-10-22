@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { company } from "@/lib/company";
 
 import Link from "next/link";
-import ProductOrderCard from "../../components/aanvraag/product-order-card";
-import Summary from "../../components/aanvraag/summary";
-import CustomerInfoForm from "../../components/aanvraag/customer-info-form";
+import ProductOrderCard from "../../components/mijn-aanvraag/product-order-card";
+import Summary from "../../components/mijn-aanvraag/summary";
+import CustomerInfoForm from "../../components/mijn-aanvraag/customer-info-form";
 
 export const metadata: Metadata = {
   title: "Mijn aanvraag",
