@@ -49,8 +49,8 @@ export default function About() {
             telecom en communicatieapparatuur. Ons bedrijf is uitgegroeid tot
             specialist in communicatiediensten voor de overheid binnen de
             sectoren openbare orde, veiligheid en crisisbeheersing. Ook mogen
-            wij enkele veiligheidsregio's tot onze opdrachtgevers rekenen. In de
-            vele ambulances en brandweerauto's verzorgen wij het inbouwen en
+            wij enkele veiligheidsregio&apos;s tot onze opdrachtgevers rekenen. In de
+            vele ambulances en brandweerauto&apos;s verzorgen wij het inbouwen en
             onderhoud van een zeer geavanceerd communicatiesysteem.
           </p>
           <p className="py-4">
