@@ -5,7 +5,6 @@ import { PortableText } from "next-sanity";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
-import { formatEuro } from "@/lib/price";
 import {
   PRODUCT_QUERY,
   PRODUCT_SLUGS_QUERY,
@@ -13,6 +12,7 @@ import {
 } from "@/sanity/lib/queries";
 
 import AddToCartButton from "@/app/components/products/add-to-cart-button";
+import ProductPrice from "@/app/components/products/product-price";
 
 type Props = {
   params: Promise<{ product: string }>;
@@ -57,9 +57,9 @@ export default async function ProductPage({ params }: Props) {
   const mainImage = product.images?.[0];
 
   return (
-    <main className="mx-auto max-w-7xl px-6 pb-16 lg:px-8">
+    <div className="mx-auto max-w-7xl px-6 pb-16 lg:px-8">
       <div className="pt-16">
-        <p className="text-purple font-semibold">{product.category}</p>
+        <p className="text-purple-deep font-semibold">{product.category}</p>
         <h1 className="py-2 text-3xl sm:text-h2">{product.name}</h1>
       </div>
       <div className=" grid gap-8 py-6 md:grid-cols-2 md:gap-16 md:py-8">
@@ -67,20 +67,18 @@ export default async function ProductPage({ params }: Props) {
           {mainImage && (
             <Image
               className="mx-auto overflow-hidden rounded-2xl border md:mx-0"
-              src={urlFor(mainImage).url()}
+              // 2x the display width; the original upload can be much larger
+              src={urlFor(mainImage).width(952).fit("max").url()}
               alt={mainImage.alt ?? product.name}
               width={476}
               height={476}
+              sizes="(min-width: 768px) 476px, 100vw"
             />
           )}
         </div>
         <div className="">
           {product.price != null && (
-            <div className="flex items-end">
-              <h3 className="text-h3">{formatEuro(product.price)}</h3>
-              <section className="mb-1 indent-1">/1 dag</section>
-              <section className="mb-1 indent-1 text-text-soft">exl. BTW</section>
-            </div>
+            <ProductPrice price={product.price} size="lg" />
           )}
           <div className="py-6 text-sm">
             {product.body && <PortableText value={product.body} />}
@@ -88,6 +86,6 @@ export default async function ProductPage({ params }: Props) {
           <AddToCartButton slug={productSlug} />
         </div>
       </div>
-    </main>
+    </div>
   );
 }

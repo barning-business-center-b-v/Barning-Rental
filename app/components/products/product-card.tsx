@@ -3,21 +3,23 @@ import Image from "next/image";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { urlFor } from "@/sanity/lib/image";
-import { formatEuro } from "@/lib/price";
 import type { ProductListItem } from "@/sanity/lib/queries";
 
 import AddToCartButton from "./add-to-cart-button";
+import ProductPrice from "./product-price";
 
 export default function ProductCard({ p }: { p: ProductListItem }) {
   return (
     <Card className="overflow-hidden pt-0 hover:outline">
-      <Link href={`/huren/${p.slug}`}>
+      {/* Same target as the title link below, so hidden from keyboard and screen readers */}
+      <Link href={`/huren/${p.slug}`} tabIndex={-1} aria-hidden="true">
         <div className="relative aspect-square bg-muted">
           {p.image && (
             <Image
               src={urlFor(p.image).width(400).height(400).url()}
-              alt={p.name}
-              fill={true}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 400px, (min-width: 768px) 33vw, 50vw"
               className="object-cover"
             />
           )}
@@ -32,15 +34,7 @@ export default function ProductCard({ p }: { p: ProductListItem }) {
         <Link href={`/huren/${p.slug}`}>
           <h3 className="font-semibold hover:underline">{p.name}</h3>
         </Link>
-        {p.price != null && (
-          <div className="flex mt-auto items-end">
-            <section className=" mt-auto text-lg font-bold">
-              {formatEuro(p.price)}
-            </section>
-            <section className="mb-1 indent-1">/1 dag</section>
-            <section className="mb-1 indent-1 text-text-soft">exl. BTW</section>
-          </div>
-        )}
+        {p.price != null && <ProductPrice price={p.price} className="mt-auto" />}
       </CardContent>
       <CardFooter>
         <AddToCartButton slug={p.slug} compact />
