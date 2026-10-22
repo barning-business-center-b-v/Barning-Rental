@@ -17,9 +17,9 @@ export const revalidate = 60;
 export default async function Producten() {
   const products = await client.fetch<ProductListItem[]>(PRODUCTS_QUERY);
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8">
+    <div className="mx-auto max-w-6xl px-4 py-8">
       <Hero />
       <ProductCatalog products={products} />
-    </main>
+    </div>
   );
 }

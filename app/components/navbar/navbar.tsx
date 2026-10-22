@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { cn } from "cn";
+import { buttonVariants } from "@/components/ui/button";
 import { NavLink } from "./nav-link";
 import { navLinks } from "./links";
 import { MobileNav } from "./mobile-nav";
@@ -22,14 +23,16 @@ export default function NavBar() {
       </nav>
 
       <div className="flex items-center gap-2 ">
-        <Button className="bg-purple hover:bg-purple-deep p-6">
-          <Link
-            className="text-lg font-semibold text-foreground"
-            href="/mijn-aanvraag"
-          >
-            Mijn aanvraag
-          </Link>
-        </Button>
+        {/* A link styled as a button; the whole button area is clickable */}
+        <Link
+          href="/mijn-aanvraag"
+          className={cn(
+            buttonVariants(),
+            "bg-purple p-6 text-lg font-semibold text-foreground hover:bg-purple-hover",
+          )}
+        >
+          Mijn aanvraag
+        </Link>
         <MobileNav />
       </div>
     </div>

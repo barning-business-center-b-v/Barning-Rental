@@ -15,7 +15,7 @@ export default async function FeaturedProducts() {
       <div className="mx-auto max-w-7xl px-6 py-16">
         <div className="flex flex-col gap-4 sm:flex-row sm:justify-between">
           <div className="flex flex-col">
-            <h1 className="text-h2">Ons aanbod</h1>
+            <h2 className="text-h2">Ons aanbod</h2>
             <p>
               Complete sets, direct inzetbaar. Bekijk per product de
               specificaties of ga naar het volledige assortiment

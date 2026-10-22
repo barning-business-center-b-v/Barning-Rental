@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Button } from "@base-ui/react";
 import Image from "next/image";
 import HeroImage from "@/public/barning_office.jpg";
 
@@ -19,9 +18,12 @@ export default function Hero() {
             compleet materiaal en getrainde dispatchers, door heel Nederland —
             klaar voor gebruik zodra u aankomt.
           </p>
-          <Button className="mt-8 p-2 bg-navy text-paper rounded-sm">
-            <Link href="/huren">Beschikbaarheid aanvragen</Link>
-          </Button>
+          <Link
+            href="/huren"
+            className="mt-8 rounded-sm bg-navy p-2 text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-deep"
+          >
+            Beschikbaarheid aanvragen
+          </Link>
         </div>
         <div className="relative aspect-4/3 w-full overflow-hidden rounded-2xl bg-navy shadow-xl ring-1 ring-navy/10 md:aspect-4/5 md:max-w-md md:justify-self-end">
           <Image
