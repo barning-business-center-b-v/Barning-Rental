@@ -18,6 +18,13 @@ export async function verifyTurnstile(
 ): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET;
   if (!secret) throw new Error("TURNSTILE_SECRET is not set");
+  // Without hostnames every token would be rejected, which looks like a bot
+  const hostnames = (process.env.TURNSTILE_HOSTNAMES ?? "")
+    .split(",")
+    .map((h) => h.trim())
+    .filter(Boolean);
+  if (hostnames.length == 0) throw new Error("TURNSTILE_HOSTNAMES is not set");
+
   if (typeof token != "string" || token.length == 0 || token.length > 2048) {
     return false;
   }
@@ -32,10 +39,14 @@ export async function verifyTurnstile(
   if (!response.ok) return false;
   const result: SiteverifyResponse = await response.json();
 
-  const hostnames = (process.env.TURNSTILE_HOSTNAMES ?? "")
-    .split(",")
-    .map((h) => h.trim())
-    .filter(Boolean);
+  if (
+    result.success &&
+    result.hostname != null &&
+    !hostnames.includes(result.hostname)
+  ) {
+    // Usually a missing entry in TURNSTILE_HOSTNAMES (e.g. a preview domain)
+    console.warn(`Turnstile token for unknown hostname: ${result.hostname}`);
+  }
 
   return (
     result.success &&

@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { useInquiry } from "@/lib/inquiry-context";
 
 export default function AddToCartButton({
@@ -18,10 +18,7 @@ export default function AddToCartButton({
 
   return (
     <Button
-      onClick={() => {
-        toggle(slug);
-        console.log("added to cart:", slug);
-      }}
+      onClick={() => toggle(slug)}
       aria-pressed={added}
       className={cn(
         "w-full font-semibold transition-colors",

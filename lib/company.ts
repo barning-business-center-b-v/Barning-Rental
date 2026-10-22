@@ -31,6 +31,8 @@ type Company = {
   openingHours: readonly OpeningHours[];
   /** Expected response time for email, shown on the contact page. null = not shown. */
   emailResponseTime: string | null;
+  /** Barning Telecom's privacy statement, which also covers Barning Rental */
+  privacyUrl: string;
 };
 
 export const company: Company = {
@@ -62,6 +64,7 @@ export const company: Company = {
     },
   ],
   emailResponseTime: null, // TODO: e.g. "binnen 1 werkdag"
+  privacyUrl: "https://barningtelecom.nl/privacy-statement/",
 };
 
 export const fullAddress = `${company.address.street}, ${company.address.postalCode} ${company.address.city}`;

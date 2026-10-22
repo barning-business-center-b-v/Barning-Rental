@@ -17,9 +17,9 @@ export default async function ClientsComponent() {
     <>
       <div className="h-px w-full bg-line"></div>
       <div className="p-8">
-        <h3 className="mx-auto max-w-7xl mb-8 px-6">
+        <h2 className="mx-auto max-w-7xl mb-8 px-6">
           Wij werken voor onder meer
-        </h3>
+        </h2>
         <ul className="mx-auto max-w-7xl flex flex-wrap justify-center gap-4 xl:justify-between px-6">
           {referenties.map(({ _id, name, logo }) => (
             <li key={_id} className="relative h-16 w-48">

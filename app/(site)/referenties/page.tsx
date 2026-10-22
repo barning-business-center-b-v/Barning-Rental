@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { cache } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { client } from "@/sanity/lib/client";
 import { urlFor } from "@/sanity/lib/image";
 import {
@@ -10,12 +9,13 @@ import {
   type Referentie,
   type ReferentiesPagina,
 } from "@/sanity/lib/queries";
+import CtaBanner from "@/app/components/cta-banner";
+import NewWindowHint from "@/app/components/new-window-hint";
+import { eyebrow, textLink } from "@/app/components/styles";
+import { pageMetadata, pages } from "@/lib/seo";
 
 // Re-fetch from Sanity at most once per minute, so edits in the Studio show up within ~60s.
 export const revalidate = 60;
-
-const fallbackDescription =
-  "Ontdek voor welke organisaties en evenementen Barning Rental communicatiemiddelen heeft geleverd.";
 
 // Memoized so generateMetadata and the page share a single Sanity request.
 const getPagina = cache(() =>
@@ -25,19 +25,9 @@ const getPagina = cache(() =>
 export async function generateMetadata(): Promise<Metadata> {
   const pagina = await getPagina();
 
-  return {
-    title: "Referenties",
-    description: pagina?.seoDescription || fallbackDescription,
-    alternates: { canonical: "/referenties" },
-  };
-}
-
-const focusRing =
-  "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-deep";
-const textLink = `font-semibold text-purple-deep underline underline-offset-4 hover:text-navy ${focusRing}`;
-
-function NewWindowHint() {
-  return <span className="sr-only"> (opent in een nieuw venster)</span>;
+  return pageMetadata(pages.referenties, {
+    description: pagina?.seoDescription || undefined,
+  });
 }
 
 function Logo({
@@ -89,7 +79,7 @@ function Featured({ referentie }: { referentie: Referentie }) {
         />
       </div>
       <div>
-        <p className="text-label font-semibold uppercase tracking-wide text-text-soft">
+        <p className={eyebrow}>
           Uitgelicht
         </p>
         <h2 id={headingId} className="mt-2 text-h4 sm:text-h3">
@@ -200,7 +190,7 @@ export default async function Referenties() {
     <div className="mx-auto max-w-7xl px-6 pb-16 lg:px-8">
       <header className="pt-16 pb-8">
         {pagina?.title && (
-          <p className="mb-2 text-label font-semibold uppercase tracking-wide text-text-soft">
+          <p className={`mb-2 ${eyebrow}`}>
             Referenties
           </p>
         )}
@@ -233,26 +223,14 @@ export default async function Referenties() {
         </section>
       )}
 
-      <section
-        aria-labelledby="cta-heading"
-        className="mt-16 rounded-md bg-navy p-6 text-paper sm:p-10"
-      >
-        <h2 id="cta-heading" className="text-h4 sm:text-h3">
-          {ctaTitle}
-        </h2>
-        {pagina?.ctaText && (
-          <p className="mt-2 max-w-xl text-nav-links">{pagina.ctaText}</p>
-        )}
-        <Link
-          href={ctaHref}
-          className="mt-6 inline-flex items-center justify-center rounded-lg bg-purple px-6 py-4 text-lg font-semibold text-foreground transition-colors hover:bg-purple-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
-        >
-          {ctaLabel}
-          <span aria-hidden="true" className="ml-2">
-            →
-          </span>
-        </Link>
-      </section>
+      <CtaBanner
+        headingId="cta-heading"
+        title={ctaTitle}
+        text={pagina?.ctaText}
+        href={ctaHref}
+        label={ctaLabel}
+        className="mt-16"
+      />
     </div>
   );
 }

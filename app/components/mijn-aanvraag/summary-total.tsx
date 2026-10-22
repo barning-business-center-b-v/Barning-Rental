@@ -8,7 +8,7 @@ import { deliveryOption } from "@/lib/delivery";
 type ProductPrice = {
   slug: string;
   // Price per day, excl. BTW
-  price?: number;
+  price: number | null;
 };
 
 function Line({

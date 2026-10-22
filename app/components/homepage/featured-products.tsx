@@ -1,34 +1,21 @@
 import ProductCard from "../products/product-card";
 import { client } from "@/sanity/lib/client";
 import Link from "next/link";
-
-type Product = {
-  name: string;
-  slug: string;
-  price: number;
-  image?: any;
-  category: {
-    title: string;
-    slug: string;
-  };
-};
-
-const query = `*[_type == "product" && featured == true] | order(category->order asc, name asc){
-  name,
-  "slug": slug.current,
-  price,
-  "image": images[0],
-  "category": category->{ title, "slug": slug.current }
-}`;
+import {
+  FEATURED_PRODUCTS_QUERY,
+  type ProductListItem,
+} from "@/sanity/lib/queries";
 
 export default async function FeaturedProducts() {
-  const products = await client.fetch<Product[]>(query);
+  const products = await client.fetch<ProductListItem[]>(
+    FEATURED_PRODUCTS_QUERY,
+  );
   return (
     <>
       <div className="mx-auto max-w-7xl px-6 py-16">
         <div className="flex flex-col gap-4 sm:flex-row sm:justify-between">
           <div className="flex flex-col">
-            <h1 className="text-h2">Ons aanbod</h1>
+            <h2 className="text-h2">Ons aanbod</h2>
             <p>
               Complete sets, direct inzetbaar. Bekijk per product de
               specificaties of ga naar het volledige assortiment

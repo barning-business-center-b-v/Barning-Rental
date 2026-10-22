@@ -5,7 +5,7 @@ import { z } from "zod";
 import { DELIVERY_IDS } from "./delivery";
 
 /** Today as YYYY-MM-DD in Dutch time, so client and server agree on "today". */
-export function todayInNL() {
+function todayInNL() {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "Europe/Amsterdam",
   }).format(new Date());
@@ -42,6 +42,25 @@ const POSTCODE = /^[1-9][0-9]{3} ?(?!SA|SD|SS)[A-Z]{2}$/;
 // Mobile and landline numbers: 06-12345678, 0612345678, +31612345678, 070-5142222
 const PHONE = /^(?:0|\+31|0031)[1-9][0-9]{8}$/;
 
+// Upper bounds, so one request can't produce a huge email
+const MAX_ITEMS = 50;
+const MAX_QUANTITY = 999;
+const MAX_RENTAL_DAYS = 365;
+
+// Free text ends up in the email (and the name in its subject), so no line
+// breaks or other control characters
+const CONTROL_CHARS = /\p{Cc}/u;
+
+const textField = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max, `Gebruik maximaal ${max} tekens`)
+    .refine(
+      (value) => !CONTROL_CHARS.test(value),
+      "Gebruik geen regeleinden of speciale tekens",
+    );
+
 const dateField = (requiredMessage: string) =>
   z
     .string()
@@ -62,20 +81,15 @@ const datesSchema = z.object({
 
 export const customerInfoSchema = z
   .object({
-    company: z
-      .string()
-      .trim()
-      .max(100, "Gebruik maximaal 100 tekens")
-      .default(""),
-    name: z
-      .string()
-      .trim()
-      .min(1, "Vul uw naam in")
-      .min(2, "Vul minimaal 2 tekens in"),
+    company: textField(100).default(""),
+    name: textField(100)
+      .pipe(z.string().min(1, "Vul uw naam in"))
+      .pipe(z.string().min(2, "Vul minimaal 2 tekens in")),
     email: z
       .string()
       .trim()
       .min(1, "Vul uw e-mailadres in")
+      .max(254, "Vul een geldig e-mailadres in")
       .pipe(z.email("Vul een geldig e-mailadres in")),
     phone: z
       .string()
@@ -86,7 +100,9 @@ export const customerInfoSchema = z
         (value) => PHONE.test(value),
         "Vul een geldig Nederlands telefoonnummer in, bijv. 06-12345678",
       ),
-    street: z.string().trim().min(1, "Vul uw straat en huisnummer in"),
+    street: textField(200).pipe(
+      z.string().min(1, "Vul uw straat en huisnummer in"),
+    ),
     postalCode: z
       .string()
       .trim()
@@ -94,27 +110,39 @@ export const customerInfoSchema = z
       .min(1, "Vul uw postcode in")
       .regex(POSTCODE, "Vul een geldige postcode in, bijv. 1234 AB")
       .transform((value) => `${value.slice(0, 4)} ${value.slice(-2)}`),
-    city: z.string().trim().min(1, "Vul uw plaats in"),
+    city: textField(100).pipe(z.string().min(1, "Vul uw plaats in")),
     ...datesSchema.shape,
     delivery: z.enum(DELIVERY_IDS, "Kies hoe u de artikelen wilt ontvangen"),
     items: z
       .array(
         z.object({
-          slug: z.string().min(1),
-          quantity: z.number().int().min(1),
+          slug: z.string().min(1).max(200),
+          quantity: z
+            .number()
+            .int()
+            .min(1)
+            .max(MAX_QUANTITY, `Kies maximaal ${MAX_QUANTITY} stuks per product`),
         }),
       )
-      .min(1, "Uw aanvraag is nog leeg. Voeg eerst een product toe."),
+      .min(1, "Uw aanvraag is nog leeg. Voeg eerst een product toe.")
+      .max(MAX_ITEMS, `Kies maximaal ${MAX_ITEMS} verschillende producten`),
   })
   .refine((data) => data.endDate >= data.startDate, {
     message: "De einddatum mag niet voor de begindatum liggen",
     path: ["endDate"],
     // Also check this while other fields are still invalid
     when: (payload) => datesSchema.safeParse(payload.value).success,
-  });
+  })
+  .refine(
+    (data) => rentalDays(data.startDate, data.endDate) <= MAX_RENTAL_DAYS,
+    {
+      message: `Kies een huurperiode van maximaal ${MAX_RENTAL_DAYS} dagen`,
+      path: ["endDate"],
+      when: (payload) => datesSchema.safeParse(payload.value).success,
+    },
+  );
 
-export type CustomerInfoInput = z.input<typeof customerInfoSchema>;
-export type CustomerInfo = z.output<typeof customerInfoSchema>;
+type CustomerInfoInput = z.input<typeof customerInfoSchema>;
 export type CustomerInfoField = Exclude<keyof CustomerInfoInput, "items">;
 
 /** First error message per field, e.g. { email: "Vul een geldig e-mailadres in" } */

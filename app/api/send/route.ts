@@ -1,6 +1,6 @@
 import { Resend } from "resend";
-import process from "process";
 import { client } from "@/sanity/lib/client";
+import { PRODUCT_PRICES_QUERY, type ProductPrice } from "@/sanity/lib/queries";
 import {
   customerInfoSchema,
   fieldErrors,
@@ -10,13 +10,36 @@ import { renderEmail } from "@/app/components/email-template";
 import { deliveryOption } from "@/lib/delivery";
 import { verifyTurnstile } from "@/lib/turnstile";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 function formatDate(date: string) {
   return new Intl.DateTimeFormat("nl-NL", {
     dateStyle: "long",
     timeZone: "UTC",
   }).format(new Date(date));
+}
+
+// Only generic errors go to the browser; details are logged on the server
+const serverError = () =>
+  Response.json({ error: "send_failed" }, { status: 500 });
+
+/** The mail settings, or null (and a log line) when one is missing. */
+function mailEnv() {
+  const env = {
+    apiKey: process.env.RESEND_API_KEY,
+    from: process.env.MAIL_FROM,
+    to: process.env.MAIL_TO,
+  };
+  const missing = Object.entries({
+    RESEND_API_KEY: env.apiKey,
+    MAIL_FROM: env.from,
+    MAIL_TO: env.to,
+  })
+    .filter(([, value]) => !value)
+    .map(([name]) => name);
+  if (missing.length > 0) {
+    console.error(`Missing environment variable(s): ${missing.join(", ")}`);
+    return null;
+  }
+  return env as { apiKey: string; from: string; to: string };
 }
 
 export async function POST(request: Request) {
@@ -50,21 +73,32 @@ export async function POST(request: Request) {
   }
   const inquiry = parsed.data;
 
+  const env = mailEnv();
+  if (!env) return serverError();
+
   try {
     // Prices come from Sanity, never from the request
-    const products: { slug: string; name: string; price?: number }[] =
-      await client.fetch(
-        `*[_type == "product" && slug.current in $slugs]{ "slug": slug.current, name, price }`,
-        { slugs: inquiry.items.map((i) => i.slug) },
-      );
-    const items = inquiry.items.map((item) => {
-      const product = products.find((p) => p.slug == item.slug);
-      return {
-        name: product?.name ?? item.slug,
-        quantity: item.quantity,
-        price: product?.price,
-      };
+    const products = await client.fetch<ProductPrice[]>(PRODUCT_PRICES_QUERY, {
+      slugs: inquiry.items.map((i) => i.slug),
     });
+
+    // Only known products end up in the email, so a request can't put its
+    // own text in a message sent from our domain
+    const items = [];
+    for (const item of inquiry.items) {
+      const product = products.find((p) => p.slug == item.slug);
+      if (!product) {
+        return Response.json(
+          { errors: { items: "Een of meer producten bestaan niet meer." } },
+          { status: 400 },
+        );
+      }
+      items.push({
+        name: product.name,
+        quantity: item.quantity,
+        price: product.price,
+      });
+    }
 
     // Built in code instead of a Resend template: template variables are
     // limited to 2,000 characters, too short for a long product list
@@ -84,17 +118,18 @@ export async function POST(request: Request) {
 
     // Two separate emails so each side replies to the other:
     // the customer replies to Barning, Barning replies to the customer
+    const resend = new Resend(env.apiKey);
     const { data, error } = await resend.batch.send([
       {
-        from: process.env.MAIL_FROM!,
+        from: env.from,
         to: [inquiry.email],
-        replyTo: process.env.MAIL_TO!,
-        subject: "Aanvraagbevestiging",
+        replyTo: env.to,
+        subject: "Wij hebben uw aanvraag ontvangen",
         html,
       },
       {
-        from: process.env.MAIL_FROM!,
-        to: [process.env.MAIL_TO!],
+        from: env.from,
+        to: [env.to],
         replyTo: inquiry.email,
         subject: `Nieuwe aanvraag van ${inquiry.company || inquiry.name}`,
         html,
@@ -103,12 +138,12 @@ export async function POST(request: Request) {
 
     if (error) {
       console.error("Resend error:", error);
-      return Response.json({ error }, { status: 500 });
+      return serverError();
     }
 
     return Response.json(data);
   } catch (error) {
     console.error("Sending inquiry failed:", error);
-    return Response.json({ error }, { status: 500 });
+    return serverError();
   }
 }
