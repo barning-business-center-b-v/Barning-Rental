@@ -3,6 +3,7 @@
 import { useInquiry } from "@/lib/inquiry-context";
 import { rentalDays } from "@/lib/inquiry-schema";
 import { BTW_PERCENTAGE, formatEuro, includeBtw, totalBtw } from "@/lib/price";
+import { deliveryOption } from "@/lib/delivery";
 
 type ProductPrice = {
   slug: string;
@@ -20,9 +21,9 @@ function Line({
   className?: string;
 }) {
   return (
-    <li className={`flex justify-between ${className ?? ""}`}>
-      <span>{label}</span>
-      <span>{value}</span>
+    <li className={`flex justify-between gap-4 ${className ?? ""}`}>
+      <span className="shrink-0">{label}</span>
+      <span className="text-right">{value}</span>
     </li>
   );
 }
@@ -32,7 +33,8 @@ export default function SummaryLines({
 }: {
   products: ProductPrice[];
 }) {
-  const { items, loaded, period } = useInquiry();
+  const { items, loaded, period, delivery } = useInquiry();
+  const transport = deliveryOption(delivery);
 
   const days =
     period.startDate && period.endDate
@@ -46,7 +48,10 @@ export default function SummaryLines({
 
   // Wait until localStorage is read, to avoid flashing a wrong total
   const hasItems = loaded && items.length > 0;
-  const exclBtw = hasItems && days != null ? perDay * days : null;
+  const articles = hasItems && days != null ? perDay * days : null;
+  // Only total up once everything that has a price is picked
+  const exclBtw =
+    articles != null && transport ? articles + transport.price : null;
 
   return (
     <ul>
@@ -55,18 +60,21 @@ export default function SummaryLines({
         value={
           !hasItems
             ? "-"
-            : exclBtw == null
+            : articles == null
               ? // Without a period, show the day price so it doesn't look final
                 `${formatEuro(perDay)} per dag`
-              : formatEuro(exclBtw)
+              : formatEuro(articles)
         }
       />
-      <Line label="Verzendkosten" value="-" />
+      <Line
+        label="Verzendkosten"
+        value={transport ? formatEuro(transport.price) : "-"}
+      />
       <Line
         label="Periode"
         value={days == null ? "-" : days == 1 ? "1 dag" : `${days} dagen`}
       />
-      <Line label="Levering" value="-" />
+      <Line label="Levering" value={transport?.label ?? "-"} />
       <Line
         label={`BTW (${BTW_PERCENTAGE * 100}%)`}
         value={exclBtw == null ? "-" : formatEuro(totalBtw(exclBtw))}

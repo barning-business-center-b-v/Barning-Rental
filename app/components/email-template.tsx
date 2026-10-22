@@ -17,6 +17,8 @@ type EmailTemplateProps = {
   startDate: string;
   endDate: string;
   days: number;
+  // Price is excl. BTW, charged once
+  delivery: { label: string; price: number };
   items: EmailItem[];
 };
 
@@ -68,10 +70,11 @@ function DetailsTable({ rows }: { rows: [string, string][] }) {
 
 function EmailTemplate(props: EmailTemplateProps) {
   // Products without a price count as 0, like the total on /mijn-aanvraag
-  const total = props.items.reduce(
-    (sum, item) => sum + (item.price ?? 0) * item.quantity * props.days,
-    0,
-  );
+  const total =
+    props.items.reduce(
+      (sum, item) => sum + (item.price ?? 0) * item.quantity * props.days,
+      0,
+    ) + props.delivery.price;
 
   return (
     <html lang="nl">
@@ -121,6 +124,7 @@ function EmailTemplate(props: EmailTemplateProps) {
                         "Aantal dagen",
                         props.days == 1 ? "1 dag" : `${props.days} dagen`,
                       ],
+                      ["Levering", props.delivery.label],
                     ]}
                   />
                 </Section>
@@ -168,6 +172,14 @@ function EmailTemplate(props: EmailTemplateProps) {
                       ))}
                     </tbody>
                     <tfoot>
+                      <tr>
+                        <td colSpan={3} style={cell}>
+                          Verzendkosten ({props.delivery.label})
+                        </td>
+                        <td style={numberCell}>
+                          {formatEuro(props.delivery.price)}
+                        </td>
+                      </tr>
                       <tr>
                         <td colSpan={3} style={cell}>
                           Subtotaal excl. BTW

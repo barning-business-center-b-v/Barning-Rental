@@ -11,9 +11,15 @@ import {
   earliestStartDate,
   type CustomerInfoField,
 } from "@/lib/inquiry-schema";
+import { DELIVERY_OPTIONS } from "@/lib/delivery";
+import { formatEuro } from "@/lib/price";
 
-// The rental period lives in the inquiry context, so the summary can price it
-type TextField = Exclude<CustomerInfoField, "startDate" | "endDate">;
+// The rental period and delivery live in the inquiry context, so the summary
+// can price them
+type TextField = Exclude<
+  CustomerInfoField,
+  "startDate" | "endDate" | "delivery"
+>;
 type Values = Record<TextField, string>;
 
 const emptyValues: Values = {
@@ -31,18 +37,25 @@ const fieldOrder: CustomerInfoField[] = [
   ...(Object.keys(emptyValues) as TextField[]),
   "startDate",
   "endDate",
+  "delivery",
 ];
 
 // Start and end date share one range picker
 const PERIOD_ID = "period";
+const deliveryId = (option: string) => `delivery-${option}`;
 const fieldId = (field: CustomerInfoField) =>
-  field == "startDate" || field == "endDate" ? PERIOD_ID : field;
+  field == "startDate" || field == "endDate"
+    ? PERIOD_ID
+    : field == "delivery"
+      ? deliveryId(DELIVERY_OPTIONS[0].id)
+      : field;
 
 const inputClass =
   "w-full rounded-md border border-line bg-paper px-3 py-2 text-base outline-none focus-visible:border-purple-deep focus-visible:ring-3 focus-visible:ring-purple-deep/25 aria-invalid:border-destructive aria-invalid:ring-destructive/20";
 
 export default function CustomerInfoForm() {
-  const { items, loaded, period, setPeriod, clear } = useInquiry();
+  const { items, loaded, period, setPeriod, delivery, setDelivery, clear } =
+    useInquiry();
   const [values, setValues] = useState<Values>(emptyValues);
   const [touched, setTouched] = useState<Partial<Record<CustomerInfoField, boolean>>>({});
   const [submitted, setSubmitted] = useState(false);
@@ -53,7 +66,12 @@ export default function CustomerInfoForm() {
   // Changing this remounts the Turnstile widget for a fresh token
   const [turnstileKey, setTurnstileKey] = useState(0);
 
-  const result = customerInfoSchema.safeParse({ ...values, ...period, items });
+  const result = customerInfoSchema.safeParse({
+    ...values,
+    ...period,
+    delivery,
+    items,
+  });
   const errors = result.success ? {} : fieldErrors(result.error);
 
   // Only show errors after leaving a field or after trying to send
@@ -84,7 +102,13 @@ export default function CustomerInfoForm() {
       const response = await fetch("/api/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, ...period, items, turnstileToken }),
+        body: JSON.stringify({
+          ...values,
+          ...period,
+          delivery,
+          items,
+          turnstileToken,
+        }),
       });
       if (response.status == 403) {
         setStatus("botcheck");
@@ -166,6 +190,7 @@ export default function CustomerInfoForm() {
   // Show one message for the period: the start date's problem comes first
   const periodError = visibleError("startDate") ?? visibleError("endDate");
   const periodErrorId = `${PERIOD_ID}-error`;
+  const deliveryError = visibleError("delivery");
 
   return (
     <form
@@ -223,6 +248,48 @@ export default function CustomerInfoForm() {
             </p>
           )}
         </div>
+
+        <fieldset
+          role="radiogroup"
+          aria-required
+          aria-invalid={deliveryError ? true : undefined}
+          aria-describedby={deliveryError ? "delivery-error" : undefined}
+          className="flex flex-col gap-1.5"
+        >
+          <legend className="mb-1.5 font-semibold">Levering</legend>
+          <div className="grid gap-2">
+            {DELIVERY_OPTIONS.map((option) => (
+              <label
+                key={option.id}
+                htmlFor={deliveryId(option.id)}
+                className={`flex cursor-pointer items-center gap-3 rounded-md border bg-paper ${deliveryError ? "border-destructive" : "border-line"} px-3 py-2.5 has-checked:border-navy has-checked:ring-1 has-checked:ring-navy has-focus-visible:ring-3 has-focus-visible:ring-purple-deep/25`}
+              >
+                <input
+                  id={deliveryId(option.id)}
+                  type="radio"
+                  name="delivery"
+                  value={option.id}
+                  checked={delivery == option.id}
+                  onChange={() => {
+                    setDelivery(option.id);
+                    setTouched((prev) => ({ ...prev, delivery: true }));
+                  }}
+                  className="size-4 shrink-0 accent-navy"
+                />
+                <span className="grow">{option.label}</span>
+                <span className="shrink-0 tabular-nums">
+                  {formatEuro(option.price)}
+                </span>
+              </label>
+            ))}
+          </div>
+          <p className="text-sm text-text-soft">Prijzen excl. BTW</p>
+          {deliveryError && (
+            <p id="delivery-error" className="text-sm text-destructive">
+              {deliveryError}
+            </p>
+          )}
+        </fieldset>
       </div>
 
       <TurnstileWidget key={turnstileKey} onToken={setTurnstileToken} />

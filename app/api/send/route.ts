@@ -7,6 +7,7 @@ import {
   rentalDays,
 } from "@/lib/inquiry-schema";
 import { renderEmail } from "@/app/components/email-template";
+import { deliveryOption } from "@/lib/delivery";
 import { verifyTurnstile } from "@/lib/turnstile";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -76,6 +77,8 @@ export async function POST(request: Request) {
       startDate: formatDate(inquiry.startDate),
       endDate: formatDate(inquiry.endDate),
       days: rentalDays(inquiry.startDate, inquiry.endDate),
+      // The schema only accepts known ids, and the price comes from our list
+      delivery: deliveryOption(inquiry.delivery)!,
       items,
     });
 

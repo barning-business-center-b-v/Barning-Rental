@@ -2,6 +2,7 @@
 // Used by the CustomerInfoForm (client) and the /api/send route (server).
 
 import { z } from "zod";
+import { DELIVERY_IDS } from "./delivery";
 
 /** Today as YYYY-MM-DD in Dutch time, so client and server agree on "today". */
 export function todayInNL() {
@@ -95,6 +96,7 @@ export const customerInfoSchema = z
       .transform((value) => `${value.slice(0, 4)} ${value.slice(-2)}`),
     city: z.string().trim().min(1, "Vul uw plaats in"),
     ...datesSchema.shape,
+    delivery: z.enum(DELIVERY_IDS, "Kies hoe u de artikelen wilt ontvangen"),
     items: z
       .array(
         z.object({
