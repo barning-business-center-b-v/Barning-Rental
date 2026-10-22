@@ -4,7 +4,7 @@ import { Button } from "@base-ui/react";
 export default function Hero() {
   return (
     <section>
-      <div className="mx-auto grid max-w-7xl items-center gap-12 py-16 md:grid-cols-2 md:gap-16 md:py-24">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 py-8 md:grid-cols-2 md:gap-16">
         <div className="flex flex-col items-start">
           <p className="text-base font-semibold text-purple-deep">Huren</p>
           <h1 className="mt-4 text-4xl sm:text-h1 tracking-tight md:text-5xl">
@@ -16,6 +16,7 @@ export default function Hero() {
             accessoires.
           </p>
         </div>
+        {/* TODO:
         <div className="relative outline rounded-sm bg-paper p-4">
           <p className="text-base font-bold mb-4">Lokaal of landelijk?</p>
           <p className="text-text-soft mb-4">
@@ -29,6 +30,7 @@ export default function Hero() {
             Of laat de keuzehulp beslissen →
           </Link>
         </div>
+*/}
       </div>
     </section>
   );
