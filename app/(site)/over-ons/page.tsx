@@ -2,6 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import hero from "@/public/Header_Over_Ons.jpg";
 import Image from "next/image";
+import type { ReactNode } from "react";
+import { company } from "@/lib/company";
+import NewWindowHint from "@/app/components/new-window-hint";
+
+// purple-deep instead of purple: enough contrast on the light background
+const link = "underline text-purple-deep hover:text-navy";
+
+function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a className={link} href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+      <NewWindowHint />
+    </a>
+  );
+}
 
 export const metadata: Metadata = {
   title: "Over ons",
@@ -12,7 +27,7 @@ export const metadata: Metadata = {
 
 export default function About() {
   return (
-    <main className="mx-auto max-w-7xl px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-6 lg:px-8">
       <h1 className="text-h1 py-16">Over Ons</h1>
       {
         // De foto heeft een witte rand met afgeronde hoeken in het bestand
@@ -31,20 +46,14 @@ export default function About() {
           alt="Barning kantoorgebouw"
           placeholder="blur"
           sizes="(min-width: 1280px) 1300px, 105vw"
-          priority
+          preload
         />
       </div>
       <div className="py-8">
         <p className="py-4">
           Barning Rental is onderdeel van{" "}
-          <a
-            className="underline text-purple"
-            href="http://www.barningtelecom.nl"
-            target="_blank"
-          >
-            Barning
-          </a>
-          . Al meer dan dertig jaar verzorgen wij maatwerk op het gebied van
+          <ExternalLink href="https://barningtelecom.nl/">Barning</ExternalLink>
+          . Al sinds 1980 verzorgen wij maatwerk op het gebied van
           telecom en communicatieapparatuur. Ons bedrijf is uitgegroeid tot
           specialist in communicatiediensten voor de overheid binnen de
           sectoren openbare orde, veiligheid en crisisbeheersing. Ook mogen
@@ -56,47 +65,23 @@ export default function About() {
           Wij hebben ook heel veel ervaring op het gebied van
           communicatieoplossingen bij evenementen. Zo verzorgen wij de gehele
           communicatie bij het{" "}
-          <a
-            className="underline text-purple"
-            href="http://www.bloemencorso-bollenstreek.nl/"
-            target="_blank"
-          >
+          <ExternalLink href="https://www.bloemencorso-bollenstreek.nl/">
             Bloemencorso van de Bollenstreek
-          </a>
+          </ExternalLink>
           . De rijdende karavaan vol bloemenpracht moet in goede banen geleid
           worden en dankzij de apparatuur en onze centralisten kunnen
           bezoekers én deelnemers ongestoord genieten. Ook bij vele
           sportevenementen als de{" "}
-          <a
-            className="underline text-purple"
-            href="http://www.nsr.nl"
-            target="_blank"
-          >
-            North Sea Regatta
-          </a>{" "}
+          <ExternalLink href="https://www.nsr.nl">North Sea Regatta</ExternalLink>{" "}
           en de{" "}
-          <a
-            className="underline text-purple"
-            href="http://www.roundtexel.com"
-            target="_blank"
-          >
+          <ExternalLink href="https://www.roundtexel.com">
             Ronde om Texel
-          </a>
+          </ExternalLink>
           , de grootste catamaran wedstrijd van de wereld verzorgen wij de
           communicatie. Uiteraard mag de{" "}
-          <a
-            className="underline text-purple"
-            href="https://marathon.nl/"
-            target="_blank"
-          >
-            Leiden Marathon
-          </a>{" "}
+          <ExternalLink href="https://marathon.nl/">Leiden Marathon</ExternalLink>{" "}
           ook niet ontbreken in deze{" "}
-          <Link
-            className="underline text-purple"
-            href={"referenties"}
-            target="_blank"
-          >
+          <Link className={link} href="/referenties">
             lijst van onze trouwe relaties.
           </Link>
         </p>
@@ -104,19 +89,16 @@ export default function About() {
           Naast eenvoud en gebruiksgemak staat ook maatwerk hoog in het
           vaandel bij Barning. Wilt u meer weten over maatwerkoplossingen en
           wat wij voor u kunnen betekenen? Neem dan contact op met ons via{" "}
-          <a className="underline text-purple" href="tel:070-5142222">
-            070-5142222{" "}
+          <a className={link} href={company.phone.href}>
+            {company.phone.display}
+          </a>{" "}
+          of mail naar{" "}
+          <a className={link} href={`mailto:${company.email}`}>
+            {company.email}
           </a>
-          of gebruik het formulier op onze{" "}
-          <Link
-            className="underline text-purple"
-            href={"contact"}
-            target="_blank"
-          >
-            contactpagina.
-          </Link>
+          .
         </p>
       </div>
-    </main>
+    </div>
   );
 }

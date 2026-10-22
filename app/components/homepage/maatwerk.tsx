@@ -1,5 +1,8 @@
 import SectionImage from "./section-image";
 import MaatwerkImage from "@/public/maatwerk-placeholder.jpeg";
+import { company } from "@/lib/company";
+
+const link = "text-purple-deep underline hover:text-navy";
 
 export default function Maatwerk() {
   return (
@@ -21,8 +24,15 @@ export default function Maatwerk() {
           Onze getrainde centralisten zijn hét visitekaartje van ons bedrijf
           en voor onze klanten dé reden dat ze keer op keer bij ons
           terugkomen. Wilt u meer weten over maatwerkoplossingen neem dan
-          contact op met ons via 070-5142222 of gebruik het formulier op onze
-          contactpagina.
+          contact op met ons via{" "}
+          <a className={link} href={company.phone.href}>
+            {company.phone.display}
+          </a>{" "}
+          of mail naar{" "}
+          <a className={link} href={`mailto:${company.email}`}>
+            {company.email}
+          </a>
+          .
         </p>
       </div>
       <SectionImage src={MaatwerkImage} alt="communicatiemedewerker" />

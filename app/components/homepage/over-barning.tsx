@@ -11,7 +11,7 @@ export default function OverBarning() {
           Verhuuroplossingen voor betrouwbare communicatie.
         </h2>
         <p>
-          Barning Rental is al bijna 40 jaar gespecialiseerd in de verhuur van
+          Barning Rental is al sinds 1980 gespecialiseerd in de verhuur van
           moderne communicatieapparatuur. Wij verhuren onze portofoons onder
           andere aan evenementen in Leiden, Katwijk, Noordwijk, Oegstgeest,
           Den Haag en in het merendeel van Zuid-Holland. Levering kan
@@ -19,7 +19,7 @@ export default function OverBarning() {
         </p>
         <br />
         <Link
-          className="text-purple text-decoration-line: underline hover:text-purple-deep"
+          className="text-purple-deep underline hover:text-navy"
           href="/over-ons"
         >
           Ontdek meer over Barning Rental
