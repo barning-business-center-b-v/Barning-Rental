@@ -86,7 +86,7 @@ for (const [path, expected] of catchAlls) {
 }
 
 // 4. No redirect shadows a live page or asset.
-const live = [...new Set([...mapping.values()].map((m) => m.new_path)), "/keuzehulp", "/maatwerk", "/veelgestelde-vragen", "/barning_office.jpg"];
+const live = [...new Set([...mapping.values()].map((m) => m.new_path)), "/referenties", "/mijn-aanvraag", "/barning_office.jpg"];
 for (const path of live) {
   const r = await hop(path);
   if (r.status !== 200) fail(path, "200 (live, not redirected)", `${r.status}${r.next ? ` -> ${r.next}` : ""}`);
