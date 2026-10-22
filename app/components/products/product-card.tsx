@@ -49,7 +49,13 @@ export default function ProductCard({ p }: { p: Product }) {
           <Link href={`/huren/${p.slug}`}>
             <h3 className="font-semibold hover:underline">{p.name}</h3>
           </Link>
-          <p className="mt-auto text-lg font-bold">{formatPrice(p.price)}</p>
+          <div className="flex mt-auto items-end">
+            <section className=" mt-auto text-lg font-bold">
+              {formatPrice(p.price)}
+            </section>
+            <section className="mb-1 indent-1">/1 dag</section>
+            <section className="mb-1 indent-1 text-text-soft">exl. BTW</section>
+          </div>
         </CardContent>
         <CardFooter>
           <AddToCartButton slug={p.slug} compact />
