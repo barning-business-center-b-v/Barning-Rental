@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { company } from "@/lib/company";
+import NewWindowHint from "./new-window-hint";
 
 const linkClass =
   "underline-offset-4 hover:underline rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper";
@@ -47,6 +48,17 @@ export default function Footer() {
           <Link className={`mt-4 inline-block font-semibold ${linkClass}`} href="/contact">
             Contact opnemen
           </Link>
+          <p className="mt-4">
+            <a
+              className={linkClass}
+              href={company.privacyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Privacyverklaring
+              <NewWindowHint />
+            </a>
+          </p>
         </div>
       </div>
     </footer>
