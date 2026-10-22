@@ -5,7 +5,14 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useInquiry } from "@/lib/inquiry-context";
 
-export default function AddToCartButton({ slug }: { slug: string }) {
+export default function AddToCartButton({
+  slug,
+  compact = false,
+}: {
+  slug: string;
+  // Use a shorter label on phones, for narrow product cards.
+  compact?: boolean;
+}) {
   const { has, toggle } = useInquiry();
   const added = has(slug);
 
@@ -26,10 +33,18 @@ export default function AddToCartButton({ slug }: { slug: string }) {
       {added ? (
         <>
           <Check className="mr-2 h-4 w-4" />
-          Toegevoegd aan aanvraag
+          Toegevoegd
+          <span className={cn(compact && "hidden sm:inline")}>
+            &nbsp;aan aanvraag
+          </span>
         </>
       ) : (
-        "Aan aanvraag toevoegen"
+        <>
+          {compact && <span className="sm:hidden">Toevoegen</span>}
+          <span className={cn(compact && "hidden sm:inline")}>
+            Aan aanvraag toevoegen
+          </span>
+        </>
       )}
     </Button>
   );

@@ -52,7 +52,7 @@ export default function ProductCard({ p }: { p: Product }) {
           <p className="mt-auto text-lg font-bold">{formatPrice(p.price)}</p>
         </CardContent>
         <CardFooter>
-          <AddToCartButton slug={p.slug} />
+          <AddToCartButton slug={p.slug} compact />
         </CardFooter>
       </Card>
     </>

@@ -25,7 +25,7 @@ export default function ProductCatalog({ products }: { products: Product[] }) {
         onChange={setActive}
       />
       <h1 className="mt-16 mb-6 text-2xl font-bold">huren</h1>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
         {visible.map((product) => (
           <ProductCard key={product.slug} p={product} />
         ))}
