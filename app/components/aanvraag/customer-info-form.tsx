@@ -4,6 +4,7 @@ import { useState, type FormEvent, type HTMLInputTypeAttribute } from "react";
 import { Button } from "@/components/ui/button";
 import { useInquiry } from "@/lib/inquiry-context";
 import TurnstileWidget from "./turnstile-widget";
+import DatePicker from "./date-picker";
 import {
   customerInfoSchema,
   fieldErrors,
@@ -131,22 +132,38 @@ export default function CustomerInfoForm() {
             <span className="font-normal text-text-soft"> (optioneel)</span>
           )}
         </label>
-        <input
-          id={name}
-          name={name}
-          type={type}
-          autoComplete={autoComplete}
-          min={min}
-          value={values[name]}
-          onChange={(e) =>
-            setValues((prev) => ({ ...prev, [name]: e.target.value }))
-          }
-          onBlur={() => setTouched((prev) => ({ ...prev, [name]: true }))}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={error ? errorId : undefined}
-          aria-required={!optional}
-          className={inputClass}
-        />
+        {type == "date" && min ? (
+          <DatePicker
+            id={name}
+            value={values[name]}
+            min={min}
+            onChange={(value) =>
+              setValues((prev) => ({ ...prev, [name]: value }))
+            }
+            onBlur={() => setTouched((prev) => ({ ...prev, [name]: true }))}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? errorId : undefined}
+            aria-required={!optional}
+            className={inputClass}
+          />
+        ) : (
+          <input
+            id={name}
+            name={name}
+            type={type}
+            autoComplete={autoComplete}
+            min={min}
+            value={values[name]}
+            onChange={(e) =>
+              setValues((prev) => ({ ...prev, [name]: e.target.value }))
+            }
+            onBlur={() => setTouched((prev) => ({ ...prev, [name]: true }))}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? errorId : undefined}
+            aria-required={!optional}
+            className={inputClass}
+          />
+        )}
         {error && (
           <p id={errorId} className="text-sm text-destructive">
             {error}
