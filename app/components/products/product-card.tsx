@@ -36,6 +36,7 @@ export default function ProductCard({ p }: { p: Product }) {
                 alt={p.name}
                 fill={true}
                 className="object-cover"
+                placeholder="blur"
               />
             )}
           </div>
