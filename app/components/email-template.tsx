@@ -3,6 +3,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { render } from "@react-email/render";
+import { BTW_PERCENTAGE, formatEuro, includeBtw, totalBtw } from "@/lib/price";
 
 // price is per day
 export type EmailItem = { name: string; quantity: number; price?: number };
@@ -18,13 +19,6 @@ type EmailTemplateProps = {
   days: number;
   items: EmailItem[];
 };
-
-function formatPrice(price: number) {
-  return new Intl.NumberFormat("nl-NL", {
-    style: "currency",
-    currency: "EUR",
-  }).format(price);
-}
 
 const fontFamily =
   "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif";
@@ -161,12 +155,12 @@ function EmailTemplate(props: EmailTemplateProps) {
                           <td style={cell}>{item.name}</td>
                           <td style={numberCell}>{item.quantity}</td>
                           <td style={numberCell}>
-                            {item.price == null ? "-" : formatPrice(item.price)}
+                            {item.price == null ? "-" : formatEuro(item.price)}
                           </td>
                           <td style={numberCell}>
                             {item.price == null
                               ? "-"
-                              : formatPrice(
+                              : formatEuro(
                                   item.price * item.quantity * props.days,
                                 )}
                           </td>
@@ -175,11 +169,23 @@ function EmailTemplate(props: EmailTemplateProps) {
                     </tbody>
                     <tfoot>
                       <tr>
+                        <td colSpan={3} style={cell}>
+                          Subtotaal excl. BTW
+                        </td>
+                        <td style={numberCell}>{formatEuro(total)}</td>
+                      </tr>
+                      <tr>
+                        <td colSpan={3} style={cell}>
+                          BTW ({BTW_PERCENTAGE * 100}%)
+                        </td>
+                        <td style={numberCell}>{formatEuro(totalBtw(total))}</td>
+                      </tr>
+                      <tr>
                         <td colSpan={3} style={{ ...cell, fontWeight: "bold" }}>
-                          Totaal
+                          Totaal incl. BTW
                         </td>
                         <td style={{ ...numberCell, fontWeight: "bold" }}>
-                          {formatPrice(total)}
+                          {formatEuro(includeBtw(total))}
                         </td>
                       </tr>
                     </tfoot>

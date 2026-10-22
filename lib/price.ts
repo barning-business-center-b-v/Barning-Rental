@@ -1,11 +1,17 @@
 export const BTW_PERCENTAGE = 0.21;
 
-export function includeBtw(exclBtw: number): number {
-    return Math.round(exclBtw * (1 + BTW_PERCENTAGE));
+// Round to whole cents, not whole euros
+function roundCents(bedrag: number): number {
+    return Math.round(bedrag * 100) / 100;
 }
 
 export function totalBtw(exclBtw: number): number{
-    return Math.round(exclBtw * BTW_PERCENTAGE)
+    return roundCents(exclBtw * BTW_PERCENTAGE)
+}
+
+// Built from the rounded BTW, so excl. + BTW always adds up to incl.
+export function includeBtw(exclBtw: number): number {
+    return roundCents(exclBtw + totalBtw(exclBtw));
 }
 
 const formatter = new Intl.NumberFormat("nl-NL", {
