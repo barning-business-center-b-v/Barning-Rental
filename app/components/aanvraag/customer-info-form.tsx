@@ -4,7 +4,7 @@ import { useState, type FormEvent, type HTMLInputTypeAttribute } from "react";
 import { Button } from "@/components/ui/button";
 import { useInquiry } from "@/lib/inquiry-context";
 import TurnstileWidget from "./turnstile-widget";
-import DatePicker from "./date-picker";
+import DateRangePicker from "./date-range-picker";
 import {
   customerInfoSchema,
   fieldErrors,
@@ -28,6 +28,11 @@ const emptyValues: Values = {
 
 // Order in which fields appear, used to focus the first invalid one
 const fieldOrder = Object.keys(emptyValues) as CustomerInfoField[];
+
+// Start and end date share one range picker
+const PERIOD_ID = "period";
+const fieldId = (field: CustomerInfoField) =>
+  field == "startDate" || field == "endDate" ? PERIOD_ID : field;
 
 const inputClass =
   "w-full rounded-md border border-line bg-paper px-3 py-2 text-base outline-none focus-visible:border-purple-deep focus-visible:ring-3 focus-visible:ring-purple-deep/25 aria-invalid:border-destructive aria-invalid:ring-destructive/20";
@@ -58,7 +63,7 @@ export default function CustomerInfoForm() {
 
     if (!result.success) {
       const firstInvalid = fieldOrder.find((field) => errors[field]);
-      if (firstInvalid) document.getElementById(firstInvalid)?.focus();
+      if (firstInvalid) document.getElementById(fieldId(firstInvalid))?.focus();
       return;
     }
 
@@ -114,12 +119,10 @@ export default function CustomerInfoForm() {
       type = "text",
       autoComplete,
       optional = false,
-      min,
     }: {
       type?: HTMLInputTypeAttribute;
       autoComplete?: string;
       optional?: boolean;
-      min?: string;
     } = {},
   ) {
     const error = visibleError(name);
@@ -132,38 +135,21 @@ export default function CustomerInfoForm() {
             <span className="font-normal text-text-soft"> (optioneel)</span>
           )}
         </label>
-        {type == "date" && min ? (
-          <DatePicker
-            id={name}
-            value={values[name]}
-            min={min}
-            onChange={(value) =>
-              setValues((prev) => ({ ...prev, [name]: value }))
-            }
-            onBlur={() => setTouched((prev) => ({ ...prev, [name]: true }))}
-            aria-invalid={error ? true : undefined}
-            aria-describedby={error ? errorId : undefined}
-            aria-required={!optional}
-            className={inputClass}
-          />
-        ) : (
-          <input
-            id={name}
-            name={name}
-            type={type}
-            autoComplete={autoComplete}
-            min={min}
-            value={values[name]}
-            onChange={(e) =>
-              setValues((prev) => ({ ...prev, [name]: e.target.value }))
-            }
-            onBlur={() => setTouched((prev) => ({ ...prev, [name]: true }))}
-            aria-invalid={error ? true : undefined}
-            aria-describedby={error ? errorId : undefined}
-            aria-required={!optional}
-            className={inputClass}
-          />
-        )}
+        <input
+          id={name}
+          name={name}
+          type={type}
+          autoComplete={autoComplete}
+          value={values[name]}
+          onChange={(e) =>
+            setValues((prev) => ({ ...prev, [name]: e.target.value }))
+          }
+          onBlur={() => setTouched((prev) => ({ ...prev, [name]: true }))}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
+          aria-required={!optional}
+          className={inputClass}
+        />
         {error && (
           <p id={errorId} className="text-sm text-destructive">
             {error}
@@ -173,7 +159,9 @@ export default function CustomerInfoForm() {
     );
   }
 
-  const earliest = earliestStartDate();
+  // Show one message for the period: the start date's problem comes first
+  const periodError = visibleError("startDate") ?? visibleError("endDate");
+  const periodErrorId = `${PERIOD_ID}-error`;
 
   return (
     <form
@@ -207,14 +195,32 @@ export default function CustomerInfoForm() {
           {field("city", "Plaats", { autoComplete: "address-level2" })}
         </div>
 
-        <fieldset className="grid gap-5 sm:grid-cols-2">
-          <legend className="mb-3 text-lg font-semibold">Huurperiode</legend>
-          {field("startDate", "Begindatum", { type: "date", min: earliest })}
-          {field("endDate", "Einddatum", {
-            type: "date",
-            min: values.startDate || earliest,
-          })}
-        </fieldset>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor={PERIOD_ID} className="font-semibold">
+            Huurperiode
+          </label>
+          <DateRangePicker
+            id={PERIOD_ID}
+            startDate={values.startDate}
+            endDate={values.endDate}
+            min={earliestStartDate()}
+            onChange={(startDate, endDate) =>
+              setValues((prev) => ({ ...prev, startDate, endDate }))
+            }
+            onBlur={() =>
+              setTouched((prev) => ({ ...prev, startDate: true, endDate: true }))
+            }
+            aria-invalid={periodError ? true : undefined}
+            aria-describedby={periodError ? periodErrorId : undefined}
+            aria-required
+            className={inputClass}
+          />
+          {periodError && (
+            <p id={periodErrorId} className="text-sm text-destructive">
+              {periodError}
+            </p>
+          )}
+        </div>
       </div>
 
       <TurnstileWidget key={turnstileKey} onToken={setTurnstileToken} />

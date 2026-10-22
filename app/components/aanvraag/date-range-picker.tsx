@@ -24,9 +24,14 @@ function toValue(date: Date) {
   return format(date, "yyyy-MM-dd");
 }
 
-export default function DatePicker({
+function label(value: string) {
+  return format(toDate(value), "d MMM yyyy", { locale: dateFnsNl });
+}
+
+export default function DateRangePicker({
   id,
-  value,
+  startDate,
+  endDate,
   min,
   onChange,
   onBlur,
@@ -34,9 +39,10 @@ export default function DatePicker({
   ...ariaProps
 }: {
   id: string;
-  value: string;
+  startDate: string;
+  endDate: string;
   min: string;
-  onChange: (value: string) => void;
+  onChange: (startDate: string, endDate: string) => void;
   onBlur: () => void;
   className?: string;
   "aria-invalid"?: boolean;
@@ -44,44 +50,54 @@ export default function DatePicker({
   "aria-required"?: boolean;
 }) {
   const [open, setOpen] = useState(false);
-  const selected = value ? toDate(value) : undefined;
+  const from = startDate ? toDate(startDate) : undefined;
+  const to = endDate ? toDate(endDate) : undefined;
   const minDate = toDate(min);
+
+  function close() {
+    setOpen(false);
+    onBlur();
+  }
 
   return (
     <Popover
       open={open}
-      onOpenChange={(next) => {
-        setOpen(next);
-        if (!next) onBlur();
-      }}
+      onOpenChange={(next) => (next ? setOpen(true) : close())}
     >
       <PopoverTrigger
         id={id}
         {...ariaProps}
         className={cn(
           "flex items-center justify-between gap-2 text-left",
-          !selected && "text-text-soft",
+          !from && "text-text-soft",
           className,
         )}
       >
-        {selected
-          ? format(selected, "d MMMM yyyy", { locale: dateFnsNl })
-          : "Kies een datum"}
+        {from
+          ? `${label(startDate)} – ${endDate ? label(endDate) : "kies einddatum"}`
+          : "Kies begin- en einddatum"}
         <CalendarIcon className="size-4 shrink-0 opacity-60" />
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0" align="start">
         <Calendar
-          mode="single"
+          mode="range"
           locale={nl}
-          selected={selected}
-          defaultMonth={selected && selected >= minDate ? selected : minDate}
+          selected={from ? { from, to } : undefined}
+          defaultMonth={from && from >= minDate ? from : minDate}
+          numberOfMonths={2}
           startMonth={minDate}
+          // A rental may span a weekend; only the first and last day can't be one
           disabled={[{ before: minDate }, { dayOfWeek: [0, 6] }]}
-          onSelect={(date) => {
-            if (!date) return;
-            onChange(toValue(date));
-            setOpen(false);
-            onBlur();
+          // First click picks the start, second the end. Handled here instead
+          // of by react-day-picker, which would treat one click as a full range.
+          onSelect={(_, day) => {
+            const value = toValue(day);
+            if (!startDate || endDate || value < startDate) {
+              onChange(value, "");
+            } else {
+              onChange(startDate, value);
+              close();
+            }
           }}
           autoFocus
         />
