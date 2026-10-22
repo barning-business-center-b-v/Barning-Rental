@@ -99,7 +99,9 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </div>
       <div className="my-16">
-        <ProductSpecifications />
+        {
+          //TODO: }<ProductSpecifications />
+        }
       </div>
     </main>
   );
