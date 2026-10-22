@@ -12,7 +12,7 @@ import {
   type ProductDetail,
 } from "@/sanity/lib/queries";
 
-import AddToCartButton from "@/app/components/products/product/add-to-cart-button";
+import AddToCartButton from "@/app/components/products/add-to-cart-button";
 
 type Props = {
   params: Promise<{ product: string }>;

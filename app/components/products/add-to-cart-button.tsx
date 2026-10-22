@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { useInquiry } from "@/lib/inquiry-context";
 
 export default function AddToCartButton({

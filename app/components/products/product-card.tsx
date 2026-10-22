@@ -6,47 +6,45 @@ import { urlFor } from "@/sanity/lib/image";
 import { formatEuro } from "@/lib/price";
 import type { ProductListItem } from "@/sanity/lib/queries";
 
-import AddToCartButton from "./product/add-to-cart-button";
+import AddToCartButton from "./add-to-cart-button";
 
 export default function ProductCard({ p }: { p: ProductListItem }) {
   return (
-    <>
-      <Card key={p.slug} className="overflow-hidden pt-0 hover:outline">
+    <Card className="overflow-hidden pt-0 hover:outline">
+      <Link href={`/huren/${p.slug}`}>
+        <div className="relative aspect-square bg-muted">
+          {p.image && (
+            <Image
+              src={urlFor(p.image).width(400).height(400).url()}
+              alt={p.name}
+              fill={true}
+              className="object-cover"
+            />
+          )}
+        </div>
+      </Link>
+      <CardContent className="flex flex-1 flex-col items-start gap-2">
+        {p.category && (
+          <Badge variant="secondary" className="bg-sky-50">
+            {p.category.title}
+          </Badge>
+        )}
         <Link href={`/huren/${p.slug}`}>
-          <div className="relative aspect-square bg-muted">
-            {p.image && (
-              <Image
-                src={urlFor(p.image).width(400).height(400).url()}
-                alt={p.name}
-                fill={true}
-                className="object-cover"
-              />
-            )}
-          </div>
+          <h3 className="font-semibold hover:underline">{p.name}</h3>
         </Link>
-        <CardContent className="flex flex-1 flex-col items-start gap-2">
-          {p.category && (
-            <Badge variant="secondary" className="bg-sky-50">
-              {p.category.title}
-            </Badge>
-          )}
-          <Link href={`/huren/${p.slug}`}>
-            <h3 className="font-semibold hover:underline">{p.name}</h3>
-          </Link>
-          {p.price != null && (
-            <div className="flex mt-auto items-end">
-              <section className=" mt-auto text-lg font-bold">
-                {formatEuro(p.price)}
-              </section>
-              <section className="mb-1 indent-1">/1 dag</section>
-              <section className="mb-1 indent-1 text-text-soft">exl. BTW</section>
-            </div>
-          )}
-        </CardContent>
-        <CardFooter>
-          <AddToCartButton slug={p.slug} compact />
-        </CardFooter>
-      </Card>
-    </>
+        {p.price != null && (
+          <div className="flex mt-auto items-end">
+            <section className=" mt-auto text-lg font-bold">
+              {formatEuro(p.price)}
+            </section>
+            <section className="mb-1 indent-1">/1 dag</section>
+            <section className="mb-1 indent-1 text-text-soft">exl. BTW</section>
+          </div>
+        )}
+      </CardContent>
+      <CardFooter>
+        <AddToCartButton slug={p.slug} compact />
+      </CardFooter>
+    </Card>
   );
 }
