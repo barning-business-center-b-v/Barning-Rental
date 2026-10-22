@@ -152,4 +152,137 @@ Legend: each item is `file:line`: problem, then **→** the fix I suggest. Categ
 
 ---
 
-*Phase 2 (fixes, commit hashes, skipped items, launch checklist) will be appended below after approval.*
+# Phase 2: What was done (2026-10-22)
+
+Decisions taken (answers to *Needs a decision*):
+
+1. Rate limiting: a Vercel Firewall rule, so no new dependency (see the checklist).
+2. Fix the Inter font: yes.
+3. Delete the stub pages: yes.
+4. Point to email instead of a contact form: yes.
+5. Fix copy typos: yes.
+6. "Sinds 1980" is the correct company age.
+7. CSP: report-only first.
+8. Keep the `weekend_price` and `specs` fields.
+9. Show the real thumbnail in the inquiry list: yes.
+10. Privacy link: to https://barningtelecom.nl/privacy-statement/.
+11. Reword the confirmation email as an inquiry: yes.
+12. Bump Next to 16.4.2: yes.
+
+**End state:** `tsc --noEmit` ✅ · `npm run lint` ✅ 0 errors, 0 warnings (was 8 errors, 9 warnings) · `npm run build` ✅ · `npm audit`: 0 critical (was 1). The remaining 23 issues (17 of them in production dependencies) all come in through the `sanity` package's Studio/CLI dependencies; the fix requires `--force` and a breaking Sanity downgrade.
+
+## Fixed, with commits
+
+### Step 1: Blockers and security
+| Commit | What |
+|---|---|
+| `195157b` | Next 16.3.5 → 16.4.2 (critical advisory), plus a non-breaking `npm audit fix` (sharp, vite, …) |
+| `4062bc7` | `/api/send`: generic error responses, checks for missing env vars, only known Sanity products go into the email, length/count/period limits, control characters rejected; logs when Turnstile hostnames are empty or don't match |
+| `8293f71` | `revalidate = 60` on `/huren`, `/mijn-aanvraag` and `/huren/[product]`, and `generateStaticParams` for products |
+| `38235dc` | Real product counts in the category filters (was a hard-coded "6") |
+| `4670b8e` | Inter font actually applied (CSS variable name) |
+| `39728a0` | Security headers (nosniff, Referrer-Policy, X-Frame-Options, Permissions-Policy, HSTS), `poweredByHeader: false`, report-only CSP |
+| `b8bcdf5` | Removed the `/keuzehulp`, `/maatwerk` and `/veelgestelde-vragen` stubs |
+| `797cb5b` | This review |
+
+### Step 2: Dead code
+| Commit | What |
+|---|---|
+| `ee55b6f` | Deleted 5 unused files (contact-component, go-to-product-page-button, spedifications, navigation-menu, sanity/lib/live) |
+| `a14f616` | Removed unused imports, the leftover `console.log` and commented-out TODO blocks |
+| `6e608d7` | Removed `export` from symbols only used locally |
+| `3312729` | `shadcn` moved to devDependencies |
+
+### Step 3: TypeScript
+| Commit | What |
+|---|---|
+| `890276e` | Product GROQ queries and types centralized in `sanity/lib/queries.ts` (`defineQuery`); every `any` removed; typed `client.fetch`; `/mijn-aanvraag` fetches the products once; price may be null |
+| `f6804bb` | Sanity schema: price is required and ≥ 0 |
+| `f0d20f5` | Saved inquiry validated with zod and read through `useSyncExternalStore` (fixes the lint error; also syncs across tabs) |
+| `973bf0f` | Lint: escaped apostrophes |
+
+### Step 4: Duplication and structure
+| Commit | What |
+|---|---|
+| `07f7a65` | `styles.ts` (`textLink`, `eyebrow`), `CtaBanner`, `NewWindowHint` |
+| `52c2ac2` | `SectionImage` on the homepage |
+| `b4403c1` | `add-to-cart-button` out of the `product/` subfolder; `cn` imported the same way everywhere |
+| `6a8ae1c` | Single-child fragment wrappers removed |
+
+Rendered markup of all 7 pages was confirmed identical before and after step 4.
+
+### Step 5: Accessibility, performance, content
+| Commit | What |
+|---|---|
+| `c71afe0` | One `<main>` and one `<h1>` per page, heading order fixed, no links inside buttons, navbar contrast |
+| `5f16282` | `ProductPrice` component ("excl. BTW"), image `sizes` and a 952px source on the product page, filter `aria-pressed` and color tokens, duplicate image link on cards hidden from assistive tech |
+| `0ec7c85` | Real thumbnails in the inquiry list |
+| `eee7ac5` | Typos fixed; "sinds 1980"; email instead of the non-existent contact form; phone and hours from `company.ts`; external links on https with `rel` and a new-window hint; over-ons hero `priority` → `preload` |
+| `da80714` | "Privacyverklaring" link in the footer |
+| `f6c7bc7` | Inquiry email worded as "aanvraag ontvangen", not as a confirmed rental |
+
+### Step 6: SEO and launch readiness (your step-6 commits; no hashes yet)
+- `lib/seo.ts`: all titles and descriptions in one place, plus a `pageMetadata()` helper for canonical, OpenGraph and robots. This makes it easy to move them to Sanity later.
+- Each page gets `og:url`, `og:image` (a generated `app/opengraph-image.tsx`; product pages use the product photo) and `twitter:card`.
+- Product pages fall back to a generated description when Sanity has none.
+- `app/sitemap.ts` lists the static pages plus all products that aren't noindex, and revalidates hourly. `app/robots.ts` disallows `/studio` and `/api/` and points to the sitemap.
+- Dutch 404 pages: `app/not-found.tsx` covers unknown URLs, with the navbar and footer through the new `SiteChrome` component. `app/(site)/not-found.tsx` covers unknown products.
+- `app/(site)/error.tsx`: a Dutch error page with a retry button and contact details.
+- `.env.example` with all 9 variables, plus `!.env.example` in `.gitignore`.
+
+## Skipped or changed from the plan, and why
+
+- **Rate limiting in code:** you chose a Vercel Firewall rule (see the checklist), because a code solution needs a new dependency.
+- **CSP enforcing:** it is report-only for now. In production, check the browser console for violations, then rename the header in `next.config.ts` to `Content-Security-Policy`.
+- **`role="radiogroup"` on the delivery fieldset:** kept. I first called it redundant, but `aria-required`/`aria-invalid` are only valid there because of that role.
+- **The visible "huren" heading above the grid on /huren:** it's now an `<h2>`, but the text is unchanged because removing it would change the page. → *Still open, see below.*
+- **Unifying containers** (`max-w-6xl` on /huren vs `max-w-7xl` elsewhere, `max-w-8xl` in the service bar): not done, because it would change the layout.
+- **Product/Offer JSON-LD:** not added. A per-day rental price excl. BTW doesn't fit Google's Offer model well, so it isn't worth the risk of rich-result errors.
+- **`global-error.tsx`:** not added. The root layout has no data fetching, so the `(site)/error.tsx` boundary covers the realistic failures.
+- **The Fraunces weights** (400/500/600) are all still in use.
+- **README boilerplate**, an extra `typecheck`/`verify:redirects` npm script, and pruning unused shadcn CSS tokens: cosmetic, so left out of this cleanup.
+- **`lib/utils.ts`** stays (with a comment) because `components.json` points to it for the shadcn CLI. knip will keep reporting it.
+- **`npm audit` Sanity items:** the only fix is `--force` with a Sanity downgrade. They affect the Studio/CLI, not the public site.
+
+## Still open (needs a decision or content)
+
+- **/huren:** remove the lowercase "huren" heading above the product grid?
+- **Tone:** the page descriptions for `/huren` and `/mijn-aanvraag` say "je", while the rest of the site says "u". Align them? (Text is in `lib/seo.ts`.)
+- **Sanity content:**
+  - 5 of 7 products share the same SEO title, which has a typo ("communicatie**apperatuur**").
+  - No product has a `summary`, so the generated fallback description is used.
+  - The "Portobox 600 serie LTE" image alt says "400 serie".
+  - Every existing product now needs a price before it can be published again (the new validation).
+- **`company.emailResponseTime`** is still `null` (TODO in `lib/company.ts`).
+
+## Pre-launch checklist (manual)
+
+**Vercel**
+- [ ] Set all variables from `.env.example` for **Production and Preview**. `TURNSTILE_HOSTNAMES` must include `www.barningrental.nl`, `barningrental.nl` and, if Turnstile is used there, the preview domain. If it's missing, every inquiry fails (it is logged).
+- [ ] `MAIL_FROM` uses a domain verified in Resend (SPF/DKIM records in DNS); send a test inquiry and check both emails (customer and Barning) arrive and aren't marked as spam.
+- [ ] Add a Firewall rate-limit rule: `POST /api/send`, about 5 requests per 10 minutes per IP.
+- [ ] Add `https://www.barningrental.nl` (and the preview URL) to the Sanity project's CORS origins, so the Studio at `/studio` works on production.
+
+**DNS and domain**
+- [ ] Point `barningrental.nl` and `www` to Vercel, with one of them redirecting to the other. `company.url` and the canonical URLs use **www**, so redirect the apex to www.
+- [ ] Check that HTTPS certificates are issued for both hosts.
+- [ ] Lower the DNS TTL a day before the switch, so you can roll back quickly.
+
+**Redirects from the old Rentpro site**
+- [ ] After deploying, run `node scripts/verify-redirects.ts https://www.barningrental.nl` (all 61 old URLs plus the catch-alls).
+- [ ] In Google Search Console: verify the domain, submit `https://www.barningrental.nl/sitemap.xml`, and watch "Pages → Not found (404)" for old URLs that are missing from `docs/redirects/mapping.csv` during the first weeks.
+
+**Real-device testing**
+- [ ] iOS Safari and Android Chrome:
+  - [ ] Navigation menu.
+  - [ ] Add a product and change quantities.
+  - [ ] Date picker: weekends disabled, at least one week ahead.
+  - [ ] The Turnstile widget.
+  - [ ] Sending a real inquiry.
+- [ ] Desktop: keyboard-only through the inquiry form, and a screen reader spot check (VoiceOver or NVDA).
+- [ ] After launch, check the browser console for CSP report-only violations, then switch the CSP to enforcing.
+- [ ] Share preview: paste a product URL and the homepage into WhatsApp, LinkedIn or Slack, and check the image and title.
+
+**Content**
+- [ ] Fix the Sanity SEO titles, summaries and alt texts listed above.
+- [ ] Have Barning read through all the copy (especially the reworded confirmation email).
