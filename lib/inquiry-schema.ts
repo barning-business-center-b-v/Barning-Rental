@@ -5,7 +5,7 @@ import { z } from "zod";
 import { DELIVERY_IDS } from "./delivery";
 
 /** Today as YYYY-MM-DD in Dutch time, so client and server agree on "today". */
-export function todayInNL() {
+function todayInNL() {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "Europe/Amsterdam",
   }).format(new Date());
@@ -142,8 +142,7 @@ export const customerInfoSchema = z
     },
   );
 
-export type CustomerInfoInput = z.input<typeof customerInfoSchema>;
-export type CustomerInfo = z.output<typeof customerInfoSchema>;
+type CustomerInfoInput = z.input<typeof customerInfoSchema>;
 export type CustomerInfoField = Exclude<keyof CustomerInfoInput, "items">;
 
 /** First error message per field, e.g. { email: "Vul een geldig e-mailadres in" } */

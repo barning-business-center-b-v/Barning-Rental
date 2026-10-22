@@ -2,7 +2,7 @@ import { defineQuery } from 'next-sanity'
 
 // ---- Referenties ----
 
-export type ReferentieLogo = {
+type ReferentieLogo = {
   asset: {
     _id: string
     url: string
