@@ -23,10 +23,10 @@ export default function Iso_9001() {
             <Link href="/certificaties/iso-9001">ISO 9001</Link>
           </li>
           <li>
-            <Link href="/certificaties/iso-14001">ISO 9001</Link>
+            <Link href="/certificaties/iso-14001">ISO 14001</Link>
           </li>
           <li>
-            <Link href="/certificaties/iso-27001">ISO 9001</Link>
+            <Link href="/certificaties/iso-27001">ISO 27001</Link>
           </li>
         </ul>
       </div>
