@@ -18,19 +18,11 @@ export default function Home() {
     <>
       <Hero />
       <ClientsComponent />
-      <div className="bg-paper py-16">
-        <h2 className="mx-auto grid max-w-7xl px-6 text-h2 md:text-3xl my-8">
-          Wat wij doen
-        </h2>
-        <div className="mx-auto max-w-7xl grid md:grid-cols-2">
-          <InfoCard />
-        </div>
-      </div>
-      <Maatwerk />
       <div className="bg-paper">
         <FeaturedProducts />
       </div>
       <OverBarning />
+      <Maatwerk />
     </>
   );
 }
