@@ -9,7 +9,7 @@ export default function NavBar() {
   return (
     <div className="mx-auto px-4 h-16 flex items-center justify-between">
       <Link href="/">
-        <span className="font-serif text-paper tracking-tight whitespace-nowrap">
+        <span className="text-paper tracking-tight whitespace-nowrap">
           Barning Rental
         </span>
       </Link>

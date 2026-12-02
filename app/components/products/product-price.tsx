@@ -15,7 +15,7 @@ export default function ProductPrice({
     <div className={cn("flex items-end", className)}>
       <span
         className={
-          size == "lg" ? "font-serif text-h3 font-medium" : "mt-auto text-lg font-bold"
+          size == "lg" ? "text-h3 font-medium" : "mt-auto text-lg font-bold"
         }
       >
         {formatEuro(price)}

@@ -75,8 +75,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-fraunces);
+  --font-sans: var(--font-klavika);
 
   /* ---- Register brand colors as Tailwind utilities ---- */
   --color-navy: var(--navy);
@@ -200,6 +199,5 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-serif);
   font-weight: 500;
 }

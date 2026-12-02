@@ -100,7 +100,7 @@ function Featured({ referentie }: { referentie: Referentie }) {
               >
                 <dt className="text-text-soft">{stat.label}</dt>
                 {/* order-first shows the number above its label while keeping dt/dd order */}
-                <dd className="order-first font-serif text-h3 text-navy">
+                <dd className="order-first text-h3 text-navy">
                   {stat.value}
                 </dd>
               </div>

@@ -9,7 +9,7 @@ export default function Footer() {
   return (
     <footer className="bg-navy text-paper py-8">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <p className="font-serif text-4xl sm:text-h1">{company.name}</p>
+        <p className="text-4xl sm:text-h1">{company.name}</p>
       </div>
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div>
