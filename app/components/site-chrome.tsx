@@ -11,7 +11,6 @@ import { InquiryProvider } from "@/lib/inquiry-context";
 export default function SiteChrome({ children }: { children: ReactNode }) {
   return (
     <>
-      <ServiceBar />
       <header className="sticky top-0 z-50 w-full bg-navy ">
         <NavBar />
       </header>

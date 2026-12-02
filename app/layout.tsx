@@ -4,6 +4,19 @@ import "./globals.css";
 import { company } from "@/lib/company";
 import { openGraphDefaults, siteDescription, siteTitle } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
+import localFont from "next/font/local";
+
+const klavika = localFont({
+  src: [
+    {
+      path: "../fonts/KlavikaRegular Plain.otf",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+  variable: "--font-klavika",
+  display: "swap",
+});
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",

@@ -8,9 +8,7 @@ export default function Hero() {
             Communicatie voor elk evenement
           </h1>
           <p className="mt-6 max-w-md text-text-soft">
-            Van een dorpsfeest op één terrein tot een wielerronde door drie
-            provincies. Kies op bereik: lokaal, landelijk, of vul aan met
-            accessoires.
+            Kies op bereik: lokaal, landelijk, of vul aan met accessoires.
           </p>
         </div>
       </div>
