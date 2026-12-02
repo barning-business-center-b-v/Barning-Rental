@@ -59,7 +59,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ...metadata.openGraph,
       images: [
         {
-          url: urlFor(image).width(1200).height(630).fit("fill").bg("ffffff").url(),
+          url: urlFor(image)
+            .width(1200)
+            .height(630)
+            .fit("fill")
+            .bg("ffffff")
+            .url(),
           width: 1200,
           height: 630,
           alt: image.alt ?? product.name,
@@ -101,6 +106,13 @@ export default async function ProductPage({ params }: Props) {
         <div className="">
           {product.price != null && (
             <ProductPrice price={product.price} size="lg" />
+          )}
+          {product.weekendPrice != null && (
+            <ProductPrice
+              price={product.weekendPrice}
+              unit="weekend"
+              size="sm"
+            />
           )}
           <div className="py-6 text-sm">
             {product.body && <PortableText value={product.body} />}

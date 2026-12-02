@@ -1,27 +1,34 @@
 import { cn } from "cn";
 import { formatEuro } from "@/lib/price";
 
-/** Day price excl. BTW: large on the product page, small on cards. */
+/** Price excl. BTW, per day by default: large on the product page, small on cards. */
 export default function ProductPrice({
   price,
+  unit = "1 dag",
   size = "sm",
   className,
 }: {
   price: number;
+  unit?: string;
   size?: "sm" | "lg";
   className?: string;
 }) {
   return (
-    <div className={cn("flex items-end", className)}>
+    <div
+      className={cn(
+        "flex flex-wrap items-center gap-x-1 whitespace-nowrap",
+        className,
+      )}
+    >
       <span
         className={
-          size == "lg" ? "text-h3 font-medium" : "mt-auto text-lg font-bold"
+          size == "lg" ? "text-h3 font-medium" : "text-lg font-bold"
         }
       >
         {formatEuro(price)}
       </span>
-      <span className="mb-1 indent-1">/1 dag</span>
-      <span className="mb-1 indent-1 text-text-soft">excl. BTW</span>
+      <span>/{unit}</span>
+      <span className="text-text-soft">excl. BTW</span>
     </div>
   );
 }

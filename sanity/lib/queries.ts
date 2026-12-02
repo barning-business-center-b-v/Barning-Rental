@@ -48,6 +48,8 @@ export type ProductDetail = {
   images: ProductImage[] | null
   body: PortableTextBlock[] | null
   price: number | null
+  // Excl. BTW. Only set on products with a separate weekend price.
+  weekendPrice: number | null
   summary: string | null
   seo: { title?: string; description?: string; noIndex?: boolean } | null
 }
@@ -57,6 +59,7 @@ export const PRODUCT_QUERY = defineQuery(`*[_type == "product" && slug.current =
   "category": category->title,
   images,
   price,
+  "weekendPrice": weekend_price,
   summary,
   seo,
   body
