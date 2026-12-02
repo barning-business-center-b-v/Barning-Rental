@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { company } from "@/lib/company";
 import NewWindowHint from "./new-window-hint";
 
@@ -9,7 +10,15 @@ export default function Footer() {
   return (
     <footer className="bg-navy text-paper py-8">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <p className="text-4xl sm:text-h1">{company.name}</p>
+        <Link href="/" aria-label="Barning – home">
+          <Image
+            src="/logo-wit.webp"
+            alt="Barning"
+            width={120}
+            height={48}
+            priority
+          />
+        </Link>
       </div>
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div>
@@ -45,7 +54,10 @@ export default function Footer() {
               <p>{company.iban}</p>
             </div>
           </div>
-          <Link className={`mt-4 inline-block font-semibold ${linkClass}`} href="/contact">
+          <Link
+            className={`mt-4 inline-block font-semibold ${linkClass}`}
+            href="/contact"
+          >
             Contact opnemen
           </Link>
           <p className="mt-4">

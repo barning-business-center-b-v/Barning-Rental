@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { cn } from "cn";
 import { buttonVariants } from "@/components/ui/button";
 import { NavLink } from "./nav-link";
@@ -8,10 +9,14 @@ import { MobileNav } from "./mobile-nav";
 export default function NavBar() {
   return (
     <div className="mx-auto px-4 h-16 flex items-center justify-between">
-      <Link href="/">
-        <span className="text-paper tracking-tight whitespace-nowrap">
-          Barning Rental
-        </span>
+      <Link href="/" aria-label="Barning – home">
+        <Image
+          src="/logo-wit.webp"
+          alt="Barning"
+          width={120}
+          height={48}
+          priority
+        />
       </Link>
 
       <nav className="hidden items-center gap-4 whitespace-nowrap md:flex lg:gap-6">
