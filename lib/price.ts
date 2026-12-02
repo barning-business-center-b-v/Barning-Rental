@@ -23,9 +23,10 @@ const formatter = new Intl.NumberFormat("nl-NL", {
 
 export const formatEuro = (bedrag: number) => formatter.format(bedrag);
 
-/** Excl. BTW. Only some products have a separate weekend or week price. */
+/** Excl. BTW. Only `price` (the day price) is set on every product. */
 export type RentalPrices = {
   price: number | null;
+  succeeding_day_price: number | null;
   weekend_price: number | null;
   week_price: number | null;
 };
@@ -39,10 +40,11 @@ const isMonday = (date: string) =>
  * - A week runs to the same weekday (Wednesday to Wednesday), and the next week
  *   starts on that day: Wednesday to Wednesday two weeks later is 2 weeks.
  * - A weekend is Friday to Monday, because we are closed on weekends.
- * - Every other day costs the day price.
+ * - Every other day costs the succeeding day price, except the first day of the
+ *   rental. Without a succeeding day price they all cost the day price.
  */
 export function rentalPrice(
-  { price, weekend_price, week_price }: RentalPrices,
+  { price, succeeding_day_price, weekend_price, week_price }: RentalPrices,
   startDate: string,
   endDate: string,
 ): number | null {
@@ -57,17 +59,25 @@ export function rentalPrice(
   let days = rentalDays(from, endDate) - (weeks > 0 ? 1 : 0);
 
   let weekends = 0;
+  // False when the rental starts with a week or weekend
+  let startsWithDay = weeks == 0;
   if (weekend_price != null) {
     for (let date = from; date <= endDate; date = addDays(date, 1)) {
       const friday = addDays(date, -3);
       if (!isMonday(date) || friday < from) continue;
       weekends++;
+      if (friday == startDate) startsWithDay = false;
       // A Friday that ends a week isn't one of the remaining days
       days -= weeks > 0 && friday == from ? 3 : 4;
     }
   }
 
+  const laterDay = succeeding_day_price ?? price;
+  const dayTotal = startsWithDay
+    ? price + (days - 1) * laterDay
+    : days * laterDay;
+
   return roundCents(
-    weeks * (week_price ?? 0) + weekends * (weekend_price ?? 0) + days * price,
+    weeks * (week_price ?? 0) + weekends * (weekend_price ?? 0) + dayTotal,
   );
 }

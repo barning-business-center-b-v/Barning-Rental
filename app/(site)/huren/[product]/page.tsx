@@ -105,7 +105,7 @@ export default async function ProductPage({ params }: Props) {
         </div>
         <div className="">
           {product.price != null && (
-            <ProductPrice price={product.price} size="lg" />
+            <ProductPrice price={product.price} size="lg" unit="dag" />
           )}
           {product.weekend_price != null && (
             <ProductPrice

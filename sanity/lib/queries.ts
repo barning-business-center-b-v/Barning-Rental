@@ -37,11 +37,12 @@ export const FEATURED_PRODUCTS_QUERY = defineQuery(`*[_type == "product" && feat
 /** A product on /mijn-aanvraag, with every price its total needs. */
 export type InquiryProduct = ProductListItem & RentalPrices
 
-// PRODUCTS_QUERY plus the weekend and week price, in the order the inquiry list has always shown them
+// PRODUCTS_QUERY plus the other rental prices, in the order the inquiry list has always shown them
 export const INQUIRY_PRODUCTS_QUERY = defineQuery(`*[_type == "product"]{
   name,
   "slug": slug.current,
   price,
+  succeeding_day_price,
   weekend_price,
   week_price,
   "image": images[0],
@@ -54,7 +55,7 @@ export type ProductDetail = {
   images: ProductImage[] | null
   body: PortableTextBlock[] | null
   price: number | null
-  // Excl. BTW. Only set on products with a separate weekend price.
+  succeeding_day_price: number | null
   weekend_price: number | null
   week_price: number | null
   summary: string | null
@@ -66,6 +67,7 @@ export const PRODUCT_QUERY = defineQuery(`*[_type == "product" && slug.current =
   "category": category->title,
   images,
   price,
+  succeeding_day_price,
   weekend_price,
   week_price,
   summary,
@@ -90,6 +92,7 @@ export const PRODUCT_PRICES_QUERY = defineQuery(`*[_type == "product" && slug.cu
   "slug": slug.current,
   name,
   price,
+  succeeding_day_price,
   weekend_price,
   week_price
 }`)

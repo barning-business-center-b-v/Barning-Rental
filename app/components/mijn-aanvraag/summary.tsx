@@ -4,9 +4,10 @@ import { getInquiryProducts } from "./get-inquiry-products";
 export default async function Summary() {
   // Only what the totals need goes to the client component
   const products = (await getInquiryProducts()).map(
-    ({ slug, price, weekend_price, week_price }) => ({
+    ({ slug, price, succeeding_day_price, weekend_price, week_price }) => ({
       slug,
       price,
+      succeeding_day_price,
       weekend_price,
       week_price,
     }),
