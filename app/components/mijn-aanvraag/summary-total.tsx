@@ -2,14 +2,17 @@
 
 import { useInquiry } from "@/lib/inquiry-context";
 import { rentalDays } from "@/lib/inquiry-schema";
-import { BTW_PERCENTAGE, formatEuro, includeBtw, totalBtw } from "@/lib/price";
+import {
+  BTW_PERCENTAGE,
+  formatEuro,
+  includeBtw,
+  rentalPrice,
+  totalBtw,
+  type RentalPrices,
+} from "@/lib/price";
 import { deliveryOption } from "@/lib/delivery";
 
-type ProductPrice = {
-  slug: string;
-  // Price per day, excl. BTW
-  price: number | null;
-};
+type ProductPrice = { slug: string } & RentalPrices;
 
 function Line({
   label,
@@ -41,14 +44,19 @@ export default function SummaryLines({
       ? rentalDays(period.startDate, period.endDate)
       : null;
 
-  const perDay = items.reduce((sum, item) => {
-    const product = products.find((p) => p.slug == item.slug);
-    return sum + (product?.price ?? 0) * item.quantity;
-  }, 0);
+  // Products without a price count as 0
+  const sumItems = (priceOf: (product: ProductPrice) => number | null) =>
+    items.reduce((sum, item) => {
+      const product = products.find((p) => p.slug == item.slug);
+      return sum + ((product && priceOf(product)) ?? 0) * item.quantity;
+    }, 0);
 
   // Wait until localStorage is read, to avoid flashing a wrong total
   const hasItems = loaded && items.length > 0;
-  const articles = hasItems && days != null ? perDay * days : null;
+  const articles =
+    hasItems && days != null
+      ? sumItems((p) => rentalPrice(p, period.startDate, period.endDate))
+      : null;
   // Only total up once everything that has a price is picked
   const exclBtw =
     articles != null && transport ? articles + transport.price : null;
@@ -62,7 +70,7 @@ export default function SummaryLines({
             ? "-"
             : articles == null
               ? // Without a period, show the day price so it doesn't look final
-                `${formatEuro(perDay)} per dag`
+                `${formatEuro(sumItems((p) => p.price))} per dag`
               : formatEuro(articles)
         }
       />

@@ -1,5 +1,6 @@
 import { defineQuery, type PortableTextBlock } from 'next-sanity'
 import type { SanityImageObject } from '@sanity/image-url'
+import type { RentalPrices } from '@/lib/price'
 
 // ---- Products ----
 
@@ -33,11 +34,16 @@ export const FEATURED_PRODUCTS_QUERY = defineQuery(`*[_type == "product" && feat
   "category": category->{ title, "slug": slug.current }
 }`)
 
-// Same fields as PRODUCTS_QUERY, in the order the inquiry list has always shown them
+/** A product on /mijn-aanvraag, with every price its total needs. */
+export type InquiryProduct = ProductListItem & RentalPrices
+
+// PRODUCTS_QUERY plus the weekend and week price, in the order the inquiry list has always shown them
 export const INQUIRY_PRODUCTS_QUERY = defineQuery(`*[_type == "product"]{
   name,
   "slug": slug.current,
   price,
+  weekend_price,
+  week_price,
   "image": images[0],
   "category": category->{ title, "slug": slug.current }
 }`)
@@ -49,7 +55,8 @@ export type ProductDetail = {
   body: PortableTextBlock[] | null
   price: number | null
   // Excl. BTW. Only set on products with a separate weekend price.
-  weekendPrice: number | null
+  weekend_price: number | null
+  week_price: number | null
   summary: string | null
   seo: { title?: string; description?: string; noIndex?: boolean } | null
 }
@@ -59,7 +66,8 @@ export const PRODUCT_QUERY = defineQuery(`*[_type == "product" && slug.current =
   "category": category->title,
   images,
   price,
-  "weekendPrice": weekend_price,
+  weekend_price,
+  week_price,
   summary,
   seo,
   body
@@ -75,13 +83,15 @@ export const SITEMAP_PRODUCTS_QUERY = defineQuery(`*[_type == "product" && defin
   _updatedAt
 }`)
 
-/** Name and price per slug, for pricing an inquiry on the server. */
-export type ProductPrice = { slug: string; name: string; price: number | null }
+/** Name and prices per slug, for pricing an inquiry on the server. */
+export type ProductPrice = { slug: string; name: string } & RentalPrices
 
 export const PRODUCT_PRICES_QUERY = defineQuery(`*[_type == "product" && slug.current in $slugs]{
   "slug": slug.current,
   name,
-  price
+  price,
+  weekend_price,
+  week_price
 }`)
 
 // ---- Referenties ----

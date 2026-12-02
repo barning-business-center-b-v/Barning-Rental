@@ -34,7 +34,9 @@ export default function ProductCard({ p }: { p: ProductListItem }) {
         <Link href={`/huren/${p.slug}`}>
           <h3 className="font-semibold hover:underline">{p.name}</h3>
         </Link>
-        {p.price != null && <ProductPrice price={p.price} className="mt-auto" />}
+        {p.price != null && (
+          <ProductPrice price={p.price} unit={"dag"} className="mt-auto" />
+        )}
       </CardContent>
       <CardFooter>
         <AddToCartButton slug={p.slug} compact />

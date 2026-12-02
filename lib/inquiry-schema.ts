@@ -12,7 +12,7 @@ function todayInNL() {
 }
 
 // Dates are YYYY-MM-DD strings, so do the math in UTC to avoid time zone shifts
-function addDays(date: string, days: number) {
+export function addDays(date: string, days: number) {
   const d = new Date(`${date}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);

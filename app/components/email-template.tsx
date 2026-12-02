@@ -5,8 +5,14 @@ import type { CSSProperties, ReactNode } from "react";
 import { render } from "@react-email/render";
 import { BTW_PERCENTAGE, formatEuro, includeBtw, totalBtw } from "@/lib/price";
 
-// price is per day
-type EmailItem = { name: string; quantity: number; price: number | null };
+type EmailItem = {
+  name: string;
+  quantity: number;
+  // Per day
+  price: number | null;
+  // Per piece, for the whole rental period
+  rentalPrice: number | null;
+};
 
 type EmailTemplateProps = {
   company: string;
@@ -72,7 +78,7 @@ function EmailTemplate(props: EmailTemplateProps) {
   // Products without a price count as 0, like the total on /mijn-aanvraag
   const total =
     props.items.reduce(
-      (sum, item) => sum + (item.price ?? 0) * item.quantity * props.days,
+      (sum, item) => sum + (item.rentalPrice ?? 0) * item.quantity,
       0,
     ) + props.delivery.price;
 
@@ -166,11 +172,9 @@ function EmailTemplate(props: EmailTemplateProps) {
                             {item.price == null ? "-" : formatEuro(item.price)}
                           </td>
                           <td style={numberCell}>
-                            {item.price == null
+                            {item.rentalPrice == null
                               ? "-"
-                              : formatEuro(
-                                  item.price * item.quantity * props.days,
-                                )}
+                              : formatEuro(item.rentalPrice * item.quantity)}
                           </td>
                         </tr>
                       ))}

@@ -1,15 +1,15 @@
 import { cn } from "cn";
 import { formatEuro } from "@/lib/price";
 
-/** Price excl. BTW, per day by default: large on the product page, small on cards. */
+/** Price excl. BTW, per unit: large on the product page, small on cards. */
 export default function ProductPrice({
   price,
-  unit = "1 dag",
+  unit = "dag",
   size = "sm",
   className,
 }: {
   price: number;
-  unit?: string;
+  unit: string;
   size?: "sm" | "lg";
   className?: string;
 }) {
@@ -21,9 +21,7 @@ export default function ProductPrice({
       )}
     >
       <span
-        className={
-          size == "lg" ? "text-h3 font-medium" : "text-lg font-bold"
-        }
+        className={size == "lg" ? "text-h3 font-medium" : "text-lg font-bold"}
       >
         {formatEuro(price)}
       </span>

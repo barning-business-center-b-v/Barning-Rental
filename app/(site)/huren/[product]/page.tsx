@@ -107,9 +107,9 @@ export default async function ProductPage({ params }: Props) {
           {product.price != null && (
             <ProductPrice price={product.price} size="lg" />
           )}
-          {product.weekendPrice != null && (
+          {product.weekend_price != null && (
             <ProductPrice
-              price={product.weekendPrice}
+              price={product.weekend_price}
               unit="weekend"
               size="sm"
             />

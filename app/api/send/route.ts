@@ -9,6 +9,7 @@ import {
 import { renderEmail } from "@/app/components/email-template";
 import { deliveryOption } from "@/lib/delivery";
 import { mailEnv } from "@/lib/mail";
+import { rentalPrice } from "@/lib/price";
 import { verifyTurnstile } from "@/lib/turnstile";
 
 function formatDate(date: string) {
@@ -77,6 +78,7 @@ export async function POST(request: Request) {
         name: product.name,
         quantity: item.quantity,
         price: product.price,
+        rentalPrice: rentalPrice(product, inquiry.startDate, inquiry.endDate),
       });
     }
 
