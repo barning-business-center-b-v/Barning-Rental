@@ -19,11 +19,11 @@
 
 
   /* ---- Type scale: base 16px, ratio 1.25 (Major Third) ---- */
-  --text-label: 13px;
+  --text-label: 16px;
   --text-label--line-height: 18px;
-  --text-sm: 13px;
+  --text-sm: 16px;
   --text-sm--line-height: 20px;
-  --text-base: 16px;
+  --text-base: 18px;
   --text-base--line-height: 26px;
   --text-lg: 20px;
   --text-lg--line-height: 30px;
@@ -193,6 +193,7 @@
 
 body {
   font-family: var(--font-sans);
+  font-size: var(--text-base);
 }
 
 h1,
