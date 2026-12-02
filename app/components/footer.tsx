@@ -60,7 +60,7 @@ export default function Footer() {
           >
             Contact opnemen
           </Link>
-          <p className="mt-4">
+          <div className="mt-4 flex flex-wrap gap-x-8 gap-y-2">
             <a
               className={linkClass}
               href={company.privacyUrl}
@@ -70,7 +70,10 @@ export default function Footer() {
               Privacyverklaring
               <NewWindowHint />
             </a>
-          </p>
+            <Link className="px-16" href="/certificaties">
+              Certificaties
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
