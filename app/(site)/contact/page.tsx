@@ -66,8 +66,7 @@ export default function Contact() {
       <header className="pt-16 pb-8">
         <h1 className="text-h2 sm:text-h1">Contact</h1>
         <p className="mt-4 max-w-2xl text-lg text-text-soft">
-          Vragen over huur, service of communicatie in voertuigen? Wij helpen u
-          graag verder.
+          Vragen over huur? Wij helpen u graag verder.
         </p>
       </header>
 
@@ -89,9 +88,7 @@ export default function Contact() {
           </h2>
           <dl className="mt-6 space-y-4">
             <div>
-              <dt className={eyebrow}>
-                Telefoon
-              </dt>
+              <dt className={eyebrow}>Telefoon</dt>
               <dd>
                 <a href={company.phone.href} className={`text-lg ${textLink}`}>
                   {company.phone.display}
@@ -99,9 +96,7 @@ export default function Contact() {
               </dd>
             </div>
             <div>
-              <dt className={eyebrow}>
-                E-mail
-              </dt>
+              <dt className={eyebrow}>E-mail</dt>
               <dd>
                 <a
                   href={`mailto:${company.email}`}
@@ -112,9 +107,7 @@ export default function Contact() {
               </dd>
             </div>
             <div>
-              <dt className={eyebrow}>
-                Openingstijden
-              </dt>
+              <dt className={eyebrow}>Openingstijden</dt>
               {company.openingHours.map((h) => (
                 <dd key={h.label}>
                   {h.label}: {h.opens} – {h.closes}
@@ -123,9 +116,7 @@ export default function Contact() {
             </div>
             {company.emailResponseTime && (
               <div>
-                <dt className={eyebrow}>
-                  Reactietijd
-                </dt>
+                <dt className={eyebrow}>Reactietijd</dt>
                 <dd>Wij beantwoorden e-mails {company.emailResponseTime}.</dd>
               </div>
             )}
