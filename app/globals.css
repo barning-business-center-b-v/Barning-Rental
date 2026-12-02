@@ -7,13 +7,13 @@
 :root {
 
   /* ---- Brand colors ---- */
-  --navy: #232752;
-  --navy-ink: #14162c;
-  --purple: #8b7fe0;
-  --purple-hover: #a199e8;
-  --purple-deep: #6c5fd1;
+  --navy: #00426A;
+  --navy-ink: #2B3E6A;
+  --purple: #1885bf;
+  --purple-hover: #1f3855;
+  --purple-deep: #1885bf;
   --paper: #ffffff;
-  --text-soft: #5b5d74;
+  --text-soft: #949494;
   --line: #e4e1da;
   --nav-links: #D7D6E8;
 
