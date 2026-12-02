@@ -1,6 +1,6 @@
 import type { HTMLInputTypeAttribute } from "react";
 import FieldError from "./field-error";
-import { inputClass, type TextFieldName } from "./fields";
+import { inputClass } from "./fields";
 
 export default function TextField({
   name,
@@ -13,7 +13,7 @@ export default function TextField({
   autoComplete,
   optional = false,
 }: {
-  name: TextFieldName;
+  name: string;
   label: string;
   value: string;
   error?: string;

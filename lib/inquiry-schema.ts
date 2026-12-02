@@ -40,7 +40,11 @@ export function earliestStartDate() {
 const POSTCODE = /^[1-9][0-9]{3} ?(?!SA|SD|SS)[A-Z]{2}$/;
 
 // Mobile and landline numbers: 06-12345678, 0612345678, +31612345678, 070-5142222
-const PHONE = /^(?:0|\+31|0031)[1-9][0-9]{8}$/;
+export const PHONE = /^(?:0|\+31|0031)[1-9][0-9]{8}$/;
+
+/** Strips the spaces and punctuation people type in phone numbers. */
+export const normalizePhone = (value: string) =>
+  value.replace(/[\s\-().]/g, "");
 
 // Upper bounds, so one request can't produce a huge email
 const MAX_ITEMS = 50;
@@ -95,7 +99,7 @@ export const customerInfoSchema = z
       .string()
       .trim()
       .min(1, "Vul uw telefoonnummer in")
-      .transform((value) => value.replace(/[\s\-().]/g, ""))
+      .transform(normalizePhone)
       .refine(
         (value) => PHONE.test(value),
         "Vul een geldig Nederlands telefoonnummer in, bijv. 06-12345678",
@@ -146,10 +150,12 @@ type CustomerInfoInput = z.input<typeof customerInfoSchema>;
 export type CustomerInfoField = Exclude<keyof CustomerInfoInput, "items">;
 
 /** First error message per field, e.g. { email: "Vul een geldig e-mailadres in" } */
-export function fieldErrors(error: z.ZodError) {
-  const errors: Partial<Record<keyof CustomerInfoInput, string>> = {};
+export function fieldErrors<Field extends string = keyof CustomerInfoInput>(
+  error: z.ZodError,
+) {
+  const errors: Partial<Record<Field, string>> = {};
   for (const issue of error.issues) {
-    const field = issue.path[0] as keyof CustomerInfoInput;
+    const field = issue.path[0] as Field;
     errors[field] ??= issue.message;
   }
   return errors;

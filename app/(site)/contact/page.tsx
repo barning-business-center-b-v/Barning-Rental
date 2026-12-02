@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { company, fullAddress } from "@/lib/company";
 import { pageMetadata, pages } from "@/lib/seo";
+import ContactForm from "@/app/components/contact/contact-form";
 import CtaBanner from "@/app/components/cta-banner";
 import NewWindowHint from "@/app/components/new-window-hint";
 import { eyebrow, textLink } from "@/app/components/styles";
@@ -79,53 +80,57 @@ export default function Contact() {
       />
 
       <div className="mt-12 grid gap-8 lg:grid-cols-2">
-        <section
-          aria-labelledby="direct-heading"
-          className="rounded-md border border-line bg-paper p-6 sm:p-8"
-        >
-          <h2 id="direct-heading" className="text-h4">
-            Direct contact
-          </h2>
-          <dl className="mt-6 space-y-4">
-            <div>
-              <dt className={eyebrow}>Telefoon</dt>
-              <dd>
-                <a href={company.phone.href} className={`text-lg ${textLink}`}>
-                  {company.phone.display}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className={eyebrow}>E-mail</dt>
-              <dd>
-                <a
-                  href={`mailto:${company.email}`}
-                  className={`text-lg break-all ${textLink}`}
-                >
-                  {company.email}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className={eyebrow}>Openingstijden</dt>
-              {company.openingHours.map((h) => (
-                <dd key={h.label}>
-                  {h.label}: {h.opens} – {h.closes}
-                </dd>
-              ))}
-            </div>
-            {company.emailResponseTime && (
+        <div className="space-y-8">
+          <section
+            aria-labelledby="direct-heading"
+            className="rounded-md border border-line bg-paper p-6 sm:p-8"
+          >
+            <h2 id="direct-heading" className="text-h4">
+              Direct contact
+            </h2>
+            <dl className="mt-6 space-y-4">
               <div>
-                <dt className={eyebrow}>Reactietijd</dt>
-                <dd>Wij beantwoorden e-mails {company.emailResponseTime}.</dd>
+                <dt className={eyebrow}>Telefoon</dt>
+                <dd>
+                  <a href={company.phone.href} className={`text-lg ${textLink}`}>
+                    {company.phone.display}
+                  </a>
+                </dd>
               </div>
-            )}
-          </dl>
-          <p className="mt-6 border-l-4 border-purple-deep pl-4">
-            <strong>Spoed of nog vandaag nodig?</strong> Bel ons dan in plaats
-            van te mailen, zodat wij direct kunnen schakelen.
-          </p>
-        </section>
+              <div>
+                <dt className={eyebrow}>E-mail</dt>
+                <dd>
+                  <a
+                    href={`mailto:${company.email}`}
+                    className={`text-lg break-all ${textLink}`}
+                  >
+                    {company.email}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className={eyebrow}>Openingstijden</dt>
+                {company.openingHours.map((h) => (
+                  <dd key={h.label}>
+                    {h.label}: {h.opens} – {h.closes}
+                  </dd>
+                ))}
+              </div>
+              {company.emailResponseTime && (
+                <div>
+                  <dt className={eyebrow}>Reactietijd</dt>
+                  <dd>Wij beantwoorden e-mails {company.emailResponseTime}.</dd>
+                </div>
+              )}
+            </dl>
+            <p className="mt-6 border-l-4 border-purple-deep pl-4">
+              <strong>Spoed of nog vandaag nodig?</strong> Bel ons dan in plaats
+              van te mailen, zodat wij direct kunnen schakelen.
+            </p>
+          </section>
+
+          <ContactForm />
+        </div>
 
         <section aria-labelledby="adres-heading">
           <h2 id="adres-heading" className="text-h4">

@@ -8,6 +8,7 @@ import {
 } from "@/lib/inquiry-schema";
 import { renderEmail } from "@/app/components/email-template";
 import { deliveryOption } from "@/lib/delivery";
+import { mailEnv } from "@/lib/mail";
 import { verifyTurnstile } from "@/lib/turnstile";
 
 function formatDate(date: string) {
@@ -20,27 +21,6 @@ function formatDate(date: string) {
 // Only generic errors go to the browser; details are logged on the server
 const serverError = () =>
   Response.json({ error: "send_failed" }, { status: 500 });
-
-/** The mail settings, or null (and a log line) when one is missing. */
-function mailEnv() {
-  const env = {
-    apiKey: process.env.RESEND_API_KEY,
-    from: process.env.MAIL_FROM,
-    to: process.env.MAIL_TO,
-  };
-  const missing = Object.entries({
-    RESEND_API_KEY: env.apiKey,
-    MAIL_FROM: env.from,
-    MAIL_TO: env.to,
-  })
-    .filter(([, value]) => !value)
-    .map(([name]) => name);
-  if (missing.length > 0) {
-    console.error(`Missing environment variable(s): ${missing.join(", ")}`);
-    return null;
-  }
-  return env as { apiKey: string; from: string; to: string };
-}
 
 export async function POST(request: Request) {
   const body: unknown = await request.json().catch(() => null);
